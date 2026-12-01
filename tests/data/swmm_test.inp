@@ -1,0 +1,237 @@
+[TITLE]
+;;Minimal SWMM fixture covering each supported control-target kind.
+
+[OPTIONS]
+;;Option             Value
+FLOW_UNITS           CMS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+LINK_OFFSETS         DEPTH
+MIN_SLOPE            0
+ALLOW_PONDING        YES
+SKIP_STEADY_STATE    NO
+
+START_DATE           01/01/2000
+START_TIME           00:00:00
+REPORT_START_DATE    01/01/2000
+REPORT_START_TIME    00:00:00
+END_DATE             01/01/2000
+END_TIME             02:00:00
+SWEEP_START          01/01
+SWEEP_END            12/31
+DRY_DAYS             0
+REPORT_STEP          00:05:00
+WET_STEP             00:05:00
+DRY_STEP             00:05:00
+ROUTING_STEP         00:00:30
+RULE_STEP            00:05:00
+
+INERTIAL_DAMPING     PARTIAL
+NORMAL_FLOW_LIMITED  BOTH
+FORCE_MAIN_EQUATION  H-W
+VARIABLE_STEP        0.75
+LENGTHENING_STEP     0
+MIN_SURFAREA         0.1
+MAX_TRIALS           8
+HEAD_TOLERANCE       0.0015
+SYS_FLOW_TOL         5
+LAT_FLOW_TOL         5
+MINIMUM_STEP         0.5
+THREADS              1
+
+[EVAPORATION]
+;;Data Source    Parameters
+;;-------------- ----------------
+CONSTANT         0.0
+DRY_ONLY         NO
+
+[RAINGAGES]
+;;Name           Format    Interval SCF      Source
+;;-------------- --------- ------ ------ ----------
+RG_CTRL          INTENSITY 0:05   1.0      TIMESERIES CTRL_RAIN
+
+[SUBCATCHMENTS]
+;;Name           Rain Gage        Outlet           Area     %Imperv  Width    %Slope   CurbLen  SnowPack
+;;-------------- ---------------- ---------------- -------- -------- -------- -------- -------- ----------------
+SC_CONDUIT       RG_CTRL          ST_CONDUIT       0.40     100      80       1.0      0.0
+SC_PSTATUS       RG_CTRL          ST_PSTATUS       0.40     100      80       1.0      0.0
+SC_PSETTING      RG_CTRL          ST_PSETTING      0.40     100      80       1.0      0.0
+SC_ORIFICE       RG_CTRL          ST_ORIFICE       0.40     100      80       1.0      0.0
+SC_WEIR          RG_CTRL          ST_WEIR          0.40     100      80       1.0      0.0
+SC_OUTLET        RG_CTRL          ST_OUTLET        0.40     100      80       1.0      0.0
+
+[SUBAREAS]
+;;Subcatchment   N-Imperv   N-Perv     S-Imperv   S-Perv     PctZero    RouteTo    PctRouted
+;;-------------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+SC_CONDUIT       0.012      0.10       0.05       0.05       0.0        OUTLET
+SC_PSTATUS       0.012      0.10       0.05       0.05       0.0        OUTLET
+SC_PSETTING      0.012      0.10       0.05       0.05       0.0        OUTLET
+SC_ORIFICE       0.012      0.10       0.05       0.05       0.0        OUTLET
+SC_WEIR          0.012      0.10       0.05       0.05       0.0        OUTLET
+SC_OUTLET        0.012      0.10       0.05       0.05       0.0        OUTLET
+
+[POLLUTANTS]
+;;Name           Units  Crain      Cgw        Crdii      Kdecay     SnowOnly   Co-Pollutant     Co-Frac    Cdwf       Cinit
+;;-------------- ------ ---------- ---------- ---------- ---------- ---------- ---------------- ---------- ---------- ----------
+CO               MG/L   0.0        0.0        0.0        0.0        NO         *                0.0        0.0        0.0
+AFS63            MG/L   0.0        0.0        0.0        0.0        NO         *                0.0        0.0        0.0
+
+[LANDUSES]
+;;               Sweeping   Fraction   Last
+;;Name           Interval   Available  Swept
+;;-------------- ---------- ---------- ----------
+FIXTURE          0          0          0
+
+[COVERAGES]
+;;Subcatchment   Land Use         Percent
+;;-------------- ---------------- ----------
+SC_CONDUIT       FIXTURE          100.0
+SC_PSTATUS       FIXTURE          100.0
+SC_PSETTING      FIXTURE          100.0
+SC_ORIFICE       FIXTURE          100.0
+SC_WEIR          FIXTURE          100.0
+SC_OUTLET        FIXTURE          100.0
+
+[BUILDUP]
+;;Land Use       Pollutant        Function   Coeff1     Coeff2     Coeff3     Per Unit
+;;-------------- ---------------- ---------- ---------- ---------- ---------- ----------
+FIXTURE          CO               NONE       0.0        0.0        0.0        AREA
+FIXTURE          AFS63            NONE       0.0        0.0        0.0        AREA
+
+[WASHOFF]
+;;Land Use       Pollutant        Function   Coeff1     Coeff2     SweepRmvl  BmpRmvl
+;;-------------- ---------------- ---------- ---------- ---------- ---------- ----------
+FIXTURE          CO               EMC        0.14       0.0        0.0        0.0
+FIXTURE          AFS63            EMC        85.0       0.0        0.0        0.0
+
+[INFILTRATION]
+;;Subcatchment   Param1     Param2     Param3     Param4     Param5
+;;-------------- ---------- ---------- ---------- ---------- ----------
+SC_CONDUIT       3.0        0.5        4.0        7.0        0.0
+SC_PSTATUS       3.0        0.5        4.0        7.0        0.0
+SC_PSETTING      3.0        0.5        4.0        7.0        0.0
+SC_ORIFICE       3.0        0.5        4.0        7.0        0.0
+SC_WEIR          3.0        0.5        4.0        7.0        0.0
+SC_OUTLET        3.0        0.5        4.0        7.0        0.0
+
+[OUTFALLS]
+;;Name           Elevation  Type       Stage Data       Gated    Route To
+;;-------------- ---------- ---------- ---------------- -------- ----------------
+OF_CONDUIT       0.0        FREE                        NO
+OF_PSTATUS       0.0        FREE                        NO
+OF_PSETTING      0.0        FREE                        NO
+OF_ORIFICE       0.0        FREE                        NO
+OF_WEIR          0.0        FREE                        NO
+OF_OUTLET        0.0        FREE                        NO
+
+[STORAGE]
+;;Name           Elev.    MaxDepth   InitDepth  Shape      Curve Type/Params            SurDepth  Fevap
+;;-------------- -------- ---------- ---------- ---------- ---------------------------- --------- --------
+ST_CONDUIT       0.0      2.0        0.0        TABULAR    UNIT_STORAGE                 0.0       0.0
+ST_PSTATUS       0.0      2.0        0.0        TABULAR    UNIT_STORAGE                 0.0       0.0
+ST_PSETTING      0.0      2.0        0.0        TABULAR    UNIT_STORAGE                 0.0       0.0
+ST_ORIFICE       0.0      2.0        0.0        TABULAR    UNIT_STORAGE                 0.0       0.0
+ST_WEIR          0.0      2.0        0.0        TABULAR    UNIT_STORAGE                 0.0       0.0
+ST_OUTLET        0.0      2.0        0.0        TABULAR    UNIT_STORAGE                 0.0       0.0
+
+[CONDUITS]
+;;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow
+;;-------------- ---------------- ---------------- ---------- ---------- ---------- ---------- ---------- ----------
+C_STATUS         ST_CONDUIT       OF_CONDUIT       25.0       0.013      0.0        0.0        0.0        0.0
+
+[PUMPS]
+;;Name           From Node        To Node          Pump Curve       Status   Startup  Shutoff
+;;-------------- ---------------- ---------------- ---------------- ------ -------- --------
+P_STATUS         ST_PSTATUS       OF_PSTATUS       UNIT_PUMP        ON       0.10     0.00
+P_SETTING        ST_PSETTING      OF_PSETTING      UNIT_PUMP        ON       0.10     0.00
+
+[ORIFICES]
+;;Name           From Node        To Node          Type         Offset     Qcoeff     Gated    CloseTime
+;;-------------- ---------------- ---------------- ------------ ---------- ---------- -------- ----------
+OR_SETTING       ST_ORIFICE       OF_ORIFICE       SIDE         0.0        0.65       NO       0.0
+
+[WEIRS]
+;;Name           From Node        To Node          Type         CrestHt    Qcoeff     Gated    EndCon   EndCoeff   Surcharge  RoadWidth  RoadSurf   Coeff. Curve
+;;-------------- ---------------- ---------------- ------------ ---------- ---------- -------- -------- ---------- ---------- ---------- ---------- ----------------
+W_SETTING        ST_WEIR          OF_WEIR          TRANSVERSE   0.60       1.84       NO       0        0.0        YES
+
+[OUTLETS]
+;;Name           From Node        To Node          Offset     Type            Q/Table    Qexpon     Gated
+;;-------------- ---------------- ---------------- ---------- --------------- ---------- ---------- --------
+OUT_SETTING      ST_OUTLET        OF_OUTLET        0.0        FUNCTIONAL/DEPTH 0.80      0.50       NO
+
+[XSECTIONS]
+;;Link           Shape        Geom1      Geom2      Geom3      Geom4      Barrels    Culvert
+;;-------------- ------------ ---------- ---------- ---------- ---------- ---------- ----------
+C_STATUS         CIRCULAR     0.40       0.0        0.0        0.0        1
+OR_SETTING       RECT_CLOSED  0.30       0.30       0.0        0.0
+W_SETTING        RECT_OPEN    0.40       1.00       0.0        0.0
+
+[LOSSES]
+;;Link           Kentry     Kexit      Kavg       Flap Gate  Seepage
+;;-------------- ---------- ---------- ---------- ---------- ----------
+C_STATUS         0.0        0.0        0.0        NO         0.0
+
+[CURVES]
+;;Name           Type       X-Value    Y-Value
+;;-------------- ---------- ---------- ----------
+UNIT_STORAGE     Storage    0.0        20.0
+UNIT_STORAGE                2.0        20.0
+;
+UNIT_PUMP        Pump2      0.0        0.15
+UNIT_PUMP                   1.0        0.15
+
+[TIMESERIES]
+;;Name           Date       Time       Value
+;;-------------- ---------- ---------- ----------
+CTRL_RAIN        01/01/2000 00:00      0.0
+CTRL_RAIN        01/01/2000 00:05      15.0
+CTRL_RAIN        01/01/2000 00:10      15.0
+CTRL_RAIN        01/01/2000 00:15      10.0
+CTRL_RAIN        01/01/2000 00:20      5.0
+CTRL_RAIN        01/01/2000 00:25      0.0
+CTRL_RAIN        01/01/2000 02:00      0.0
+
+[REPORT]
+;;Reporting Options
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL
+
+[COORDINATES]
+;;Node           X-Coord            Y-Coord
+;;-------------- ------------------ ------------------
+ST_CONDUIT       0.0                60.0
+OF_CONDUIT       20.0               60.0
+ST_PSTATUS       0.0                50.0
+OF_PSTATUS       20.0               50.0
+ST_PSETTING      0.0                40.0
+OF_PSETTING      20.0               40.0
+ST_ORIFICE       0.0                30.0
+OF_ORIFICE       20.0               30.0
+ST_WEIR          0.0                20.0
+OF_WEIR          20.0               20.0
+ST_OUTLET        0.0                10.0
+OF_OUTLET        20.0               10.0
+
+[POLYGONS]
+;;Subcatchment   X-Coord            Y-Coord
+;;-------------- ------------------ ------------------
+SC_CONDUIT       -5.0               65.0
+SC_CONDUIT       -2.0               68.0
+SC_CONDUIT       1.0                65.0
+SC_PSTATUS       -5.0               55.0
+SC_PSTATUS       -2.0               58.0
+SC_PSTATUS       1.0                55.0
+SC_PSETTING      -5.0               45.0
+SC_PSETTING      -2.0               48.0
+SC_PSETTING      1.0                45.0
+SC_ORIFICE       -5.0               35.0
+SC_ORIFICE       -2.0               38.0
+SC_ORIFICE       1.0                35.0
+SC_WEIR          -5.0               25.0
+SC_WEIR          -2.0               28.0
+SC_WEIR          1.0                25.0
+SC_OUTLET        -5.0               15.0
+SC_OUTLET        -2.0               18.0
+SC_OUTLET        1.0                15.0

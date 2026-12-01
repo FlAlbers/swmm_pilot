@@ -1,0 +1,26 @@
+{
+  "astlingen": {
+    "upstream_commit": "e226b03fd4a3b91542476c314dc533c7549d1824",
+    "input_filename": "Astlingen_SWMM.inp",
+    "canonical_input_sha256": "00b0d98a06bb6d4e053a19c1582c07fad2bf79f27a4d242d668c2e4c61b90f45",
+    "files_sha256": {
+      "1Astlingen_Erft1.txt": "8b396a9bfa4b5f384be48af718a4f32dddedaa5e6cbc00f64d02f62a06ee8297",
+      "2Astlingen_Erft2.txt": "b67862615b4158945ba942c6b9a906d5ce936550b839b7379549a09a1338f4d3",
+      "3Astlingen_Erft3.txt": "d50b12efdd27dd1c6ee0703d2df2bcf7cfe07f7d7bd9d6f17fd19703923b9d0f",
+      "4Astlingen_Erft4.txt": "700510061e2a675f51c2850734bb554315bbd7ec17734ad74f7883efd8bcdee0",
+      "EFD_Control.txt": "4c74a525ee6b483ef4e604b294ef353c0bdc36f05cf19be462196354ffb23d8f"
+    },
+    "scope": "audited local assets at bundle preparation; historical raw-asset snapshot not separately archived"
+  },
+  "bellinge": {
+    "source_doi": "10.11583/DTU.12513428.v2",
+    "source_archive": "7_SWMM.zip",
+    "archive_url": "https://ndownloader.figshare.com/files/30592830",
+    "input_filename": "BellingeSWMM_v021_nopervious.inp",
+    "canonical_input_sha256": "a1dcff1363c230f5e47820349c5d82057278eee7f4bb90bd88afae2c1449706f",
+    "files_sha256": {
+      "rg_bellinge_Jun2010_Aug2021.dat": "54fc24f965b385203bd637acec4e12a769199db24bfead96c09041177ee178e9"
+    },
+    "scope": "audited local assets at bundle preparation; historical raw-asset snapshot not separately archived"
+  }
+}

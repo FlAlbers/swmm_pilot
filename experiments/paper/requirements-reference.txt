@@ -1,0 +1,8 @@
+ray[rllib]==2.56.1
+torch==2.13.0
+gymnasium==1.2.2
+numpy==2.5.1
+pandas==2.3.3
+pyswmm==2.1.0
+swmm-api==0.4.74
+matplotlib==3.11.1

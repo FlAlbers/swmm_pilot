@@ -1,0 +1,34 @@
+{
+  "historical_framework_commit": null,
+  "historical_dirty_source_snapshot_available": false,
+  "notes": [
+    "Historical run manifests did not preserve an exact framework commit and dirty-source snapshot.",
+    "The selected SAC checkpoint contains a 256x256 tanh actor and two critics with the same architecture. The archived run identifier and manifest are preserved as recorded.",
+    "These definitions reconstruct audited settings on the current framework; they do not by themselves establish bitwise replay."
+  ],
+  "astlingen_ppo": {
+    "run_manifest": "runs/Astlingen_PPO_FastFeedbackBatch_Seed410/ppo_s410_ff_tb4000_f400_tb4000_mb500_eval5_s777_500000_20261005_080331_aa4b1_00000/run_manifest.json",
+    "run_manifest_sha256": "8bd59132dc83b4422da99c4d48b842daa77da5b772cec679dbb7747b2756a668",
+    "algorithm_constructor_sha256": "ad629577d188bb7a9159a4678e925dcc7c1a47940d4fd14fc1b79bf53d634857",
+    "params_sha256": "5c6c1120bf18b2394dde5e19266ccf71901f57a9f606f78c2317048690e201fa",
+    "selected_checkpoint": null
+  },
+  "astlingen_sac": {
+    "run_manifest": "runs/Astlingen_SAC_NetworkSweep_Seed410/sac_s410_net64x64_s777_500k_20261009_184705_27e34_00000/run_manifest.json",
+    "run_manifest_sha256": "538f820c31e257e0b20a0830176b1a735b3a7a57a5d3817c70a908750c14c3b1",
+    "algorithm_constructor_sha256": "3c296b6e01bb706b2e735e26eb61be0951600e1c373a29ecbb034110d50e25f3",
+    "params_sha256": "6fcd34c8488728c62faf0406aa837bcc461698a96ccebde01db0e5ef49087e9f",
+    "selected_checkpoint": {
+      "path": "runs/Astlingen_SAC_NetworkSweep_Seed410/sac_s410_net64x64_s777_500k_20261009_184705_27e34_00000/checkpoint_000023",
+      "iteration": 120,
+      "module_state_sha256": "461411382eaa391a65cfe64fd35164111bd11631fcb6aa4de707eee0db7a02b5"
+    }
+  },
+  "bellinge_ppo": {
+    "run_manifest": "runs/Bellinge_PPO_example/bellinge_ppo_p10_s777_500k_20261014_224552_5e9c1_00000/run_manifest.json",
+    "run_manifest_sha256": "ff2a3b3728a24c09c29793e9094a5c68eb52d4402059e5e8e0a154ae06e19a64",
+    "algorithm_constructor_sha256": "0b37f01167909b8af3b89c7a64b9d88d8a2ce5a9d3a41635f6744247f366c403",
+    "params_sha256": "25b5f8cd006f6e4b5064858786fc4d8e41ab5de795b987210cd8528e7aa6ea11",
+    "selected_checkpoint": null
+  }
+}

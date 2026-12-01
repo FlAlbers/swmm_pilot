@@ -1,0 +1,44 @@
+# conda env create -f swmm_pilot_env.yml   (run from the repository root)
+name: swmm_pilot
+channels:
+  - conda-forge
+
+dependencies:
+  # core
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+
+  # deep learning
+  - pytorch
+
+  # RL + envs (conda)
+  - ray-default
+  - ray-rllib
+  - ray-tune
+  - gymnasium
+
+  # Simulation (conda)
+  - pyswmm
+
+  # tracking / MLOps
+  - mlflow
+
+  # frontend / webui development
+  - nodejs
+  - tk
+
+  # misc
+  - hydra-core
+  - omegaconf
+  - rich
+  - pytest
+
+  # pip-only / extras
+  - pip
+  - pip:
+      - swmm-api
+      - "imageio[ffmpeg]"
+      - -e ".[training,tracking,notebooks,webui,dev,docs]"

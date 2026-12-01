@@ -1,0 +1,1375 @@
+{
+  "astlingen_ppo": {
+    "scenario": "astlingen",
+    "selected_validation_iteration": 85,
+    "control_interval_sec": 300,
+    "algorithm": {
+      "gamma": 0.995,
+      "train_batch_size_per_learner": 4000,
+      "learning_rate": 5e-05,
+      "num_epochs": 3,
+      "minibatch_size": 500,
+      "network_hidden_layers": [
+        128,
+        128
+      ],
+      "network_activation": "tanh"
+    },
+    "rllib_overrides": {
+      "entropy_coeff": 0.001
+    },
+    "seed": 777,
+    "max_env_steps": 500000,
+    "fragment_length": 400,
+    "sample_timeout_s": 300.0,
+    "evaluation_interval": 5,
+    "force_final_evaluation": false,
+    "train_episode_artifact_mode": "none",
+    "reward": {
+      "scale": 1000.0,
+      "cso_weight": 1.0,
+      "flood_weight": 0.0,
+      "action_delta_weight": 0.0
+    },
+    "observation_spec_rows": [
+      {
+        "domain": "node",
+        "id": "T1",
+        "attributes": "depth",
+        "feature_label": "node.T1.depth_fraction",
+        "source": "node.T1.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T2",
+        "attributes": "depth",
+        "feature_label": "node.T2.depth_fraction",
+        "source": "node.T2.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T3",
+        "attributes": "depth",
+        "feature_label": "node.T3.depth_fraction",
+        "source": "node.T3.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T4",
+        "attributes": "depth",
+        "feature_label": "node.T4.depth_fraction",
+        "source": "node.T4.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T5",
+        "attributes": "depth",
+        "feature_label": "node.T5.depth_fraction",
+        "source": "node.T5.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T6",
+        "attributes": "depth",
+        "feature_label": "node.T6.depth_fraction",
+        "source": "node.T6.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J5",
+        "attributes": "depth",
+        "feature_label": "node.J5.depth_fraction",
+        "source": "node.J5.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J6",
+        "attributes": "depth",
+        "feature_label": "node.J6.depth_fraction",
+        "source": "node.J6.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J8",
+        "attributes": "depth",
+        "feature_label": "node.J8.depth_fraction",
+        "source": "node.J8.depth",
+        "transform": "affine",
+        "scale": "3.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J9",
+        "attributes": "depth",
+        "feature_label": "node.J9.depth_fraction",
+        "source": "node.J9.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J12",
+        "attributes": "depth",
+        "feature_label": "node.J12.depth_fraction",
+        "source": "node.J12.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J13",
+        "attributes": "depth",
+        "feature_label": "node.J13.depth_fraction",
+        "source": "node.J13.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J14",
+        "attributes": "depth",
+        "feature_label": "node.J14.depth_fraction",
+        "source": "node.J14.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J17",
+        "attributes": "depth",
+        "feature_label": "node.J17.depth_fraction",
+        "source": "node.J17.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "link",
+        "id": "V2",
+        "attributes": "current_setting",
+        "feature_label": "link.V2.current_setting",
+        "source": "link.V2.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "V3",
+        "attributes": "current_setting",
+        "feature_label": "link.V3.current_setting",
+        "source": "link.V3.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "V4",
+        "attributes": "current_setting",
+        "feature_label": "link.V4.current_setting",
+        "source": "link.V4.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "V6",
+        "attributes": "current_setting",
+        "feature_label": "link.V6.current_setting",
+        "source": "link.V6.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "RG1",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG1.rainfall_past_5min_scaled",
+        "source": "raingage.RG1.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG1",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG1.rainfall_past_15min_scaled",
+        "source": "raingage.RG1.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG1",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG1.rainfall_past_30min_scaled",
+        "source": "raingage.RG1.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG2",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG2.rainfall_past_5min_scaled",
+        "source": "raingage.RG2.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG2",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG2.rainfall_past_15min_scaled",
+        "source": "raingage.RG2.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG2",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG2.rainfall_past_30min_scaled",
+        "source": "raingage.RG2.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG3",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG3.rainfall_past_5min_scaled",
+        "source": "raingage.RG3.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG3",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG3.rainfall_past_15min_scaled",
+        "source": "raingage.RG3.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG3",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG3.rainfall_past_30min_scaled",
+        "source": "raingage.RG3.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG4",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG4.rainfall_past_5min_scaled",
+        "source": "raingage.RG4.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG4",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG4.rainfall_past_15min_scaled",
+        "source": "raingage.RG4.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG4",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG4.rainfall_past_30min_scaled",
+        "source": "raingage.RG4.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "system",
+        "id": "",
+        "attributes": "time_sin",
+        "feature_label": "system.time_sin",
+        "source": "system.time_sin",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "system",
+        "id": "",
+        "attributes": "episode_elapsed_fraction",
+        "feature_label": "system.episode_elapsed_fraction",
+        "source": "system.episode_elapsed_fraction",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      }
+    ],
+    "control_specs": [
+      {
+        "asset_type": "orifice",
+        "target_name": "V2",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.1075,
+          0.2366,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "V3",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.3159,
+          0.6508,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "V4",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.1894,
+          0.3523,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "V6",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.1687,
+          0.4303,
+          1.0
+        ],
+        "label": null
+      }
+    ],
+    "metric_specs": [
+      {
+        "signal": {
+          "name": "cso_volume",
+          "sources": [
+            "node.T1.flooding_volume",
+            "node.T2.flooding_volume",
+            "node.T3.flooding_volume",
+            "node.T4.flooding_volume",
+            "node.T5.flooding_volume",
+            "node.T6.flooding_volume",
+            "node.CSO7.flooding_volume",
+            "node.CSO8.flooding_volume",
+            "node.CSO9.flooding_volume",
+            "node.CSO10.flooding_volume"
+          ],
+          "input_temporal": "cumulative",
+          "time_transform": "delta",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Astlingen surrogate CSO volume from flooding volume at CSO-tagged nodes.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      },
+      {
+        "signal": {
+          "name": "wwtp_volume",
+          "sources": [
+            "node.Out_to_WWTP.total_inflow"
+          ],
+          "input_temporal": "rate",
+          "time_transform": "integral",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Astlingen wastewater-treatment-plant inflow volume from the Out_to_WWTP outfall node.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      },
+      {
+        "signal": {
+          "name": "flood_volume",
+          "sources": [
+            "node.J1.flooding_volume",
+            "node.J2.flooding_volume",
+            "node.J3.flooding_volume",
+            "node.J4.flooding_volume",
+            "node.J5.flooding_volume",
+            "node.J6.flooding_volume",
+            "node.J7.flooding_volume",
+            "node.J8.flooding_volume",
+            "node.J9.flooding_volume",
+            "node.J10.flooding_volume",
+            "node.J11.flooding_volume",
+            "node.J12.flooding_volume",
+            "node.J13.flooding_volume",
+            "node.J14.flooding_volume",
+            "node.J15.flooding_volume",
+            "node.J16.flooding_volume",
+            "node.J17.flooding_volume",
+            "node.J18.flooding_volume",
+            "node.J19.flooding_volume",
+            "node.Out_to_WWTP.flooding_volume"
+          ],
+          "input_temporal": "cumulative",
+          "time_transform": "delta",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Astlingen flood volume outside the surrogate CSO node set.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      }
+    ],
+    "env_options": {}
+  },
+  "astlingen_sac": {
+    "scenario": "astlingen",
+    "selected_validation_iteration": 120,
+    "control_interval_sec": 300,
+    "algorithm": {
+      "gamma": 0.995,
+      "train_batch_size_per_learner": 1024,
+      "actor_hidden_layers": [
+        256,
+        256
+      ],
+      "critic_hidden_layers": [
+        256,
+        256
+      ],
+      "actor_hidden_activation": "tanh",
+      "critic_hidden_activation": "tanh",
+      "actor_learning_rate": 1e-05,
+      "critic_learning_rate": 0.0003,
+      "tau": 0.002,
+      "num_steps_sampled_before_learning_starts": 50000,
+      "training_intensity": 1.0,
+      "replay_buffer_capacity": 500000
+    },
+    "rllib_overrides": {
+      "n_step": 3,
+      "alpha_lr": 1e-05,
+      "initial_alpha": 0.2,
+      "target_entropy": 1.0
+    },
+    "seed": 777,
+    "max_env_steps": 500000,
+    "fragment_length": 128,
+    "sample_timeout_s": 300.0,
+    "evaluation_interval": 20,
+    "force_final_evaluation": false,
+    "train_episode_artifact_mode": "none",
+    "reward": {
+      "scale": 1000.0,
+      "cso_weight": 1.0,
+      "flood_weight": 0.0,
+      "action_delta_weight": 0.0
+    },
+    "observation_spec_rows": [
+      {
+        "domain": "node",
+        "id": "T1",
+        "attributes": "depth",
+        "feature_label": "node.T1.depth_fraction",
+        "source": "node.T1.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T2",
+        "attributes": "depth",
+        "feature_label": "node.T2.depth_fraction",
+        "source": "node.T2.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T3",
+        "attributes": "depth",
+        "feature_label": "node.T3.depth_fraction",
+        "source": "node.T3.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T4",
+        "attributes": "depth",
+        "feature_label": "node.T4.depth_fraction",
+        "source": "node.T4.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T5",
+        "attributes": "depth",
+        "feature_label": "node.T5.depth_fraction",
+        "source": "node.T5.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "T6",
+        "attributes": "depth",
+        "feature_label": "node.T6.depth_fraction",
+        "source": "node.T6.depth",
+        "transform": "affine",
+        "scale": "5.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J5",
+        "attributes": "depth",
+        "feature_label": "node.J5.depth_fraction",
+        "source": "node.J5.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J6",
+        "attributes": "depth",
+        "feature_label": "node.J6.depth_fraction",
+        "source": "node.J6.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J8",
+        "attributes": "depth",
+        "feature_label": "node.J8.depth_fraction",
+        "source": "node.J8.depth",
+        "transform": "affine",
+        "scale": "3.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J9",
+        "attributes": "depth",
+        "feature_label": "node.J9.depth_fraction",
+        "source": "node.J9.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J12",
+        "attributes": "depth",
+        "feature_label": "node.J12.depth_fraction",
+        "source": "node.J12.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J13",
+        "attributes": "depth",
+        "feature_label": "node.J13.depth_fraction",
+        "source": "node.J13.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J14",
+        "attributes": "depth",
+        "feature_label": "node.J14.depth_fraction",
+        "source": "node.J14.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "node",
+        "id": "J17",
+        "attributes": "depth",
+        "feature_label": "node.J17.depth_fraction",
+        "source": "node.J17.depth",
+        "transform": "affine",
+        "scale": "2.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "link",
+        "id": "V2",
+        "attributes": "current_setting",
+        "feature_label": "link.V2.current_setting",
+        "source": "link.V2.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "V3",
+        "attributes": "current_setting",
+        "feature_label": "link.V3.current_setting",
+        "source": "link.V3.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "V4",
+        "attributes": "current_setting",
+        "feature_label": "link.V4.current_setting",
+        "source": "link.V4.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "V6",
+        "attributes": "current_setting",
+        "feature_label": "link.V6.current_setting",
+        "source": "link.V6.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "RG1",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG1.rainfall_past_5min_scaled",
+        "source": "raingage.RG1.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG1",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG1.rainfall_past_15min_scaled",
+        "source": "raingage.RG1.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG1",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG1.rainfall_past_30min_scaled",
+        "source": "raingage.RG1.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG2",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG2.rainfall_past_5min_scaled",
+        "source": "raingage.RG2.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG2",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG2.rainfall_past_15min_scaled",
+        "source": "raingage.RG2.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG2",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG2.rainfall_past_30min_scaled",
+        "source": "raingage.RG2.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG3",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG3.rainfall_past_5min_scaled",
+        "source": "raingage.RG3.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG3",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG3.rainfall_past_15min_scaled",
+        "source": "raingage.RG3.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG3",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG3.rainfall_past_30min_scaled",
+        "source": "raingage.RG3.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG4",
+        "attributes": "rainfall_past_5min",
+        "feature_label": "raingage.RG4.rainfall_past_5min_scaled",
+        "source": "raingage.RG4.rainfall_past_5min",
+        "transform": "affine",
+        "scale": "8.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG4",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.RG4.rainfall_past_15min_scaled",
+        "source": "raingage.RG4.rainfall_past_15min",
+        "transform": "affine",
+        "scale": "20.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "raingage",
+        "id": "RG4",
+        "attributes": "rainfall_past_30min",
+        "feature_label": "raingage.RG4.rainfall_past_30min_scaled",
+        "source": "raingage.RG4.rainfall_past_30min",
+        "transform": "affine",
+        "scale": "30.0",
+        "center": "0.0",
+        "clip": "[0.0, 2.0]"
+      },
+      {
+        "domain": "system",
+        "id": "",
+        "attributes": "time_sin",
+        "feature_label": "system.time_sin",
+        "source": "system.time_sin",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "system",
+        "id": "",
+        "attributes": "episode_elapsed_fraction",
+        "feature_label": "system.episode_elapsed_fraction",
+        "source": "system.episode_elapsed_fraction",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      }
+    ],
+    "control_specs": [
+      {
+        "asset_type": "orifice",
+        "target_name": "V2",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.1075,
+          0.2366,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "V3",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.3159,
+          0.6508,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "V4",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.1894,
+          0.3523,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "V6",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.1687,
+          0.4303,
+          1.0
+        ],
+        "label": null
+      }
+    ],
+    "metric_specs": [
+      {
+        "signal": {
+          "name": "cso_volume",
+          "sources": [
+            "node.T1.flooding_volume",
+            "node.T2.flooding_volume",
+            "node.T3.flooding_volume",
+            "node.T4.flooding_volume",
+            "node.T5.flooding_volume",
+            "node.T6.flooding_volume",
+            "node.CSO7.flooding_volume",
+            "node.CSO8.flooding_volume",
+            "node.CSO9.flooding_volume",
+            "node.CSO10.flooding_volume"
+          ],
+          "input_temporal": "cumulative",
+          "time_transform": "delta",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Astlingen surrogate CSO volume from flooding volume at CSO-tagged nodes.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      },
+      {
+        "signal": {
+          "name": "wwtp_volume",
+          "sources": [
+            "node.Out_to_WWTP.total_inflow"
+          ],
+          "input_temporal": "rate",
+          "time_transform": "integral",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Astlingen wastewater-treatment-plant inflow volume from the Out_to_WWTP outfall node.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      },
+      {
+        "signal": {
+          "name": "flood_volume",
+          "sources": [
+            "node.J1.flooding_volume",
+            "node.J2.flooding_volume",
+            "node.J3.flooding_volume",
+            "node.J4.flooding_volume",
+            "node.J5.flooding_volume",
+            "node.J6.flooding_volume",
+            "node.J7.flooding_volume",
+            "node.J8.flooding_volume",
+            "node.J9.flooding_volume",
+            "node.J10.flooding_volume",
+            "node.J11.flooding_volume",
+            "node.J12.flooding_volume",
+            "node.J13.flooding_volume",
+            "node.J14.flooding_volume",
+            "node.J15.flooding_volume",
+            "node.J16.flooding_volume",
+            "node.J17.flooding_volume",
+            "node.J18.flooding_volume",
+            "node.J19.flooding_volume",
+            "node.Out_to_WWTP.flooding_volume"
+          ],
+          "input_temporal": "cumulative",
+          "time_transform": "delta",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Astlingen flood volume outside the surrogate CSO node set.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      }
+    ],
+    "env_options": {
+      "action_encoding": "joint_discrete"
+    }
+  },
+  "bellinge_ppo": {
+    "scenario": "bellinge",
+    "selected_validation_iteration": null,
+    "control_interval_sec": 300,
+    "algorithm": {
+      "gamma": 0.995,
+      "train_batch_size_per_learner": 4000,
+      "learning_rate": 5e-05,
+      "num_epochs": 3,
+      "minibatch_size": 500,
+      "network_hidden_layers": [
+        128,
+        128
+      ],
+      "network_activation": "tanh"
+    },
+    "rllib_overrides": {
+      "entropy_coeff": 0.001
+    },
+    "seed": 777,
+    "max_env_steps": 500000,
+    "fragment_length": 400,
+    "sample_timeout_s": 3000.0,
+    "evaluation_interval": 5,
+    "force_final_evaluation": true,
+    "train_episode_artifact_mode": "none",
+    "reward": {
+      "scale": 1000.0,
+      "cso_weight": 1.0,
+      "flood_weight": 5.0,
+      "action_delta_weight": 0.0005
+    },
+    "observation_spec_rows": [
+      {
+        "domain": "node",
+        "id": "G71F05R",
+        "attributes": "depth",
+        "feature_label": "node.G71F05R.depth",
+        "source": "node.G71F05R.depth",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "node",
+        "id": "G71F04R",
+        "attributes": "depth",
+        "feature_label": "node.G71F04R.depth",
+        "source": "node.G71F04R.depth",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "node",
+        "id": "G71F06R",
+        "attributes": "depth",
+        "feature_label": "node.G71F06R.depth",
+        "source": "node.G71F06R.depth",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "node",
+        "id": "G71F68Y",
+        "attributes": "depth",
+        "feature_label": "node.G71F68Y.depth",
+        "source": "node.G71F68Y.depth",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "node",
+        "id": "G71F05R_skyl",
+        "attributes": "depth",
+        "feature_label": "node.G71F05R_skyl.depth",
+        "source": "node.G71F05R_skyl.depth",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "G71F68Yp1",
+        "attributes": "pump_current_setting",
+        "feature_label": "link.G71F68Yp1.pump_current_setting",
+        "source": "link.G71F68Yp1.pump_current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "G71F05R_skylo1",
+        "attributes": "current_setting",
+        "feature_label": "link.G71F05R_skylo1.current_setting",
+        "source": "link.G71F05R_skylo1.current_setting",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "G71F68Yp1",
+        "attributes": "flow",
+        "feature_label": "link.G71F68Yp1.flow",
+        "source": "link.G71F68Yp1.flow",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "link",
+        "id": "G71F68Yout1",
+        "attributes": "flow",
+        "feature_label": "link.G71F68Yout1.flow",
+        "source": "link.G71F68Yout1.flow",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "rg5425",
+        "attributes": "rainfall",
+        "feature_label": "raingage.rg5425.rainfall",
+        "source": "raingage.rg5425.rainfall",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "rg5425",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.rg5425.rainfall_past_15min",
+        "source": "raingage.rg5425.rainfall_past_15min",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "rg5425",
+        "attributes": "rainfall_past_60min",
+        "feature_label": "raingage.rg5425.rainfall_past_60min",
+        "source": "raingage.rg5425.rainfall_past_60min",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "rg5427",
+        "attributes": "rainfall",
+        "feature_label": "raingage.rg5427.rainfall",
+        "source": "raingage.rg5427.rainfall",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "rg5427",
+        "attributes": "rainfall_past_15min",
+        "feature_label": "raingage.rg5427.rainfall_past_15min",
+        "source": "raingage.rg5427.rainfall_past_15min",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "raingage",
+        "id": "rg5427",
+        "attributes": "rainfall_past_60min",
+        "feature_label": "raingage.rg5427.rainfall_past_60min",
+        "source": "raingage.rg5427.rainfall_past_60min",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "system",
+        "id": "",
+        "attributes": "time_sin",
+        "feature_label": "system.time_sin",
+        "source": "system.time_sin",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      },
+      {
+        "domain": "system",
+        "id": "",
+        "attributes": "time_cos",
+        "feature_label": "system.time_cos",
+        "source": "system.time_cos",
+        "transform": "",
+        "scale": "",
+        "center": "",
+        "clip": ""
+      }
+    ],
+    "control_specs": [
+      {
+        "asset_type": "pump",
+        "target_name": "G71F68Yp1",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.0,
+          1.0
+        ],
+        "label": null
+      },
+      {
+        "asset_type": "orifice",
+        "target_name": "G71F05R_skylo1",
+        "control_field": "setting",
+        "action_mode": "discrete",
+        "bounds": null,
+        "discrete_values": [
+          0.0,
+          1.0
+        ],
+        "label": null
+      }
+    ],
+    "metric_specs": [
+      {
+        "signal": {
+          "name": "cso_volume",
+          "sources": [
+            "link.G71F68Yout1.flow"
+          ],
+          "input_temporal": "rate",
+          "time_transform": "integral",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Combined sewer overflow volume discharged from the G71F68Y basin outlet.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      },
+      {
+        "signal": {
+          "name": "pumpback_volume",
+          "sources": [
+            "link.G71F68Yp1.flow"
+          ],
+          "input_temporal": "rate",
+          "time_transform": "integral",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "Volume pumped back from G71F68Y to the sewer main at G71F06R.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      },
+      {
+        "signal": {
+          "name": "flood_volume",
+          "sources": [
+            "system.routing_stats.flooding"
+          ],
+          "input_temporal": "cumulative",
+          "time_transform": "delta",
+          "aggregation": "sum",
+          "negative_handling": "clamp_zero",
+          "unit": "m3",
+          "description": "System-wide SWMM flooding volume during the current control step.",
+          "tags": []
+        },
+        "exposure": {
+          "episode_aggregation": "sum"
+        }
+      }
+    ],
+    "env_options": {
+      "auto_configure_swmm_reporting": true,
+      "compute_legacy_diagnostics": false
+    }
+  }
+}

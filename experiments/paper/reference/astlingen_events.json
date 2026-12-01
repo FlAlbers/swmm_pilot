@@ -1,0 +1,3648 @@
+{
+  "selection_seed": 410,
+  "source_catalog_sha256": "6b4a483df731a3b3b08260f77a8039072340c6b6b1fd9f6faa78564fab7dc0d0",
+  "catalog_settings": {
+    "interevent_dry_hours": 6.0,
+    "min_event_avg_depth_mm": 0.5,
+    "default_simulation_lead_hours": 6.0,
+    "default_simulation_tail_hours": 12.0,
+    "rain_gage_ids": [
+      "RG1",
+      "RG2",
+      "RG3",
+      "RG4"
+    ]
+  },
+  "selection_filters": {
+    "event_years": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009
+    ],
+    "min_avg_depth_mm": 7.0,
+    "max_duration_hours": 24.0
+  },
+  "splits": {
+    "train": [
+      "astlingen_20080930_0410",
+      "astlingen_20050216_0405",
+      "astlingen_20021112_1700",
+      "astlingen_20040224_2230",
+      "astlingen_20071020_0650",
+      "astlingen_20091029_1035",
+      "astlingen_20080811_1930",
+      "astlingen_20090603_1910",
+      "astlingen_20061007_1340",
+      "astlingen_20031115_1010",
+      "astlingen_20001223_1905",
+      "astlingen_20040929_1300",
+      "astlingen_20091114_0900",
+      "astlingen_20090531_0825",
+      "astlingen_20091118_0030",
+      "astlingen_20070404_1225",
+      "astlingen_20031104_0055",
+      "astlingen_20080703_1830",
+      "astlingen_20040914_1725",
+      "astlingen_20080829_1530",
+      "astlingen_20031008_1745",
+      "astlingen_20010731_0205",
+      "astlingen_20010518_1915",
+      "astlingen_20091009_2225",
+      "astlingen_20010522_0130",
+      "astlingen_20001021_1435",
+      "astlingen_20060506_1340",
+      "astlingen_20091207_2015",
+      "astlingen_20051024_0110",
+      "astlingen_20080708_1125",
+      "astlingen_20061205_1205",
+      "astlingen_20080330_1805",
+      "astlingen_20070822_2140",
+      "astlingen_20001004_1925",
+      "astlingen_20000124_1535",
+      "astlingen_20061215_1655",
+      "astlingen_20060208_1840",
+      "astlingen_20020902_1755",
+      "astlingen_20090312_0210",
+      "astlingen_20060928_1515",
+      "astlingen_20080628_1905",
+      "astlingen_20030711_2325",
+      "astlingen_20030526_0415",
+      "astlingen_20040703_0650",
+      "astlingen_20010824_2325",
+      "astlingen_20081210_0905",
+      "astlingen_20000301_1555",
+      "astlingen_20030808_1310",
+      "astlingen_20071115_1800",
+      "astlingen_20010509_1305",
+      "astlingen_20000318_2220",
+      "astlingen_20050112_1445",
+      "astlingen_20020514_1340",
+      "astlingen_20070718_0535",
+      "astlingen_20081208_2320",
+      "astlingen_20090328_0815",
+      "astlingen_20041216_1730",
+      "astlingen_20051027_0840",
+      "astlingen_20060706_2240",
+      "astlingen_20011201_1625",
+      "astlingen_20050417_1250",
+      "astlingen_20001117_2355",
+      "astlingen_20000720_0740",
+      "astlingen_20070723_1905",
+      "astlingen_20061016_1510",
+      "astlingen_20030914_2035",
+      "astlingen_20071109_1655",
+      "astlingen_20021113_0850",
+      "astlingen_20070830_2150",
+      "astlingen_20040102_1615",
+      "astlingen_20091001_1420",
+      "astlingen_20020517_0320",
+      "astlingen_20090213_1540",
+      "astlingen_20010814_1140",
+      "astlingen_20010714_1915",
+      "astlingen_20070208_0750",
+      "astlingen_20010927_0030",
+      "astlingen_20000726_0900",
+      "astlingen_20070904_0005",
+      "astlingen_20050801_0140",
+      "astlingen_20030202_2300",
+      "astlingen_20000725_0135",
+      "astlingen_20060909_0520",
+      "astlingen_20070125_1300",
+      "astlingen_20080922_0710",
+      "astlingen_20060808_0155",
+      "astlingen_20090920_0200",
+      "astlingen_20091103_0555",
+      "astlingen_20061207_1430",
+      "astlingen_20040727_0810",
+      "astlingen_20080229_2355",
+      "astlingen_20060805_0250",
+      "astlingen_20010119_0425",
+      "astlingen_20050107_0550",
+      "astlingen_20041202_2325",
+      "astlingen_20021227_1715",
+      "astlingen_20011002_0535",
+      "astlingen_20060222_0140",
+      "astlingen_20090427_0145",
+      "astlingen_20050808_2210"
+    ],
+    "validation": [
+      "astlingen_20050916_1635",
+      "astlingen_20021023_1345",
+      "astlingen_20040527_0625",
+      "astlingen_20000819_1150",
+      "astlingen_20060509_1710",
+      "astlingen_20011021_1555",
+      "astlingen_20011127_0655",
+      "astlingen_20020702_1050",
+      "astlingen_20020813_0805",
+      "astlingen_20060301_1340",
+      "astlingen_20090430_1900",
+      "astlingen_20081010_1440",
+      "astlingen_20031208_1600",
+      "astlingen_20010302_2250",
+      "astlingen_20040529_1505",
+      "astlingen_20091217_0845",
+      "astlingen_20000420_1005",
+      "astlingen_20040124_0545",
+      "astlingen_20090118_0015",
+      "astlingen_20010919_1140"
+    ],
+    "test": [
+      "astlingen_20001001_0615",
+      "astlingen_20001019_1250",
+      "astlingen_20010722_1435",
+      "astlingen_20020730_0930",
+      "astlingen_20030307_2040",
+      "astlingen_20030627_2110",
+      "astlingen_20031013_1545",
+      "astlingen_20031026_0135",
+      "astlingen_20040521_2100",
+      "astlingen_20050822_2035",
+      "astlingen_20060821_2340",
+      "astlingen_20070215_1540",
+      "astlingen_20070223_1350",
+      "astlingen_20070725_0105",
+      "astlingen_20071117_2015",
+      "astlingen_20080724_1525",
+      "astlingen_20081005_1955",
+      "astlingen_20090307_0940",
+      "astlingen_20090313_1745"
+    ],
+    "training_pool": [
+      "astlingen_20000124_1535",
+      "astlingen_20000126_1855",
+      "astlingen_20000301_1555",
+      "astlingen_20000318_2220",
+      "astlingen_20000510_1100",
+      "astlingen_20000717_2245",
+      "astlingen_20000720_0740",
+      "astlingen_20000721_2255",
+      "astlingen_20000725_0135",
+      "astlingen_20000726_0900",
+      "astlingen_20000727_1435",
+      "astlingen_20000825_1700",
+      "astlingen_20000929_1340",
+      "astlingen_20001004_1925",
+      "astlingen_20001015_1200",
+      "astlingen_20001021_1435",
+      "astlingen_20001025_1310",
+      "astlingen_20001117_2355",
+      "astlingen_20001206_1830",
+      "astlingen_20001223_1905",
+      "astlingen_20010119_0425",
+      "astlingen_20010313_1045",
+      "astlingen_20010413_0730",
+      "astlingen_20010416_0735",
+      "astlingen_20010503_0105",
+      "astlingen_20010509_1305",
+      "astlingen_20010518_1915",
+      "astlingen_20010522_0130",
+      "astlingen_20010714_1915",
+      "astlingen_20010715_2100",
+      "astlingen_20010726_2005",
+      "astlingen_20010731_0205",
+      "astlingen_20010814_1140",
+      "astlingen_20010824_2325",
+      "astlingen_20010927_0030",
+      "astlingen_20010927_2215",
+      "astlingen_20011002_0535",
+      "astlingen_20011117_1835",
+      "astlingen_20011201_1625",
+      "astlingen_20011203_1500",
+      "astlingen_20020110_1835",
+      "astlingen_20020514_1340",
+      "astlingen_20020517_0320",
+      "astlingen_20020629_0745",
+      "astlingen_20020801_1120",
+      "astlingen_20020803_1540",
+      "astlingen_20020902_1755",
+      "astlingen_20020903_0905",
+      "astlingen_20020910_1525",
+      "astlingen_20020926_1640",
+      "astlingen_20021004_2245",
+      "astlingen_20021112_1700",
+      "astlingen_20021113_0850",
+      "astlingen_20021124_1405",
+      "astlingen_20021227_1715",
+      "astlingen_20030124_1600",
+      "astlingen_20030202_2300",
+      "astlingen_20030219_2250",
+      "astlingen_20030326_0310",
+      "astlingen_20030526_0415",
+      "astlingen_20030711_2325",
+      "astlingen_20030808_1310",
+      "astlingen_20030908_0105",
+      "astlingen_20030914_2035",
+      "astlingen_20031008_1745",
+      "astlingen_20031104_0055",
+      "astlingen_20031115_1010",
+      "astlingen_20040102_1615",
+      "astlingen_20040104_1710",
+      "astlingen_20040221_2300",
+      "astlingen_20040224_2230",
+      "astlingen_20040319_1900",
+      "astlingen_20040703_0650",
+      "astlingen_20040712_1700",
+      "astlingen_20040727_0810",
+      "astlingen_20040914_1725",
+      "astlingen_20040929_1300",
+      "astlingen_20041008_2215",
+      "astlingen_20041011_2000",
+      "astlingen_20041016_0950",
+      "astlingen_20041018_0110",
+      "astlingen_20041029_1120",
+      "astlingen_20041202_2325",
+      "astlingen_20041216_1730",
+      "astlingen_20050107_0550",
+      "astlingen_20050112_1445",
+      "astlingen_20050216_0405",
+      "astlingen_20050219_1410",
+      "astlingen_20050417_1250",
+      "astlingen_20050801_0140",
+      "astlingen_20050808_2210",
+      "astlingen_20050817_1030",
+      "astlingen_20050924_0045",
+      "astlingen_20050927_1610",
+      "astlingen_20051005_1645",
+      "astlingen_20051007_1410",
+      "astlingen_20051009_0250",
+      "astlingen_20051019_1825",
+      "astlingen_20051024_0110",
+      "astlingen_20051027_0840",
+      "astlingen_20051213_0710",
+      "astlingen_20060208_1840",
+      "astlingen_20060219_2215",
+      "astlingen_20060222_0140",
+      "astlingen_20060324_0320",
+      "astlingen_20060506_1340",
+      "astlingen_20060706_2240",
+      "astlingen_20060805_0250",
+      "astlingen_20060808_0155",
+      "astlingen_20060813_0420",
+      "astlingen_20060909_0520",
+      "astlingen_20060914_0030",
+      "astlingen_20060928_1515",
+      "astlingen_20061007_1340",
+      "astlingen_20061016_1510",
+      "astlingen_20061028_0545",
+      "astlingen_20061102_0645",
+      "astlingen_20061205_1205",
+      "astlingen_20061207_1430",
+      "astlingen_20061215_1655",
+      "astlingen_20070125_1300",
+      "astlingen_20070208_0750",
+      "astlingen_20070224_1700",
+      "astlingen_20070319_1410",
+      "astlingen_20070404_1225",
+      "astlingen_20070522_0505",
+      "astlingen_20070709_1205",
+      "astlingen_20070718_0535",
+      "astlingen_20070723_1905",
+      "astlingen_20070822_2140",
+      "astlingen_20070830_2150",
+      "astlingen_20070904_0005",
+      "astlingen_20070926_0640",
+      "astlingen_20071020_0650",
+      "astlingen_20071109_1655",
+      "astlingen_20071112_0955",
+      "astlingen_20071113_1435",
+      "astlingen_20071115_1800",
+      "astlingen_20071224_2110",
+      "astlingen_20071227_1740",
+      "astlingen_20080107_1350",
+      "astlingen_20080229_2355",
+      "astlingen_20080330_1805",
+      "astlingen_20080418_1535",
+      "astlingen_20080526_0305",
+      "astlingen_20080628_1905",
+      "astlingen_20080703_1830",
+      "astlingen_20080708_1125",
+      "astlingen_20080811_1930",
+      "astlingen_20080813_0035",
+      "astlingen_20080829_1530",
+      "astlingen_20080921_1405",
+      "astlingen_20080922_0710",
+      "astlingen_20080925_1325",
+      "astlingen_20080930_0410",
+      "astlingen_20081102_1010",
+      "astlingen_20081208_2320",
+      "astlingen_20081210_0905",
+      "astlingen_20090213_1540",
+      "astlingen_20090228_0305",
+      "astlingen_20090312_0210",
+      "astlingen_20090328_0815",
+      "astlingen_20090427_0145",
+      "astlingen_20090531_0825",
+      "astlingen_20090603_1910",
+      "astlingen_20090628_1045",
+      "astlingen_20090705_1305",
+      "astlingen_20090824_0540",
+      "astlingen_20090920_0200",
+      "astlingen_20091001_1420",
+      "astlingen_20091009_2225",
+      "astlingen_20091012_0350",
+      "astlingen_20091025_1935",
+      "astlingen_20091029_1035",
+      "astlingen_20091103_0555",
+      "astlingen_20091114_0900",
+      "astlingen_20091118_0030",
+      "astlingen_20091207_2015",
+      "astlingen_20091210_0325",
+      "astlingen_20091218_1455"
+    ]
+  },
+  "events": {
+    "astlingen_20000124_1535": {
+      "rain_start": "2000-01-24T15:35:00",
+      "rain_end": "2000-01-25T06:50:00",
+      "duration_hours": 15.25,
+      "avg_depth_mm": 8.862499999999999,
+      "peak_intensity_mm_per_hour": 8.76,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/24/2000",
+          "START_TIME": "09:35:00",
+          "END_DATE": "01/25/2000",
+          "END_TIME": "18:50:00"
+        }
+      }
+    },
+    "astlingen_20000126_1855": {
+      "rain_start": "2000-01-26T18:55:00",
+      "rain_end": "2000-01-27T16:15:00",
+      "duration_hours": 21.333333333333332,
+      "avg_depth_mm": 9.119999999999994,
+      "peak_intensity_mm_per_hour": 5.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/26/2000",
+          "START_TIME": "12:55:00",
+          "END_DATE": "01/28/2000",
+          "END_TIME": "04:15:00"
+        }
+      }
+    },
+    "astlingen_20000301_1555": {
+      "rain_start": "2000-03-01T15:55:00",
+      "rain_end": "2000-03-02T12:15:00",
+      "duration_hours": 20.333333333333332,
+      "avg_depth_mm": 8.102499999999997,
+      "peak_intensity_mm_per_hour": 7.2,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/01/2000",
+          "START_TIME": "09:55:00",
+          "END_DATE": "03/03/2000",
+          "END_TIME": "00:15:00"
+        }
+      }
+    },
+    "astlingen_20000318_2220": {
+      "rain_start": "2000-03-18T22:20:00",
+      "rain_end": "2000-03-19T22:05:00",
+      "duration_hours": 23.75,
+      "avg_depth_mm": 8.687499999999996,
+      "peak_intensity_mm_per_hour": 4.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/18/2000",
+          "START_TIME": "16:20:00",
+          "END_DATE": "03/20/2000",
+          "END_TIME": "10:05:00"
+        }
+      }
+    },
+    "astlingen_20000420_1005": {
+      "rain_start": "2000-04-20T10:05:00",
+      "rain_end": "2000-04-20T21:05:00",
+      "duration_hours": 11.0,
+      "avg_depth_mm": 8.27,
+      "peak_intensity_mm_per_hour": 8.399999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/20/2000",
+          "START_TIME": "04:05:00",
+          "END_DATE": "04/21/2000",
+          "END_TIME": "09:05:00"
+        }
+      }
+    },
+    "astlingen_20000510_1100": {
+      "rain_start": "2000-05-10T11:00:00",
+      "rain_end": "2000-05-11T03:50:00",
+      "duration_hours": 16.833333333333332,
+      "avg_depth_mm": 9.127499999999998,
+      "peak_intensity_mm_per_hour": 8.16,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/10/2000",
+          "START_TIME": "05:00:00",
+          "END_DATE": "05/11/2000",
+          "END_TIME": "15:50:00"
+        }
+      }
+    },
+    "astlingen_20000717_2245": {
+      "rain_start": "2000-07-17T22:45:00",
+      "rain_end": "2000-07-18T11:20:00",
+      "duration_hours": 12.583333333333334,
+      "avg_depth_mm": 11.127499999999996,
+      "peak_intensity_mm_per_hour": 24.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/17/2000",
+          "START_TIME": "16:45:00",
+          "END_DATE": "07/18/2000",
+          "END_TIME": "23:20:00"
+        }
+      }
+    },
+    "astlingen_20000720_0740": {
+      "rain_start": "2000-07-20T07:40:00",
+      "rain_end": "2000-07-21T03:35:00",
+      "duration_hours": 19.916666666666668,
+      "avg_depth_mm": 11.057499999999996,
+      "peak_intensity_mm_per_hour": 20.52,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/20/2000",
+          "START_TIME": "01:40:00",
+          "END_DATE": "07/21/2000",
+          "END_TIME": "15:35:00"
+        }
+      }
+    },
+    "astlingen_20000721_2255": {
+      "rain_start": "2000-07-21T22:55:00",
+      "rain_end": "2000-07-22T08:30:00",
+      "duration_hours": 9.583333333333334,
+      "avg_depth_mm": 9.249999999999998,
+      "peak_intensity_mm_per_hour": 21.840000000000003,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/21/2000",
+          "START_TIME": "16:55:00",
+          "END_DATE": "07/22/2000",
+          "END_TIME": "20:30:00"
+        }
+      }
+    },
+    "astlingen_20000725_0135": {
+      "rain_start": "2000-07-25T01:35:00",
+      "rain_end": "2000-07-25T16:15:00",
+      "duration_hours": 14.666666666666666,
+      "avg_depth_mm": 8.982499999999998,
+      "peak_intensity_mm_per_hour": 11.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/24/2000",
+          "START_TIME": "19:35:00",
+          "END_DATE": "07/26/2000",
+          "END_TIME": "04:15:00"
+        }
+      }
+    },
+    "astlingen_20000726_0900": {
+      "rain_start": "2000-07-26T09:00:00",
+      "rain_end": "2000-07-26T23:55:00",
+      "duration_hours": 14.916666666666666,
+      "avg_depth_mm": 17.659999999999997,
+      "peak_intensity_mm_per_hour": 6.959999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/26/2000",
+          "START_TIME": "03:00:00",
+          "END_DATE": "07/27/2000",
+          "END_TIME": "11:55:00"
+        }
+      }
+    },
+    "astlingen_20000727_1435": {
+      "rain_start": "2000-07-27T14:35:00",
+      "rain_end": "2000-07-28T02:55:00",
+      "duration_hours": 12.333333333333334,
+      "avg_depth_mm": 9.827499999999997,
+      "peak_intensity_mm_per_hour": 4.68,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/27/2000",
+          "START_TIME": "08:35:00",
+          "END_DATE": "07/28/2000",
+          "END_TIME": "14:55:00"
+        }
+      }
+    },
+    "astlingen_20000819_1150": {
+      "rain_start": "2000-08-19T11:50:00",
+      "rain_end": "2000-08-19T18:40:00",
+      "duration_hours": 6.833333333333333,
+      "avg_depth_mm": 21.525,
+      "peak_intensity_mm_per_hour": 72.72,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/19/2000",
+          "START_TIME": "05:50:00",
+          "END_DATE": "08/20/2000",
+          "END_TIME": "06:40:00"
+        }
+      }
+    },
+    "astlingen_20000825_1700": {
+      "rain_start": "2000-08-25T17:00:00",
+      "rain_end": "2000-08-25T18:30:00",
+      "duration_hours": 1.5,
+      "avg_depth_mm": 18.5775,
+      "peak_intensity_mm_per_hour": 119.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/25/2000",
+          "START_TIME": "11:00:00",
+          "END_DATE": "08/26/2000",
+          "END_TIME": "06:30:00"
+        }
+      }
+    },
+    "astlingen_20000929_1340": {
+      "rain_start": "2000-09-29T13:40:00",
+      "rain_end": "2000-09-29T19:40:00",
+      "duration_hours": 6.0,
+      "avg_depth_mm": 7.25,
+      "peak_intensity_mm_per_hour": 28.2,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/29/2000",
+          "START_TIME": "07:40:00",
+          "END_DATE": "09/30/2000",
+          "END_TIME": "07:40:00"
+        }
+      }
+    },
+    "astlingen_20001001_0615": {
+      "rain_start": "2000-10-01T06:15:00",
+      "rain_end": "2000-10-01T19:35:00",
+      "duration_hours": 13.333333333333334,
+      "avg_depth_mm": 8.2675,
+      "peak_intensity_mm_per_hour": 26.880000000000003,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/01/2000",
+          "START_TIME": "00:15:00",
+          "END_DATE": "10/02/2000",
+          "END_TIME": "07:35:00"
+        }
+      }
+    },
+    "astlingen_20001004_1925": {
+      "rain_start": "2000-10-04T19:25:00",
+      "rain_end": "2000-10-05T00:35:00",
+      "duration_hours": 5.166666666666667,
+      "avg_depth_mm": 23.805,
+      "peak_intensity_mm_per_hour": 56.28000000000001,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/04/2000",
+          "START_TIME": "13:25:00",
+          "END_DATE": "10/05/2000",
+          "END_TIME": "12:35:00"
+        }
+      }
+    },
+    "astlingen_20001015_1200": {
+      "rain_start": "2000-10-15T12:00:00",
+      "rain_end": "2000-10-15T21:05:00",
+      "duration_hours": 9.083333333333334,
+      "avg_depth_mm": 11.4775,
+      "peak_intensity_mm_per_hour": 78.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/15/2000",
+          "START_TIME": "06:00:00",
+          "END_DATE": "10/16/2000",
+          "END_TIME": "09:05:00"
+        }
+      }
+    },
+    "astlingen_20001019_1250": {
+      "rain_start": "2000-10-19T12:50:00",
+      "rain_end": "2000-10-19T21:50:00",
+      "duration_hours": 9.0,
+      "avg_depth_mm": 8.844999999999999,
+      "peak_intensity_mm_per_hour": 54.480000000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/19/2000",
+          "START_TIME": "06:50:00",
+          "END_DATE": "10/20/2000",
+          "END_TIME": "09:50:00"
+        }
+      }
+    },
+    "astlingen_20001021_1435": {
+      "rain_start": "2000-10-21T14:35:00",
+      "rain_end": "2000-10-22T03:15:00",
+      "duration_hours": 12.666666666666666,
+      "avg_depth_mm": 10.2425,
+      "peak_intensity_mm_per_hour": 15.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/21/2000",
+          "START_TIME": "08:35:00",
+          "END_DATE": "10/22/2000",
+          "END_TIME": "15:15:00"
+        }
+      }
+    },
+    "astlingen_20001025_1310": {
+      "rain_start": "2000-10-25T13:10:00",
+      "rain_end": "2000-10-25T23:05:00",
+      "duration_hours": 9.916666666666666,
+      "avg_depth_mm": 9.700000000000001,
+      "peak_intensity_mm_per_hour": 55.800000000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/25/2000",
+          "START_TIME": "07:10:00",
+          "END_DATE": "10/26/2000",
+          "END_TIME": "11:05:00"
+        }
+      }
+    },
+    "astlingen_20001117_2355": {
+      "rain_start": "2000-11-17T23:55:00",
+      "rain_end": "2000-11-18T10:10:00",
+      "duration_hours": 10.25,
+      "avg_depth_mm": 9.202499999999997,
+      "peak_intensity_mm_per_hour": 7.44,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/17/2000",
+          "START_TIME": "17:55:00",
+          "END_DATE": "11/18/2000",
+          "END_TIME": "22:10:00"
+        }
+      }
+    },
+    "astlingen_20001206_1830": {
+      "rain_start": "2000-12-06T18:30:00",
+      "rain_end": "2000-12-06T23:25:00",
+      "duration_hours": 4.916666666666667,
+      "avg_depth_mm": 11.25,
+      "peak_intensity_mm_per_hour": 30.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/06/2000",
+          "START_TIME": "12:30:00",
+          "END_DATE": "12/07/2000",
+          "END_TIME": "11:25:00"
+        }
+      }
+    },
+    "astlingen_20001223_1905": {
+      "rain_start": "2000-12-23T19:05:00",
+      "rain_end": "2000-12-24T17:40:00",
+      "duration_hours": 22.583333333333332,
+      "avg_depth_mm": 8.14,
+      "peak_intensity_mm_per_hour": 18.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/23/2000",
+          "START_TIME": "13:05:00",
+          "END_DATE": "12/25/2000",
+          "END_TIME": "05:40:00"
+        }
+      }
+    },
+    "astlingen_20010119_0425": {
+      "rain_start": "2001-01-19T04:25:00",
+      "rain_end": "2001-01-19T17:05:00",
+      "duration_hours": 12.666666666666666,
+      "avg_depth_mm": 13.057499999999992,
+      "peak_intensity_mm_per_hour": 7.319999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/18/2001",
+          "START_TIME": "22:25:00",
+          "END_DATE": "01/20/2001",
+          "END_TIME": "05:05:00"
+        }
+      }
+    },
+    "astlingen_20010302_2250": {
+      "rain_start": "2001-03-02T22:50:00",
+      "rain_end": "2001-03-03T15:10:00",
+      "duration_hours": 16.333333333333332,
+      "avg_depth_mm": 10.6375,
+      "peak_intensity_mm_per_hour": 37.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/02/2001",
+          "START_TIME": "16:50:00",
+          "END_DATE": "03/04/2001",
+          "END_TIME": "03:10:00"
+        }
+      }
+    },
+    "astlingen_20010313_1045": {
+      "rain_start": "2001-03-13T10:45:00",
+      "rain_end": "2001-03-13T19:55:00",
+      "duration_hours": 9.166666666666666,
+      "avg_depth_mm": 7.845000000000001,
+      "peak_intensity_mm_per_hour": 24.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/13/2001",
+          "START_TIME": "04:45:00",
+          "END_DATE": "03/14/2001",
+          "END_TIME": "07:55:00"
+        }
+      }
+    },
+    "astlingen_20010413_0730": {
+      "rain_start": "2001-04-13T07:30:00",
+      "rain_end": "2001-04-13T16:30:00",
+      "duration_hours": 9.0,
+      "avg_depth_mm": 9.874999999999998,
+      "peak_intensity_mm_per_hour": 7.079999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/13/2001",
+          "START_TIME": "01:30:00",
+          "END_DATE": "04/14/2001",
+          "END_TIME": "04:30:00"
+        }
+      }
+    },
+    "astlingen_20010416_0735": {
+      "rain_start": "2001-04-16T07:35:00",
+      "rain_end": "2001-04-16T22:10:00",
+      "duration_hours": 14.583333333333334,
+      "avg_depth_mm": 8.569999999999997,
+      "peak_intensity_mm_per_hour": 3.6,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/16/2001",
+          "START_TIME": "01:35:00",
+          "END_DATE": "04/17/2001",
+          "END_TIME": "10:10:00"
+        }
+      }
+    },
+    "astlingen_20010503_0105": {
+      "rain_start": "2001-05-03T01:05:00",
+      "rain_end": "2001-05-03T16:30:00",
+      "duration_hours": 15.416666666666666,
+      "avg_depth_mm": 14.339999999999993,
+      "peak_intensity_mm_per_hour": 15.360000000000001,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/02/2001",
+          "START_TIME": "19:05:00",
+          "END_DATE": "05/04/2001",
+          "END_TIME": "04:30:00"
+        }
+      }
+    },
+    "astlingen_20010509_1305": {
+      "rain_start": "2001-05-09T13:05:00",
+      "rain_end": "2001-05-09T18:10:00",
+      "duration_hours": 5.083333333333333,
+      "avg_depth_mm": 10.3225,
+      "peak_intensity_mm_per_hour": 5.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/09/2001",
+          "START_TIME": "07:05:00",
+          "END_DATE": "05/10/2001",
+          "END_TIME": "06:10:00"
+        }
+      }
+    },
+    "astlingen_20010518_1915": {
+      "rain_start": "2001-05-18T19:15:00",
+      "rain_end": "2001-05-19T09:05:00",
+      "duration_hours": 13.833333333333334,
+      "avg_depth_mm": 7.1175000000000015,
+      "peak_intensity_mm_per_hour": 10.56,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/18/2001",
+          "START_TIME": "13:15:00",
+          "END_DATE": "05/19/2001",
+          "END_TIME": "21:05:00"
+        }
+      }
+    },
+    "astlingen_20010522_0130": {
+      "rain_start": "2001-05-22T01:30:00",
+      "rain_end": "2001-05-22T16:55:00",
+      "duration_hours": 15.416666666666666,
+      "avg_depth_mm": 7.137500000000003,
+      "peak_intensity_mm_per_hour": 3.24,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/21/2001",
+          "START_TIME": "19:30:00",
+          "END_DATE": "05/23/2001",
+          "END_TIME": "04:55:00"
+        }
+      }
+    },
+    "astlingen_20010714_1915": {
+      "rain_start": "2001-07-14T19:15:00",
+      "rain_end": "2001-07-15T07:00:00",
+      "duration_hours": 11.75,
+      "avg_depth_mm": 11.012499999999994,
+      "peak_intensity_mm_per_hour": 15.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/14/2001",
+          "START_TIME": "13:15:00",
+          "END_DATE": "07/15/2001",
+          "END_TIME": "19:00:00"
+        }
+      }
+    },
+    "astlingen_20010715_2100": {
+      "rain_start": "2001-07-15T21:00:00",
+      "rain_end": "2001-07-16T14:25:00",
+      "duration_hours": 17.416666666666668,
+      "avg_depth_mm": 11.677499999999998,
+      "peak_intensity_mm_per_hour": 25.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/15/2001",
+          "START_TIME": "15:00:00",
+          "END_DATE": "07/17/2001",
+          "END_TIME": "02:25:00"
+        }
+      }
+    },
+    "astlingen_20010722_1435": {
+      "rain_start": "2001-07-22T14:35:00",
+      "rain_end": "2001-07-22T23:50:00",
+      "duration_hours": 9.25,
+      "avg_depth_mm": 9.809999999999997,
+      "peak_intensity_mm_per_hour": 30.480000000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/22/2001",
+          "START_TIME": "08:35:00",
+          "END_DATE": "07/23/2001",
+          "END_TIME": "11:50:00"
+        }
+      }
+    },
+    "astlingen_20010726_2005": {
+      "rain_start": "2001-07-26T20:05:00",
+      "rain_end": "2001-07-27T12:40:00",
+      "duration_hours": 16.583333333333332,
+      "avg_depth_mm": 14.8875,
+      "peak_intensity_mm_per_hour": 91.56,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/26/2001",
+          "START_TIME": "14:05:00",
+          "END_DATE": "07/28/2001",
+          "END_TIME": "00:40:00"
+        }
+      }
+    },
+    "astlingen_20010731_0205": {
+      "rain_start": "2001-07-31T02:05:00",
+      "rain_end": "2001-07-31T15:10:00",
+      "duration_hours": 13.083333333333334,
+      "avg_depth_mm": 14.389999999999999,
+      "peak_intensity_mm_per_hour": 37.44,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/30/2001",
+          "START_TIME": "20:05:00",
+          "END_DATE": "08/01/2001",
+          "END_TIME": "03:10:00"
+        }
+      }
+    },
+    "astlingen_20010814_1140": {
+      "rain_start": "2001-08-14T11:40:00",
+      "rain_end": "2001-08-14T19:35:00",
+      "duration_hours": 7.916666666666667,
+      "avg_depth_mm": 12.0175,
+      "peak_intensity_mm_per_hour": 67.67999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/14/2001",
+          "START_TIME": "05:40:00",
+          "END_DATE": "08/15/2001",
+          "END_TIME": "07:35:00"
+        }
+      }
+    },
+    "astlingen_20010824_2325": {
+      "rain_start": "2001-08-24T23:25:00",
+      "rain_end": "2001-08-25T16:25:00",
+      "duration_hours": 17.0,
+      "avg_depth_mm": 12.549999999999997,
+      "peak_intensity_mm_per_hour": 34.92,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/24/2001",
+          "START_TIME": "17:25:00",
+          "END_DATE": "08/26/2001",
+          "END_TIME": "04:25:00"
+        }
+      }
+    },
+    "astlingen_20010919_1140": {
+      "rain_start": "2001-09-19T11:40:00",
+      "rain_end": "2001-09-19T18:15:00",
+      "duration_hours": 6.583333333333333,
+      "avg_depth_mm": 9.535,
+      "peak_intensity_mm_per_hour": 60.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/19/2001",
+          "START_TIME": "05:40:00",
+          "END_DATE": "09/20/2001",
+          "END_TIME": "06:15:00"
+        }
+      }
+    },
+    "astlingen_20010927_0030": {
+      "rain_start": "2001-09-27T00:30:00",
+      "rain_end": "2001-09-27T10:05:00",
+      "duration_hours": 9.583333333333334,
+      "avg_depth_mm": 18.925000000000004,
+      "peak_intensity_mm_per_hour": 12.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/26/2001",
+          "START_TIME": "18:30:00",
+          "END_DATE": "09/27/2001",
+          "END_TIME": "22:05:00"
+        }
+      }
+    },
+    "astlingen_20010927_2215": {
+      "rain_start": "2001-09-27T22:15:00",
+      "rain_end": "2001-09-28T19:25:00",
+      "duration_hours": 21.166666666666668,
+      "avg_depth_mm": 26.865000000000002,
+      "peak_intensity_mm_per_hour": 15.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/27/2001",
+          "START_TIME": "16:15:00",
+          "END_DATE": "09/29/2001",
+          "END_TIME": "07:25:00"
+        }
+      }
+    },
+    "astlingen_20011002_0535": {
+      "rain_start": "2001-10-02T05:35:00",
+      "rain_end": "2001-10-02T14:40:00",
+      "duration_hours": 9.083333333333334,
+      "avg_depth_mm": 16.865000000000002,
+      "peak_intensity_mm_per_hour": 37.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/01/2001",
+          "START_TIME": "23:35:00",
+          "END_DATE": "10/03/2001",
+          "END_TIME": "02:40:00"
+        }
+      }
+    },
+    "astlingen_20011021_1555": {
+      "rain_start": "2001-10-21T15:55:00",
+      "rain_end": "2001-10-22T13:50:00",
+      "duration_hours": 21.916666666666668,
+      "avg_depth_mm": 30.600000000000012,
+      "peak_intensity_mm_per_hour": 23.64,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/21/2001",
+          "START_TIME": "09:55:00",
+          "END_DATE": "10/23/2001",
+          "END_TIME": "01:50:00"
+        }
+      }
+    },
+    "astlingen_20011117_1835": {
+      "rain_start": "2001-11-17T18:35:00",
+      "rain_end": "2001-11-18T14:45:00",
+      "duration_hours": 20.166666666666668,
+      "avg_depth_mm": 13.497499999999992,
+      "peak_intensity_mm_per_hour": 14.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/17/2001",
+          "START_TIME": "12:35:00",
+          "END_DATE": "11/19/2001",
+          "END_TIME": "02:45:00"
+        }
+      }
+    },
+    "astlingen_20011127_0655": {
+      "rain_start": "2001-11-27T06:55:00",
+      "rain_end": "2001-11-28T04:55:00",
+      "duration_hours": 22.0,
+      "avg_depth_mm": 24.509999999999998,
+      "peak_intensity_mm_per_hour": 6.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/27/2001",
+          "START_TIME": "00:55:00",
+          "END_DATE": "11/28/2001",
+          "END_TIME": "16:55:00"
+        }
+      }
+    },
+    "astlingen_20011201_1625": {
+      "rain_start": "2001-12-01T16:25:00",
+      "rain_end": "2001-12-01T23:50:00",
+      "duration_hours": 7.416666666666667,
+      "avg_depth_mm": 9.812499999999998,
+      "peak_intensity_mm_per_hour": 21.72,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/01/2001",
+          "START_TIME": "10:25:00",
+          "END_DATE": "12/02/2001",
+          "END_TIME": "11:50:00"
+        }
+      }
+    },
+    "astlingen_20011203_1500": {
+      "rain_start": "2001-12-03T15:00:00",
+      "rain_end": "2001-12-03T23:00:00",
+      "duration_hours": 8.0,
+      "avg_depth_mm": 10.7775,
+      "peak_intensity_mm_per_hour": 52.92,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/03/2001",
+          "START_TIME": "09:00:00",
+          "END_DATE": "12/04/2001",
+          "END_TIME": "11:00:00"
+        }
+      }
+    },
+    "astlingen_20020110_1835": {
+      "rain_start": "2002-01-10T18:35:00",
+      "rain_end": "2002-01-11T15:45:00",
+      "duration_hours": 21.166666666666668,
+      "avg_depth_mm": 8.469999999999995,
+      "peak_intensity_mm_per_hour": 7.319999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/10/2002",
+          "START_TIME": "12:35:00",
+          "END_DATE": "01/12/2002",
+          "END_TIME": "03:45:00"
+        }
+      }
+    },
+    "astlingen_20020514_1340": {
+      "rain_start": "2002-05-14T13:40:00",
+      "rain_end": "2002-05-15T08:30:00",
+      "duration_hours": 18.833333333333332,
+      "avg_depth_mm": 8.5725,
+      "peak_intensity_mm_per_hour": 4.92,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/14/2002",
+          "START_TIME": "07:40:00",
+          "END_DATE": "05/15/2002",
+          "END_TIME": "20:30:00"
+        }
+      }
+    },
+    "astlingen_20020517_0320": {
+      "rain_start": "2002-05-17T03:20:00",
+      "rain_end": "2002-05-18T00:00:00",
+      "duration_hours": 20.666666666666668,
+      "avg_depth_mm": 20.429999999999996,
+      "peak_intensity_mm_per_hour": 70.67999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/16/2002",
+          "START_TIME": "21:20:00",
+          "END_DATE": "05/18/2002",
+          "END_TIME": "12:00:00"
+        }
+      }
+    },
+    "astlingen_20020629_0745": {
+      "rain_start": "2002-06-29T07:45:00",
+      "rain_end": "2002-06-29T18:00:00",
+      "duration_hours": 10.25,
+      "avg_depth_mm": 10.454999999999998,
+      "peak_intensity_mm_per_hour": 32.519999999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/29/2002",
+          "START_TIME": "01:45:00",
+          "END_DATE": "06/30/2002",
+          "END_TIME": "06:00:00"
+        }
+      }
+    },
+    "astlingen_20020702_1050": {
+      "rain_start": "2002-07-02T10:50:00",
+      "rain_end": "2002-07-02T23:00:00",
+      "duration_hours": 12.166666666666666,
+      "avg_depth_mm": 8.099999999999998,
+      "peak_intensity_mm_per_hour": 35.64,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/02/2002",
+          "START_TIME": "04:50:00",
+          "END_DATE": "07/03/2002",
+          "END_TIME": "11:00:00"
+        }
+      }
+    },
+    "astlingen_20020730_0930": {
+      "rain_start": "2002-07-30T09:30:00",
+      "rain_end": "2002-07-30T10:35:00",
+      "duration_hours": 1.0833333333333333,
+      "avg_depth_mm": 9.13,
+      "peak_intensity_mm_per_hour": 113.16,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/30/2002",
+          "START_TIME": "03:30:00",
+          "END_DATE": "07/30/2002",
+          "END_TIME": "22:35:00"
+        }
+      }
+    },
+    "astlingen_20020801_1120": {
+      "rain_start": "2002-08-01T11:20:00",
+      "rain_end": "2002-08-01T15:20:00",
+      "duration_hours": 4.0,
+      "avg_depth_mm": 7.4275,
+      "peak_intensity_mm_per_hour": 11.160000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/01/2002",
+          "START_TIME": "05:20:00",
+          "END_DATE": "08/02/2002",
+          "END_TIME": "03:20:00"
+        }
+      }
+    },
+    "astlingen_20020803_1540": {
+      "rain_start": "2002-08-03T15:40:00",
+      "rain_end": "2002-08-04T06:00:00",
+      "duration_hours": 14.333333333333334,
+      "avg_depth_mm": 24.492500000000007,
+      "peak_intensity_mm_per_hour": 54.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/03/2002",
+          "START_TIME": "09:40:00",
+          "END_DATE": "08/04/2002",
+          "END_TIME": "18:00:00"
+        }
+      }
+    },
+    "astlingen_20020813_0805": {
+      "rain_start": "2002-08-13T08:05:00",
+      "rain_end": "2002-08-13T20:15:00",
+      "duration_hours": 12.166666666666666,
+      "avg_depth_mm": 17.670000000000005,
+      "peak_intensity_mm_per_hour": 9.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/13/2002",
+          "START_TIME": "02:05:00",
+          "END_DATE": "08/14/2002",
+          "END_TIME": "08:15:00"
+        }
+      }
+    },
+    "astlingen_20020902_1755": {
+      "rain_start": "2002-09-02T17:55:00",
+      "rain_end": "2002-09-03T01:50:00",
+      "duration_hours": 7.916666666666667,
+      "avg_depth_mm": 17.8325,
+      "peak_intensity_mm_per_hour": 28.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/02/2002",
+          "START_TIME": "11:55:00",
+          "END_DATE": "09/03/2002",
+          "END_TIME": "13:50:00"
+        }
+      }
+    },
+    "astlingen_20020903_0905": {
+      "rain_start": "2002-09-03T09:05:00",
+      "rain_end": "2002-09-03T21:40:00",
+      "duration_hours": 12.583333333333334,
+      "avg_depth_mm": 11.854999999999999,
+      "peak_intensity_mm_per_hour": 13.559999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/03/2002",
+          "START_TIME": "03:05:00",
+          "END_DATE": "09/04/2002",
+          "END_TIME": "09:40:00"
+        }
+      }
+    },
+    "astlingen_20020910_1525": {
+      "rain_start": "2002-09-10T15:25:00",
+      "rain_end": "2002-09-11T12:30:00",
+      "duration_hours": 21.083333333333332,
+      "avg_depth_mm": 11.452499999999993,
+      "peak_intensity_mm_per_hour": 18.24,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/10/2002",
+          "START_TIME": "09:25:00",
+          "END_DATE": "09/12/2002",
+          "END_TIME": "00:30:00"
+        }
+      }
+    },
+    "astlingen_20020926_1640": {
+      "rain_start": "2002-09-26T16:40:00",
+      "rain_end": "2002-09-27T00:45:00",
+      "duration_hours": 8.083333333333334,
+      "avg_depth_mm": 13.9625,
+      "peak_intensity_mm_per_hour": 52.67999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/26/2002",
+          "START_TIME": "10:40:00",
+          "END_DATE": "09/27/2002",
+          "END_TIME": "12:45:00"
+        }
+      }
+    },
+    "astlingen_20021004_2245": {
+      "rain_start": "2002-10-04T22:45:00",
+      "rain_end": "2002-10-05T09:20:00",
+      "duration_hours": 10.583333333333334,
+      "avg_depth_mm": 25.932500000000005,
+      "peak_intensity_mm_per_hour": 57.00000000000001,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/04/2002",
+          "START_TIME": "16:45:00",
+          "END_DATE": "10/05/2002",
+          "END_TIME": "21:20:00"
+        }
+      }
+    },
+    "astlingen_20021023_1345": {
+      "rain_start": "2002-10-23T13:45:00",
+      "rain_end": "2002-10-24T00:05:00",
+      "duration_hours": 10.333333333333334,
+      "avg_depth_mm": 7.485000000000001,
+      "peak_intensity_mm_per_hour": 15.720000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/23/2002",
+          "START_TIME": "07:45:00",
+          "END_DATE": "10/24/2002",
+          "END_TIME": "12:05:00"
+        }
+      }
+    },
+    "astlingen_20021112_1700": {
+      "rain_start": "2002-11-12T17:00:00",
+      "rain_end": "2002-11-12T22:45:00",
+      "duration_hours": 5.75,
+      "avg_depth_mm": 7.2075000000000005,
+      "peak_intensity_mm_per_hour": 65.64,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/12/2002",
+          "START_TIME": "11:00:00",
+          "END_DATE": "11/13/2002",
+          "END_TIME": "10:45:00"
+        }
+      }
+    },
+    "astlingen_20021113_0850": {
+      "rain_start": "2002-11-13T08:50:00",
+      "rain_end": "2002-11-13T14:30:00",
+      "duration_hours": 5.666666666666667,
+      "avg_depth_mm": 7.600000000000001,
+      "peak_intensity_mm_per_hour": 24.599999999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/13/2002",
+          "START_TIME": "02:50:00",
+          "END_DATE": "11/14/2002",
+          "END_TIME": "02:30:00"
+        }
+      }
+    },
+    "astlingen_20021124_1405": {
+      "rain_start": "2002-11-24T14:05:00",
+      "rain_end": "2002-11-25T02:10:00",
+      "duration_hours": 12.083333333333334,
+      "avg_depth_mm": 7.289999999999997,
+      "peak_intensity_mm_per_hour": 10.920000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/24/2002",
+          "START_TIME": "08:05:00",
+          "END_DATE": "11/25/2002",
+          "END_TIME": "14:10:00"
+        }
+      }
+    },
+    "astlingen_20021227_1715": {
+      "rain_start": "2002-12-27T17:15:00",
+      "rain_end": "2002-12-28T17:15:00",
+      "duration_hours": 24.0,
+      "avg_depth_mm": 12.139999999999993,
+      "peak_intensity_mm_per_hour": 8.879999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/27/2002",
+          "START_TIME": "11:15:00",
+          "END_DATE": "12/29/2002",
+          "END_TIME": "05:15:00"
+        }
+      }
+    },
+    "astlingen_20030124_1600": {
+      "rain_start": "2003-01-24T16:00:00",
+      "rain_end": "2003-01-25T14:05:00",
+      "duration_hours": 22.083333333333332,
+      "avg_depth_mm": 10.127499999999996,
+      "peak_intensity_mm_per_hour": 6.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/24/2003",
+          "START_TIME": "10:00:00",
+          "END_DATE": "01/26/2003",
+          "END_TIME": "02:05:00"
+        }
+      }
+    },
+    "astlingen_20030202_2300": {
+      "rain_start": "2003-02-02T23:00:00",
+      "rain_end": "2003-02-03T12:10:00",
+      "duration_hours": 13.166666666666666,
+      "avg_depth_mm": 12.182499999999994,
+      "peak_intensity_mm_per_hour": 5.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/02/2003",
+          "START_TIME": "17:00:00",
+          "END_DATE": "02/04/2003",
+          "END_TIME": "00:10:00"
+        }
+      }
+    },
+    "astlingen_20030219_2250": {
+      "rain_start": "2003-02-19T22:50:00",
+      "rain_end": "2003-02-20T19:50:00",
+      "duration_hours": 21.0,
+      "avg_depth_mm": 8.012499999999998,
+      "peak_intensity_mm_per_hour": 4.199999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/19/2003",
+          "START_TIME": "16:50:00",
+          "END_DATE": "02/21/2003",
+          "END_TIME": "07:50:00"
+        }
+      }
+    },
+    "astlingen_20030307_2040": {
+      "rain_start": "2003-03-07T20:40:00",
+      "rain_end": "2003-03-08T13:30:00",
+      "duration_hours": 16.833333333333332,
+      "avg_depth_mm": 10.02499999999999,
+      "peak_intensity_mm_per_hour": 4.68,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/07/2003",
+          "START_TIME": "14:40:00",
+          "END_DATE": "03/09/2003",
+          "END_TIME": "01:30:00"
+        }
+      }
+    },
+    "astlingen_20030326_0310": {
+      "rain_start": "2003-03-26T03:10:00",
+      "rain_end": "2003-03-26T22:05:00",
+      "duration_hours": 18.916666666666668,
+      "avg_depth_mm": 17.520000000000003,
+      "peak_intensity_mm_per_hour": 5.5200000000000005,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/25/2003",
+          "START_TIME": "21:10:00",
+          "END_DATE": "03/27/2003",
+          "END_TIME": "10:05:00"
+        }
+      }
+    },
+    "astlingen_20030526_0415": {
+      "rain_start": "2003-05-26T04:15:00",
+      "rain_end": "2003-05-27T03:20:00",
+      "duration_hours": 23.083333333333332,
+      "avg_depth_mm": 9.304999999999996,
+      "peak_intensity_mm_per_hour": 11.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/25/2003",
+          "START_TIME": "22:15:00",
+          "END_DATE": "05/27/2003",
+          "END_TIME": "15:20:00"
+        }
+      }
+    },
+    "astlingen_20030627_2110": {
+      "rain_start": "2003-06-27T21:10:00",
+      "rain_end": "2003-06-28T02:50:00",
+      "duration_hours": 5.666666666666667,
+      "avg_depth_mm": 8.44,
+      "peak_intensity_mm_per_hour": 23.76,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/27/2003",
+          "START_TIME": "15:10:00",
+          "END_DATE": "06/28/2003",
+          "END_TIME": "14:50:00"
+        }
+      }
+    },
+    "astlingen_20030711_2325": {
+      "rain_start": "2003-07-11T23:25:00",
+      "rain_end": "2003-07-12T12:45:00",
+      "duration_hours": 13.333333333333334,
+      "avg_depth_mm": 7.85,
+      "peak_intensity_mm_per_hour": 3.6,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/11/2003",
+          "START_TIME": "17:25:00",
+          "END_DATE": "07/13/2003",
+          "END_TIME": "00:45:00"
+        }
+      }
+    },
+    "astlingen_20030808_1310": {
+      "rain_start": "2003-08-08T13:10:00",
+      "rain_end": "2003-08-08T23:50:00",
+      "duration_hours": 10.666666666666666,
+      "avg_depth_mm": 11.5125,
+      "peak_intensity_mm_per_hour": 36.839999999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/08/2003",
+          "START_TIME": "07:10:00",
+          "END_DATE": "08/09/2003",
+          "END_TIME": "11:50:00"
+        }
+      }
+    },
+    "astlingen_20030908_0105": {
+      "rain_start": "2003-09-08T01:05:00",
+      "rain_end": "2003-09-08T15:45:00",
+      "duration_hours": 14.666666666666666,
+      "avg_depth_mm": 9.454999999999998,
+      "peak_intensity_mm_per_hour": 26.64,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/07/2003",
+          "START_TIME": "19:05:00",
+          "END_DATE": "09/09/2003",
+          "END_TIME": "03:45:00"
+        }
+      }
+    },
+    "astlingen_20030914_2035": {
+      "rain_start": "2003-09-14T20:35:00",
+      "rain_end": "2003-09-14T22:20:00",
+      "duration_hours": 1.75,
+      "avg_depth_mm": 8.2,
+      "peak_intensity_mm_per_hour": 40.32,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/14/2003",
+          "START_TIME": "14:35:00",
+          "END_DATE": "09/15/2003",
+          "END_TIME": "10:20:00"
+        }
+      }
+    },
+    "astlingen_20031008_1745": {
+      "rain_start": "2003-10-08T17:45:00",
+      "rain_end": "2003-10-09T03:40:00",
+      "duration_hours": 9.916666666666666,
+      "avg_depth_mm": 11.064999999999996,
+      "peak_intensity_mm_per_hour": 31.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/08/2003",
+          "START_TIME": "11:45:00",
+          "END_DATE": "10/09/2003",
+          "END_TIME": "15:40:00"
+        }
+      }
+    },
+    "astlingen_20031013_1545": {
+      "rain_start": "2003-10-13T15:45:00",
+      "rain_end": "2003-10-14T02:15:00",
+      "duration_hours": 10.5,
+      "avg_depth_mm": 11.089999999999995,
+      "peak_intensity_mm_per_hour": 18.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/13/2003",
+          "START_TIME": "09:45:00",
+          "END_DATE": "10/14/2003",
+          "END_TIME": "14:15:00"
+        }
+      }
+    },
+    "astlingen_20031026_0135": {
+      "rain_start": "2003-10-26T01:35:00",
+      "rain_end": "2003-10-26T11:00:00",
+      "duration_hours": 9.416666666666666,
+      "avg_depth_mm": 9.54,
+      "peak_intensity_mm_per_hour": 16.56,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/25/2003",
+          "START_TIME": "19:35:00",
+          "END_DATE": "10/26/2003",
+          "END_TIME": "23:00:00"
+        }
+      }
+    },
+    "astlingen_20031104_0055": {
+      "rain_start": "2003-11-04T00:55:00",
+      "rain_end": "2003-11-04T15:25:00",
+      "duration_hours": 14.5,
+      "avg_depth_mm": 10.749999999999998,
+      "peak_intensity_mm_per_hour": 51.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/03/2003",
+          "START_TIME": "18:55:00",
+          "END_DATE": "11/05/2003",
+          "END_TIME": "03:25:00"
+        }
+      }
+    },
+    "astlingen_20031115_1010": {
+      "rain_start": "2003-11-15T10:10:00",
+      "rain_end": "2003-11-16T01:15:00",
+      "duration_hours": 15.083333333333334,
+      "avg_depth_mm": 8.692500000000003,
+      "peak_intensity_mm_per_hour": 4.199999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/15/2003",
+          "START_TIME": "04:10:00",
+          "END_DATE": "11/16/2003",
+          "END_TIME": "13:15:00"
+        }
+      }
+    },
+    "astlingen_20031208_1600": {
+      "rain_start": "2003-12-08T16:00:00",
+      "rain_end": "2003-12-09T07:45:00",
+      "duration_hours": 15.75,
+      "avg_depth_mm": 15.462499999999999,
+      "peak_intensity_mm_per_hour": 37.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/08/2003",
+          "START_TIME": "10:00:00",
+          "END_DATE": "12/09/2003",
+          "END_TIME": "19:45:00"
+        }
+      }
+    },
+    "astlingen_20040102_1615": {
+      "rain_start": "2004-01-02T16:15:00",
+      "rain_end": "2004-01-03T04:05:00",
+      "duration_hours": 11.833333333333334,
+      "avg_depth_mm": 23.337500000000006,
+      "peak_intensity_mm_per_hour": 9.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/02/2004",
+          "START_TIME": "10:15:00",
+          "END_DATE": "01/03/2004",
+          "END_TIME": "16:05:00"
+        }
+      }
+    },
+    "astlingen_20040104_1710": {
+      "rain_start": "2004-01-04T17:10:00",
+      "rain_end": "2004-01-05T13:30:00",
+      "duration_hours": 20.333333333333332,
+      "avg_depth_mm": 10.104999999999992,
+      "peak_intensity_mm_per_hour": 8.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/04/2004",
+          "START_TIME": "11:10:00",
+          "END_DATE": "01/06/2004",
+          "END_TIME": "01:30:00"
+        }
+      }
+    },
+    "astlingen_20040124_0545": {
+      "rain_start": "2004-01-24T05:45:00",
+      "rain_end": "2004-01-25T00:35:00",
+      "duration_hours": 18.833333333333332,
+      "avg_depth_mm": 9.232499999999998,
+      "peak_intensity_mm_per_hour": 7.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/23/2004",
+          "START_TIME": "23:45:00",
+          "END_DATE": "01/25/2004",
+          "END_TIME": "12:35:00"
+        }
+      }
+    },
+    "astlingen_20040221_2300": {
+      "rain_start": "2004-02-21T23:00:00",
+      "rain_end": "2004-02-22T11:20:00",
+      "duration_hours": 12.333333333333334,
+      "avg_depth_mm": 7.927499999999999,
+      "peak_intensity_mm_per_hour": 3.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/21/2004",
+          "START_TIME": "17:00:00",
+          "END_DATE": "02/22/2004",
+          "END_TIME": "23:20:00"
+        }
+      }
+    },
+    "astlingen_20040224_2230": {
+      "rain_start": "2004-02-24T22:30:00",
+      "rain_end": "2004-02-25T16:40:00",
+      "duration_hours": 18.166666666666668,
+      "avg_depth_mm": 7.462500000000002,
+      "peak_intensity_mm_per_hour": 2.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/24/2004",
+          "START_TIME": "16:30:00",
+          "END_DATE": "02/26/2004",
+          "END_TIME": "04:40:00"
+        }
+      }
+    },
+    "astlingen_20040319_1900": {
+      "rain_start": "2004-03-19T19:00:00",
+      "rain_end": "2004-03-20T12:45:00",
+      "duration_hours": 17.75,
+      "avg_depth_mm": 11.202499999999986,
+      "peak_intensity_mm_per_hour": 7.079999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/19/2004",
+          "START_TIME": "13:00:00",
+          "END_DATE": "03/21/2004",
+          "END_TIME": "00:45:00"
+        }
+      }
+    },
+    "astlingen_20040521_2100": {
+      "rain_start": "2004-05-21T21:00:00",
+      "rain_end": "2004-05-22T19:25:00",
+      "duration_hours": 22.416666666666668,
+      "avg_depth_mm": 7.597500000000004,
+      "peak_intensity_mm_per_hour": 7.2,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/21/2004",
+          "START_TIME": "15:00:00",
+          "END_DATE": "05/23/2004",
+          "END_TIME": "07:25:00"
+        }
+      }
+    },
+    "astlingen_20040527_0625": {
+      "rain_start": "2004-05-27T06:25:00",
+      "rain_end": "2004-05-27T15:45:00",
+      "duration_hours": 9.333333333333334,
+      "avg_depth_mm": 7.650000000000001,
+      "peak_intensity_mm_per_hour": 5.76,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/27/2004",
+          "START_TIME": "00:25:00",
+          "END_DATE": "05/28/2004",
+          "END_TIME": "03:45:00"
+        }
+      }
+    },
+    "astlingen_20040529_1505": {
+      "rain_start": "2004-05-29T15:05:00",
+      "rain_end": "2004-05-30T09:45:00",
+      "duration_hours": 18.666666666666668,
+      "avg_depth_mm": 14.969999999999992,
+      "peak_intensity_mm_per_hour": 13.919999999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/29/2004",
+          "START_TIME": "09:05:00",
+          "END_DATE": "05/30/2004",
+          "END_TIME": "21:45:00"
+        }
+      }
+    },
+    "astlingen_20040703_0650": {
+      "rain_start": "2004-07-03T06:50:00",
+      "rain_end": "2004-07-03T17:55:00",
+      "duration_hours": 11.083333333333334,
+      "avg_depth_mm": 7.869999999999999,
+      "peak_intensity_mm_per_hour": 43.32,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/03/2004",
+          "START_TIME": "00:50:00",
+          "END_DATE": "07/04/2004",
+          "END_TIME": "05:55:00"
+        }
+      }
+    },
+    "astlingen_20040712_1700": {
+      "rain_start": "2004-07-12T17:00:00",
+      "rain_end": "2004-07-13T09:00:00",
+      "duration_hours": 16.0,
+      "avg_depth_mm": 16.585000000000008,
+      "peak_intensity_mm_per_hour": 15.240000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/12/2004",
+          "START_TIME": "11:00:00",
+          "END_DATE": "07/13/2004",
+          "END_TIME": "21:00:00"
+        }
+      }
+    },
+    "astlingen_20040727_0810": {
+      "rain_start": "2004-07-27T08:10:00",
+      "rain_end": "2004-07-27T19:05:00",
+      "duration_hours": 10.916666666666666,
+      "avg_depth_mm": 19.210000000000004,
+      "peak_intensity_mm_per_hour": 36.36,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/27/2004",
+          "START_TIME": "02:10:00",
+          "END_DATE": "07/28/2004",
+          "END_TIME": "07:05:00"
+        }
+      }
+    },
+    "astlingen_20040914_1725": {
+      "rain_start": "2004-09-14T17:25:00",
+      "rain_end": "2004-09-14T20:15:00",
+      "duration_hours": 2.8333333333333335,
+      "avg_depth_mm": 7.559999999999999,
+      "peak_intensity_mm_per_hour": 40.44,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/14/2004",
+          "START_TIME": "11:25:00",
+          "END_DATE": "09/15/2004",
+          "END_TIME": "08:15:00"
+        }
+      }
+    },
+    "astlingen_20040929_1300": {
+      "rain_start": "2004-09-29T13:00:00",
+      "rain_end": "2004-09-29T22:05:00",
+      "duration_hours": 9.083333333333334,
+      "avg_depth_mm": 12.995,
+      "peak_intensity_mm_per_hour": 51.71999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/29/2004",
+          "START_TIME": "07:00:00",
+          "END_DATE": "09/30/2004",
+          "END_TIME": "10:05:00"
+        }
+      }
+    },
+    "astlingen_20041008_2215": {
+      "rain_start": "2004-10-08T22:15:00",
+      "rain_end": "2004-10-09T18:50:00",
+      "duration_hours": 20.583333333333332,
+      "avg_depth_mm": 27.110000000000007,
+      "peak_intensity_mm_per_hour": 58.67999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/08/2004",
+          "START_TIME": "16:15:00",
+          "END_DATE": "10/10/2004",
+          "END_TIME": "06:50:00"
+        }
+      }
+    },
+    "astlingen_20041011_2000": {
+      "rain_start": "2004-10-11T20:00:00",
+      "rain_end": "2004-10-12T12:45:00",
+      "duration_hours": 16.75,
+      "avg_depth_mm": 9.51,
+      "peak_intensity_mm_per_hour": 27.599999999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/11/2004",
+          "START_TIME": "14:00:00",
+          "END_DATE": "10/13/2004",
+          "END_TIME": "00:45:00"
+        }
+      }
+    },
+    "astlingen_20041016_0950": {
+      "rain_start": "2004-10-16T09:50:00",
+      "rain_end": "2004-10-17T02:25:00",
+      "duration_hours": 16.583333333333332,
+      "avg_depth_mm": 38.41500000000002,
+      "peak_intensity_mm_per_hour": 17.52,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/16/2004",
+          "START_TIME": "03:50:00",
+          "END_DATE": "10/17/2004",
+          "END_TIME": "14:25:00"
+        }
+      }
+    },
+    "astlingen_20041018_0110": {
+      "rain_start": "2004-10-18T01:10:00",
+      "rain_end": "2004-10-18T18:40:00",
+      "duration_hours": 17.5,
+      "avg_depth_mm": 11.934999999999995,
+      "peak_intensity_mm_per_hour": 43.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/17/2004",
+          "START_TIME": "19:10:00",
+          "END_DATE": "10/19/2004",
+          "END_TIME": "06:40:00"
+        }
+      }
+    },
+    "astlingen_20041029_1120": {
+      "rain_start": "2004-10-29T11:20:00",
+      "rain_end": "2004-10-30T04:50:00",
+      "duration_hours": 17.5,
+      "avg_depth_mm": 8.209999999999997,
+      "peak_intensity_mm_per_hour": 43.2,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/29/2004",
+          "START_TIME": "05:20:00",
+          "END_DATE": "10/30/2004",
+          "END_TIME": "16:50:00"
+        }
+      }
+    },
+    "astlingen_20041202_2325": {
+      "rain_start": "2004-12-02T23:25:00",
+      "rain_end": "2004-12-03T06:50:00",
+      "duration_hours": 7.416666666666667,
+      "avg_depth_mm": 11.507499999999997,
+      "peak_intensity_mm_per_hour": 9.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/02/2004",
+          "START_TIME": "17:25:00",
+          "END_DATE": "12/03/2004",
+          "END_TIME": "18:50:00"
+        }
+      }
+    },
+    "astlingen_20041216_1730": {
+      "rain_start": "2004-12-16T17:30:00",
+      "rain_end": "2004-12-17T02:50:00",
+      "duration_hours": 9.333333333333334,
+      "avg_depth_mm": 9.744999999999996,
+      "peak_intensity_mm_per_hour": 10.68,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/16/2004",
+          "START_TIME": "11:30:00",
+          "END_DATE": "12/17/2004",
+          "END_TIME": "14:50:00"
+        }
+      }
+    },
+    "astlingen_20050107_0550": {
+      "rain_start": "2005-01-07T05:50:00",
+      "rain_end": "2005-01-07T11:10:00",
+      "duration_hours": 5.333333333333333,
+      "avg_depth_mm": 7.760000000000001,
+      "peak_intensity_mm_per_hour": 14.159999999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/06/2005",
+          "START_TIME": "23:50:00",
+          "END_DATE": "01/07/2005",
+          "END_TIME": "23:10:00"
+        }
+      }
+    },
+    "astlingen_20050112_1445": {
+      "rain_start": "2005-01-12T14:45:00",
+      "rain_end": "2005-01-12T22:35:00",
+      "duration_hours": 7.833333333333333,
+      "avg_depth_mm": 7.459999999999999,
+      "peak_intensity_mm_per_hour": 6.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/12/2005",
+          "START_TIME": "08:45:00",
+          "END_DATE": "01/13/2005",
+          "END_TIME": "10:35:00"
+        }
+      }
+    },
+    "astlingen_20050216_0405": {
+      "rain_start": "2005-02-16T04:05:00",
+      "rain_end": "2005-02-16T21:10:00",
+      "duration_hours": 17.083333333333332,
+      "avg_depth_mm": 7.2974999999999985,
+      "peak_intensity_mm_per_hour": 4.56,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/15/2005",
+          "START_TIME": "22:05:00",
+          "END_DATE": "02/17/2005",
+          "END_TIME": "09:10:00"
+        }
+      }
+    },
+    "astlingen_20050219_1410": {
+      "rain_start": "2005-02-19T14:10:00",
+      "rain_end": "2005-02-20T01:10:00",
+      "duration_hours": 11.0,
+      "avg_depth_mm": 10.132499999999995,
+      "peak_intensity_mm_per_hour": 8.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/19/2005",
+          "START_TIME": "08:10:00",
+          "END_DATE": "02/20/2005",
+          "END_TIME": "13:10:00"
+        }
+      }
+    },
+    "astlingen_20050417_1250": {
+      "rain_start": "2005-04-17T12:50:00",
+      "rain_end": "2005-04-18T04:40:00",
+      "duration_hours": 15.833333333333334,
+      "avg_depth_mm": 9.057499999999997,
+      "peak_intensity_mm_per_hour": 6.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/17/2005",
+          "START_TIME": "06:50:00",
+          "END_DATE": "04/18/2005",
+          "END_TIME": "16:40:00"
+        }
+      }
+    },
+    "astlingen_20050801_0140": {
+      "rain_start": "2005-08-01T01:40:00",
+      "rain_end": "2005-08-01T20:00:00",
+      "duration_hours": 18.333333333333332,
+      "avg_depth_mm": 10.987499999999997,
+      "peak_intensity_mm_per_hour": 6.6000000000000005,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/31/2005",
+          "START_TIME": "19:40:00",
+          "END_DATE": "08/02/2005",
+          "END_TIME": "08:00:00"
+        }
+      }
+    },
+    "astlingen_20050808_2210": {
+      "rain_start": "2005-08-08T22:10:00",
+      "rain_end": "2005-08-09T09:15:00",
+      "duration_hours": 11.083333333333334,
+      "avg_depth_mm": 11.522499999999994,
+      "peak_intensity_mm_per_hour": 38.519999999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/08/2005",
+          "START_TIME": "16:10:00",
+          "END_DATE": "08/09/2005",
+          "END_TIME": "21:15:00"
+        }
+      }
+    },
+    "astlingen_20050817_1030": {
+      "rain_start": "2005-08-17T10:30:00",
+      "rain_end": "2005-08-17T18:05:00",
+      "duration_hours": 7.583333333333333,
+      "avg_depth_mm": 11.16,
+      "peak_intensity_mm_per_hour": 61.32,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/17/2005",
+          "START_TIME": "04:30:00",
+          "END_DATE": "08/18/2005",
+          "END_TIME": "06:05:00"
+        }
+      }
+    },
+    "astlingen_20050822_2035": {
+      "rain_start": "2005-08-22T20:35:00",
+      "rain_end": "2005-08-23T14:00:00",
+      "duration_hours": 17.416666666666668,
+      "avg_depth_mm": 8.437499999999998,
+      "peak_intensity_mm_per_hour": 14.639999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/22/2005",
+          "START_TIME": "14:35:00",
+          "END_DATE": "08/24/2005",
+          "END_TIME": "02:00:00"
+        }
+      }
+    },
+    "astlingen_20050916_1635": {
+      "rain_start": "2005-09-16T16:35:00",
+      "rain_end": "2005-09-17T10:00:00",
+      "duration_hours": 17.416666666666668,
+      "avg_depth_mm": 16.287499999999994,
+      "peak_intensity_mm_per_hour": 17.52,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/16/2005",
+          "START_TIME": "10:35:00",
+          "END_DATE": "09/17/2005",
+          "END_TIME": "22:00:00"
+        }
+      }
+    },
+    "astlingen_20050924_0045": {
+      "rain_start": "2005-09-24T00:45:00",
+      "rain_end": "2005-09-24T22:50:00",
+      "duration_hours": 22.083333333333332,
+      "avg_depth_mm": 19.987500000000004,
+      "peak_intensity_mm_per_hour": 10.32,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/23/2005",
+          "START_TIME": "18:45:00",
+          "END_DATE": "09/25/2005",
+          "END_TIME": "10:50:00"
+        }
+      }
+    },
+    "astlingen_20050927_1610": {
+      "rain_start": "2005-09-27T16:10:00",
+      "rain_end": "2005-09-28T01:45:00",
+      "duration_hours": 9.583333333333334,
+      "avg_depth_mm": 13.2425,
+      "peak_intensity_mm_per_hour": 54.96,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/27/2005",
+          "START_TIME": "10:10:00",
+          "END_DATE": "09/28/2005",
+          "END_TIME": "13:45:00"
+        }
+      }
+    },
+    "astlingen_20051005_1645": {
+      "rain_start": "2005-10-05T16:45:00",
+      "rain_end": "2005-10-06T04:15:00",
+      "duration_hours": 11.5,
+      "avg_depth_mm": 8.454999999999998,
+      "peak_intensity_mm_per_hour": 51.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/05/2005",
+          "START_TIME": "10:45:00",
+          "END_DATE": "10/06/2005",
+          "END_TIME": "16:15:00"
+        }
+      }
+    },
+    "astlingen_20051007_1410": {
+      "rain_start": "2005-10-07T14:10:00",
+      "rain_end": "2005-10-08T02:15:00",
+      "duration_hours": 12.083333333333334,
+      "avg_depth_mm": 16.794999999999998,
+      "peak_intensity_mm_per_hour": 72.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/07/2005",
+          "START_TIME": "08:10:00",
+          "END_DATE": "10/08/2005",
+          "END_TIME": "14:15:00"
+        }
+      }
+    },
+    "astlingen_20051009_0250": {
+      "rain_start": "2005-10-09T02:50:00",
+      "rain_end": "2005-10-09T19:15:00",
+      "duration_hours": 16.416666666666668,
+      "avg_depth_mm": 7.624999999999998,
+      "peak_intensity_mm_per_hour": 14.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/08/2005",
+          "START_TIME": "20:50:00",
+          "END_DATE": "10/10/2005",
+          "END_TIME": "07:15:00"
+        }
+      }
+    },
+    "astlingen_20051019_1825": {
+      "rain_start": "2005-10-19T18:25:00",
+      "rain_end": "2005-10-20T08:15:00",
+      "duration_hours": 13.833333333333334,
+      "avg_depth_mm": 53.1575,
+      "peak_intensity_mm_per_hour": 120.96,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/19/2005",
+          "START_TIME": "12:25:00",
+          "END_DATE": "10/20/2005",
+          "END_TIME": "20:15:00"
+        }
+      }
+    },
+    "astlingen_20051024_0110": {
+      "rain_start": "2005-10-24T01:10:00",
+      "rain_end": "2005-10-24T02:00:00",
+      "duration_hours": 0.8333333333333334,
+      "avg_depth_mm": 7.5675,
+      "peak_intensity_mm_per_hour": 36.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/23/2005",
+          "START_TIME": "19:10:00",
+          "END_DATE": "10/24/2005",
+          "END_TIME": "14:00:00"
+        }
+      }
+    },
+    "astlingen_20051027_0840": {
+      "rain_start": "2005-10-27T08:40:00",
+      "rain_end": "2005-10-28T06:05:00",
+      "duration_hours": 21.416666666666668,
+      "avg_depth_mm": 16.289999999999992,
+      "peak_intensity_mm_per_hour": 40.32,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/27/2005",
+          "START_TIME": "02:40:00",
+          "END_DATE": "10/28/2005",
+          "END_TIME": "18:05:00"
+        }
+      }
+    },
+    "astlingen_20051213_0710": {
+      "rain_start": "2005-12-13T07:10:00",
+      "rain_end": "2005-12-13T21:05:00",
+      "duration_hours": 13.916666666666666,
+      "avg_depth_mm": 17.409999999999997,
+      "peak_intensity_mm_per_hour": 8.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/13/2005",
+          "START_TIME": "01:10:00",
+          "END_DATE": "12/14/2005",
+          "END_TIME": "09:05:00"
+        }
+      }
+    },
+    "astlingen_20060208_1840": {
+      "rain_start": "2006-02-08T18:40:00",
+      "rain_end": "2006-02-09T05:05:00",
+      "duration_hours": 10.416666666666666,
+      "avg_depth_mm": 8.170000000000003,
+      "peak_intensity_mm_per_hour": 21.96,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/08/2006",
+          "START_TIME": "12:40:00",
+          "END_DATE": "02/09/2006",
+          "END_TIME": "17:05:00"
+        }
+      }
+    },
+    "astlingen_20060219_2215": {
+      "rain_start": "2006-02-19T22:15:00",
+      "rain_end": "2006-02-20T15:00:00",
+      "duration_hours": 16.75,
+      "avg_depth_mm": 10.489999999999995,
+      "peak_intensity_mm_per_hour": 16.200000000000003,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/19/2006",
+          "START_TIME": "16:15:00",
+          "END_DATE": "02/21/2006",
+          "END_TIME": "03:00:00"
+        }
+      }
+    },
+    "astlingen_20060222_0140": {
+      "rain_start": "2006-02-22T01:40:00",
+      "rain_end": "2006-02-22T23:50:00",
+      "duration_hours": 22.166666666666668,
+      "avg_depth_mm": 8.974999999999993,
+      "peak_intensity_mm_per_hour": 4.92,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/21/2006",
+          "START_TIME": "19:40:00",
+          "END_DATE": "02/23/2006",
+          "END_TIME": "11:50:00"
+        }
+      }
+    },
+    "astlingen_20060301_1340": {
+      "rain_start": "2006-03-01T13:40:00",
+      "rain_end": "2006-03-02T10:20:00",
+      "duration_hours": 20.666666666666668,
+      "avg_depth_mm": 13.552499999999997,
+      "peak_intensity_mm_per_hour": 25.2,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/01/2006",
+          "START_TIME": "07:40:00",
+          "END_DATE": "03/02/2006",
+          "END_TIME": "22:20:00"
+        }
+      }
+    },
+    "astlingen_20060324_0320": {
+      "rain_start": "2006-03-24T03:20:00",
+      "rain_end": "2006-03-24T21:30:00",
+      "duration_hours": 18.166666666666668,
+      "avg_depth_mm": 9.2775,
+      "peak_intensity_mm_per_hour": 14.639999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/23/2006",
+          "START_TIME": "21:20:00",
+          "END_DATE": "03/25/2006",
+          "END_TIME": "09:30:00"
+        }
+      }
+    },
+    "astlingen_20060506_1340": {
+      "rain_start": "2006-05-06T13:40:00",
+      "rain_end": "2006-05-07T06:05:00",
+      "duration_hours": 16.416666666666668,
+      "avg_depth_mm": 13.485,
+      "peak_intensity_mm_per_hour": 4.68,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/06/2006",
+          "START_TIME": "07:40:00",
+          "END_DATE": "05/07/2006",
+          "END_TIME": "18:05:00"
+        }
+      }
+    },
+    "astlingen_20060509_1710": {
+      "rain_start": "2006-05-09T17:10:00",
+      "rain_end": "2006-05-09T23:05:00",
+      "duration_hours": 5.916666666666667,
+      "avg_depth_mm": 8.572499999999998,
+      "peak_intensity_mm_per_hour": 5.28,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/09/2006",
+          "START_TIME": "11:10:00",
+          "END_DATE": "05/10/2006",
+          "END_TIME": "11:05:00"
+        }
+      }
+    },
+    "astlingen_20060706_2240": {
+      "rain_start": "2006-07-06T22:40:00",
+      "rain_end": "2006-07-07T14:30:00",
+      "duration_hours": 15.833333333333334,
+      "avg_depth_mm": 11.059999999999986,
+      "peak_intensity_mm_per_hour": 5.5200000000000005,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/06/2006",
+          "START_TIME": "16:40:00",
+          "END_DATE": "07/08/2006",
+          "END_TIME": "02:30:00"
+        }
+      }
+    },
+    "astlingen_20060805_0250": {
+      "rain_start": "2006-08-05T02:50:00",
+      "rain_end": "2006-08-05T22:10:00",
+      "duration_hours": 19.333333333333332,
+      "avg_depth_mm": 11.892499999999995,
+      "peak_intensity_mm_per_hour": 15.240000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/04/2006",
+          "START_TIME": "20:50:00",
+          "END_DATE": "08/06/2006",
+          "END_TIME": "10:10:00"
+        }
+      }
+    },
+    "astlingen_20060808_0155": {
+      "rain_start": "2006-08-08T01:55:00",
+      "rain_end": "2006-08-08T13:45:00",
+      "duration_hours": 11.833333333333334,
+      "avg_depth_mm": 12.044999999999991,
+      "peak_intensity_mm_per_hour": 13.440000000000001,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/07/2006",
+          "START_TIME": "19:55:00",
+          "END_DATE": "08/09/2006",
+          "END_TIME": "01:45:00"
+        }
+      }
+    },
+    "astlingen_20060813_0420": {
+      "rain_start": "2006-08-13T04:20:00",
+      "rain_end": "2006-08-14T00:00:00",
+      "duration_hours": 19.666666666666668,
+      "avg_depth_mm": 10.229999999999999,
+      "peak_intensity_mm_per_hour": 34.199999999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/12/2006",
+          "START_TIME": "22:20:00",
+          "END_DATE": "08/14/2006",
+          "END_TIME": "12:00:00"
+        }
+      }
+    },
+    "astlingen_20060821_2340": {
+      "rain_start": "2006-08-21T23:40:00",
+      "rain_end": "2006-08-22T11:45:00",
+      "duration_hours": 12.083333333333334,
+      "avg_depth_mm": 7.9675,
+      "peak_intensity_mm_per_hour": 4.199999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/21/2006",
+          "START_TIME": "17:40:00",
+          "END_DATE": "08/22/2006",
+          "END_TIME": "23:45:00"
+        }
+      }
+    },
+    "astlingen_20060909_0520": {
+      "rain_start": "2006-09-09T05:20:00",
+      "rain_end": "2006-09-09T14:00:00",
+      "duration_hours": 8.666666666666666,
+      "avg_depth_mm": 12.45,
+      "peak_intensity_mm_per_hour": 24.72,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/08/2006",
+          "START_TIME": "23:20:00",
+          "END_DATE": "09/10/2006",
+          "END_TIME": "02:00:00"
+        }
+      }
+    },
+    "astlingen_20060914_0030": {
+      "rain_start": "2006-09-14T00:30:00",
+      "rain_end": "2006-09-14T13:05:00",
+      "duration_hours": 12.583333333333334,
+      "avg_depth_mm": 7.345000000000002,
+      "peak_intensity_mm_per_hour": 5.64,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/13/2006",
+          "START_TIME": "18:30:00",
+          "END_DATE": "09/15/2006",
+          "END_TIME": "01:05:00"
+        }
+      }
+    },
+    "astlingen_20060928_1515": {
+      "rain_start": "2006-09-28T15:15:00",
+      "rain_end": "2006-09-29T05:55:00",
+      "duration_hours": 14.666666666666666,
+      "avg_depth_mm": 22.905,
+      "peak_intensity_mm_per_hour": 59.52,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/28/2006",
+          "START_TIME": "09:15:00",
+          "END_DATE": "09/29/2006",
+          "END_TIME": "17:55:00"
+        }
+      }
+    },
+    "astlingen_20061007_1340": {
+      "rain_start": "2006-10-07T13:40:00",
+      "rain_end": "2006-10-08T01:55:00",
+      "duration_hours": 12.25,
+      "avg_depth_mm": 10.417499999999999,
+      "peak_intensity_mm_per_hour": 18.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/07/2006",
+          "START_TIME": "07:40:00",
+          "END_DATE": "10/08/2006",
+          "END_TIME": "13:55:00"
+        }
+      }
+    },
+    "astlingen_20061016_1510": {
+      "rain_start": "2006-10-16T15:10:00",
+      "rain_end": "2006-10-16T20:00:00",
+      "duration_hours": 4.833333333333333,
+      "avg_depth_mm": 7.1325,
+      "peak_intensity_mm_per_hour": 41.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/16/2006",
+          "START_TIME": "09:10:00",
+          "END_DATE": "10/17/2006",
+          "END_TIME": "08:00:00"
+        }
+      }
+    },
+    "astlingen_20061028_0545": {
+      "rain_start": "2006-10-28T05:45:00",
+      "rain_end": "2006-10-28T18:00:00",
+      "duration_hours": 12.25,
+      "avg_depth_mm": 7.224999999999998,
+      "peak_intensity_mm_per_hour": 19.44,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/27/2006",
+          "START_TIME": "23:45:00",
+          "END_DATE": "10/29/2006",
+          "END_TIME": "06:00:00"
+        }
+      }
+    },
+    "astlingen_20061102_0645": {
+      "rain_start": "2006-11-02T06:45:00",
+      "rain_end": "2006-11-02T21:10:00",
+      "duration_hours": 14.416666666666666,
+      "avg_depth_mm": 8.299999999999995,
+      "peak_intensity_mm_per_hour": 20.16,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/02/2006",
+          "START_TIME": "00:45:00",
+          "END_DATE": "11/03/2006",
+          "END_TIME": "09:10:00"
+        }
+      }
+    },
+    "astlingen_20061205_1205": {
+      "rain_start": "2006-12-05T12:05:00",
+      "rain_end": "2006-12-06T11:10:00",
+      "duration_hours": 23.083333333333332,
+      "avg_depth_mm": 20.23499999999999,
+      "peak_intensity_mm_per_hour": 16.44,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/05/2006",
+          "START_TIME": "06:05:00",
+          "END_DATE": "12/06/2006",
+          "END_TIME": "23:10:00"
+        }
+      }
+    },
+    "astlingen_20061207_1430": {
+      "rain_start": "2006-12-07T14:30:00",
+      "rain_end": "2006-12-08T03:50:00",
+      "duration_hours": 13.333333333333334,
+      "avg_depth_mm": 15.3825,
+      "peak_intensity_mm_per_hour": 15.240000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/07/2006",
+          "START_TIME": "08:30:00",
+          "END_DATE": "12/08/2006",
+          "END_TIME": "15:50:00"
+        }
+      }
+    },
+    "astlingen_20061215_1655": {
+      "rain_start": "2006-12-15T16:55:00",
+      "rain_end": "2006-12-15T19:05:00",
+      "duration_hours": 2.1666666666666665,
+      "avg_depth_mm": 8.28,
+      "peak_intensity_mm_per_hour": 20.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/15/2006",
+          "START_TIME": "10:55:00",
+          "END_DATE": "12/16/2006",
+          "END_TIME": "07:05:00"
+        }
+      }
+    },
+    "astlingen_20070125_1300": {
+      "rain_start": "2007-01-25T13:00:00",
+      "rain_end": "2007-01-26T11:15:00",
+      "duration_hours": 22.25,
+      "avg_depth_mm": 10.927499999999988,
+      "peak_intensity_mm_per_hour": 2.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/25/2007",
+          "START_TIME": "07:00:00",
+          "END_DATE": "01/26/2007",
+          "END_TIME": "23:15:00"
+        }
+      }
+    },
+    "astlingen_20070208_0750": {
+      "rain_start": "2007-02-08T07:50:00",
+      "rain_end": "2007-02-08T21:25:00",
+      "duration_hours": 13.583333333333334,
+      "avg_depth_mm": 12.572499999999996,
+      "peak_intensity_mm_per_hour": 6.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/08/2007",
+          "START_TIME": "01:50:00",
+          "END_DATE": "02/09/2007",
+          "END_TIME": "09:25:00"
+        }
+      }
+    },
+    "astlingen_20070215_1540": {
+      "rain_start": "2007-02-15T15:40:00",
+      "rain_end": "2007-02-16T10:30:00",
+      "duration_hours": 18.833333333333332,
+      "avg_depth_mm": 7.815000000000001,
+      "peak_intensity_mm_per_hour": 9.600000000000001,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/15/2007",
+          "START_TIME": "09:40:00",
+          "END_DATE": "02/16/2007",
+          "END_TIME": "22:30:00"
+        }
+      }
+    },
+    "astlingen_20070223_1350": {
+      "rain_start": "2007-02-23T13:50:00",
+      "rain_end": "2007-02-24T10:10:00",
+      "duration_hours": 20.333333333333332,
+      "avg_depth_mm": 20.735000000000014,
+      "peak_intensity_mm_per_hour": 9.36,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/23/2007",
+          "START_TIME": "07:50:00",
+          "END_DATE": "02/24/2007",
+          "END_TIME": "22:10:00"
+        }
+      }
+    },
+    "astlingen_20070224_1700": {
+      "rain_start": "2007-02-24T17:00:00",
+      "rain_end": "2007-02-25T07:30:00",
+      "duration_hours": 14.5,
+      "avg_depth_mm": 8.112499999999997,
+      "peak_intensity_mm_per_hour": 7.2,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/24/2007",
+          "START_TIME": "11:00:00",
+          "END_DATE": "02/25/2007",
+          "END_TIME": "19:30:00"
+        }
+      }
+    },
+    "astlingen_20070319_1410": {
+      "rain_start": "2007-03-19T14:10:00",
+      "rain_end": "2007-03-20T13:55:00",
+      "duration_hours": 23.75,
+      "avg_depth_mm": 7.5449999999999955,
+      "peak_intensity_mm_per_hour": 2.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/19/2007",
+          "START_TIME": "08:10:00",
+          "END_DATE": "03/21/2007",
+          "END_TIME": "01:55:00"
+        }
+      }
+    },
+    "astlingen_20070404_1225": {
+      "rain_start": "2007-04-04T12:25:00",
+      "rain_end": "2007-04-04T18:25:00",
+      "duration_hours": 6.0,
+      "avg_depth_mm": 9.309999999999999,
+      "peak_intensity_mm_per_hour": 38.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/04/2007",
+          "START_TIME": "06:25:00",
+          "END_DATE": "04/05/2007",
+          "END_TIME": "06:25:00"
+        }
+      }
+    },
+    "astlingen_20070522_0505": {
+      "rain_start": "2007-05-22T05:05:00",
+      "rain_end": "2007-05-22T18:50:00",
+      "duration_hours": 13.75,
+      "avg_depth_mm": 12.532499999999992,
+      "peak_intensity_mm_per_hour": 4.319999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/21/2007",
+          "START_TIME": "23:05:00",
+          "END_DATE": "05/23/2007",
+          "END_TIME": "06:50:00"
+        }
+      }
+    },
+    "astlingen_20070709_1205": {
+      "rain_start": "2007-07-09T12:05:00",
+      "rain_end": "2007-07-09T17:15:00",
+      "duration_hours": 5.166666666666667,
+      "avg_depth_mm": 15.572500000000003,
+      "peak_intensity_mm_per_hour": 35.400000000000006,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/09/2007",
+          "START_TIME": "06:05:00",
+          "END_DATE": "07/10/2007",
+          "END_TIME": "05:15:00"
+        }
+      }
+    },
+    "astlingen_20070718_0535": {
+      "rain_start": "2007-07-18T05:35:00",
+      "rain_end": "2007-07-18T16:40:00",
+      "duration_hours": 11.083333333333334,
+      "avg_depth_mm": 12.067499999999999,
+      "peak_intensity_mm_per_hour": 25.32,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/17/2007",
+          "START_TIME": "23:35:00",
+          "END_DATE": "07/19/2007",
+          "END_TIME": "04:40:00"
+        }
+      }
+    },
+    "astlingen_20070723_1905": {
+      "rain_start": "2007-07-23T19:05:00",
+      "rain_end": "2007-07-24T16:30:00",
+      "duration_hours": 21.416666666666668,
+      "avg_depth_mm": 10.112499999999985,
+      "peak_intensity_mm_per_hour": 3.3600000000000003,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/23/2007",
+          "START_TIME": "13:05:00",
+          "END_DATE": "07/25/2007",
+          "END_TIME": "04:30:00"
+        }
+      }
+    },
+    "astlingen_20070725_0105": {
+      "rain_start": "2007-07-25T01:05:00",
+      "rain_end": "2007-07-25T20:50:00",
+      "duration_hours": 19.75,
+      "avg_depth_mm": 16.789999999999996,
+      "peak_intensity_mm_per_hour": 24.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/24/2007",
+          "START_TIME": "19:05:00",
+          "END_DATE": "07/26/2007",
+          "END_TIME": "08:50:00"
+        }
+      }
+    },
+    "astlingen_20070822_2140": {
+      "rain_start": "2007-08-22T21:40:00",
+      "rain_end": "2007-08-23T12:15:00",
+      "duration_hours": 14.583333333333334,
+      "avg_depth_mm": 10.202499999999997,
+      "peak_intensity_mm_per_hour": 27.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/22/2007",
+          "START_TIME": "15:40:00",
+          "END_DATE": "08/24/2007",
+          "END_TIME": "00:15:00"
+        }
+      }
+    },
+    "astlingen_20070830_2150": {
+      "rain_start": "2007-08-30T21:50:00",
+      "rain_end": "2007-08-31T08:35:00",
+      "duration_hours": 10.75,
+      "avg_depth_mm": 10.617499999999994,
+      "peak_intensity_mm_per_hour": 8.76,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/30/2007",
+          "START_TIME": "15:50:00",
+          "END_DATE": "08/31/2007",
+          "END_TIME": "20:35:00"
+        }
+      }
+    },
+    "astlingen_20070904_0005": {
+      "rain_start": "2007-09-04T00:05:00",
+      "rain_end": "2007-09-04T18:45:00",
+      "duration_hours": 18.666666666666668,
+      "avg_depth_mm": 20.0875,
+      "peak_intensity_mm_per_hour": 45.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/03/2007",
+          "START_TIME": "18:05:00",
+          "END_DATE": "09/05/2007",
+          "END_TIME": "06:45:00"
+        }
+      }
+    },
+    "astlingen_20070926_0640": {
+      "rain_start": "2007-09-26T06:40:00",
+      "rain_end": "2007-09-26T13:40:00",
+      "duration_hours": 7.0,
+      "avg_depth_mm": 10.535,
+      "peak_intensity_mm_per_hour": 78.72,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/26/2007",
+          "START_TIME": "00:40:00",
+          "END_DATE": "09/27/2007",
+          "END_TIME": "01:40:00"
+        }
+      }
+    },
+    "astlingen_20071020_0650": {
+      "rain_start": "2007-10-20T06:50:00",
+      "rain_end": "2007-10-21T03:55:00",
+      "duration_hours": 21.083333333333332,
+      "avg_depth_mm": 9.3675,
+      "peak_intensity_mm_per_hour": 25.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/20/2007",
+          "START_TIME": "00:50:00",
+          "END_DATE": "10/21/2007",
+          "END_TIME": "15:55:00"
+        }
+      }
+    },
+    "astlingen_20071109_1655": {
+      "rain_start": "2007-11-09T16:55:00",
+      "rain_end": "2007-11-10T11:30:00",
+      "duration_hours": 18.583333333333332,
+      "avg_depth_mm": 29.392500000000016,
+      "peak_intensity_mm_per_hour": 48.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/09/2007",
+          "START_TIME": "10:55:00",
+          "END_DATE": "11/10/2007",
+          "END_TIME": "23:30:00"
+        }
+      }
+    },
+    "astlingen_20071112_0955": {
+      "rain_start": "2007-11-12T09:55:00",
+      "rain_end": "2007-11-13T05:45:00",
+      "duration_hours": 19.833333333333332,
+      "avg_depth_mm": 8.079999999999998,
+      "peak_intensity_mm_per_hour": 25.68,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/12/2007",
+          "START_TIME": "03:55:00",
+          "END_DATE": "11/13/2007",
+          "END_TIME": "17:45:00"
+        }
+      }
+    },
+    "astlingen_20071113_1435": {
+      "rain_start": "2007-11-13T14:35:00",
+      "rain_end": "2007-11-14T03:15:00",
+      "duration_hours": 12.666666666666666,
+      "avg_depth_mm": 9.564999999999998,
+      "peak_intensity_mm_per_hour": 48.48,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/13/2007",
+          "START_TIME": "08:35:00",
+          "END_DATE": "11/14/2007",
+          "END_TIME": "15:15:00"
+        }
+      }
+    },
+    "astlingen_20071115_1800": {
+      "rain_start": "2007-11-15T18:00:00",
+      "rain_end": "2007-11-16T16:20:00",
+      "duration_hours": 22.333333333333332,
+      "avg_depth_mm": 7.839999999999998,
+      "peak_intensity_mm_per_hour": 24.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/15/2007",
+          "START_TIME": "12:00:00",
+          "END_DATE": "11/17/2007",
+          "END_TIME": "04:20:00"
+        }
+      }
+    },
+    "astlingen_20071117_2015": {
+      "rain_start": "2007-11-17T20:15:00",
+      "rain_end": "2007-11-18T10:40:00",
+      "duration_hours": 14.416666666666666,
+      "avg_depth_mm": 11.085000000000004,
+      "peak_intensity_mm_per_hour": 16.919999999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/17/2007",
+          "START_TIME": "14:15:00",
+          "END_DATE": "11/18/2007",
+          "END_TIME": "22:40:00"
+        }
+      }
+    },
+    "astlingen_20071224_2110": {
+      "rain_start": "2007-12-24T21:10:00",
+      "rain_end": "2007-12-25T08:30:00",
+      "duration_hours": 11.333333333333334,
+      "avg_depth_mm": 7.645000000000002,
+      "peak_intensity_mm_per_hour": 22.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/24/2007",
+          "START_TIME": "15:10:00",
+          "END_DATE": "12/25/2007",
+          "END_TIME": "20:30:00"
+        }
+      }
+    },
+    "astlingen_20071227_1740": {
+      "rain_start": "2007-12-27T17:40:00",
+      "rain_end": "2007-12-28T02:05:00",
+      "duration_hours": 8.416666666666666,
+      "avg_depth_mm": 12.73749999999999,
+      "peak_intensity_mm_per_hour": 32.400000000000006,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/27/2007",
+          "START_TIME": "11:40:00",
+          "END_DATE": "12/28/2007",
+          "END_TIME": "14:05:00"
+        }
+      }
+    },
+    "astlingen_20080107_1350": {
+      "rain_start": "2008-01-07T13:50:00",
+      "rain_end": "2008-01-08T02:20:00",
+      "duration_hours": 12.5,
+      "avg_depth_mm": 9.402499999999998,
+      "peak_intensity_mm_per_hour": 4.4399999999999995,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/07/2008",
+          "START_TIME": "07:50:00",
+          "END_DATE": "01/08/2008",
+          "END_TIME": "14:20:00"
+        }
+      }
+    },
+    "astlingen_20080229_2355": {
+      "rain_start": "2008-02-29T23:55:00",
+      "rain_end": "2008-03-01T10:55:00",
+      "duration_hours": 11.0,
+      "avg_depth_mm": 9.772499999999997,
+      "peak_intensity_mm_per_hour": 8.399999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/29/2008",
+          "START_TIME": "17:55:00",
+          "END_DATE": "03/01/2008",
+          "END_TIME": "22:55:00"
+        }
+      }
+    },
+    "astlingen_20080330_1805": {
+      "rain_start": "2008-03-30T18:05:00",
+      "rain_end": "2008-03-31T01:25:00",
+      "duration_hours": 7.333333333333333,
+      "avg_depth_mm": 9.850000000000001,
+      "peak_intensity_mm_per_hour": 6.839999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/30/2008",
+          "START_TIME": "12:05:00",
+          "END_DATE": "03/31/2008",
+          "END_TIME": "13:25:00"
+        }
+      }
+    },
+    "astlingen_20080418_1535": {
+      "rain_start": "2008-04-18T15:35:00",
+      "rain_end": "2008-04-18T20:25:00",
+      "duration_hours": 4.833333333333333,
+      "avg_depth_mm": 7.04,
+      "peak_intensity_mm_per_hour": 5.16,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/18/2008",
+          "START_TIME": "09:35:00",
+          "END_DATE": "04/19/2008",
+          "END_TIME": "08:25:00"
+        }
+      }
+    },
+    "astlingen_20080526_0305": {
+      "rain_start": "2008-05-26T03:05:00",
+      "rain_end": "2008-05-26T20:55:00",
+      "duration_hours": 17.833333333333332,
+      "avg_depth_mm": 7.5699999999999985,
+      "peak_intensity_mm_per_hour": 11.76,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/25/2008",
+          "START_TIME": "21:05:00",
+          "END_DATE": "05/27/2008",
+          "END_TIME": "08:55:00"
+        }
+      }
+    },
+    "astlingen_20080628_1905": {
+      "rain_start": "2008-06-28T19:05:00",
+      "rain_end": "2008-06-29T11:20:00",
+      "duration_hours": 16.25,
+      "avg_depth_mm": 9.254999999999997,
+      "peak_intensity_mm_per_hour": 19.56,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/28/2008",
+          "START_TIME": "13:05:00",
+          "END_DATE": "06/29/2008",
+          "END_TIME": "23:20:00"
+        }
+      }
+    },
+    "astlingen_20080703_1830": {
+      "rain_start": "2008-07-03T18:30:00",
+      "rain_end": "2008-07-04T08:15:00",
+      "duration_hours": 13.75,
+      "avg_depth_mm": 7.6674999999999995,
+      "peak_intensity_mm_per_hour": 30.359999999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/03/2008",
+          "START_TIME": "12:30:00",
+          "END_DATE": "07/04/2008",
+          "END_TIME": "20:15:00"
+        }
+      }
+    },
+    "astlingen_20080708_1125": {
+      "rain_start": "2008-07-08T11:25:00",
+      "rain_end": "2008-07-09T01:10:00",
+      "duration_hours": 13.75,
+      "avg_depth_mm": 12.41,
+      "peak_intensity_mm_per_hour": 15.12,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/08/2008",
+          "START_TIME": "05:25:00",
+          "END_DATE": "07/09/2008",
+          "END_TIME": "13:10:00"
+        }
+      }
+    },
+    "astlingen_20080724_1525": {
+      "rain_start": "2008-07-24T15:25:00",
+      "rain_end": "2008-07-24T22:50:00",
+      "duration_hours": 7.416666666666667,
+      "avg_depth_mm": 8.405000000000001,
+      "peak_intensity_mm_per_hour": 8.639999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/24/2008",
+          "START_TIME": "09:25:00",
+          "END_DATE": "07/25/2008",
+          "END_TIME": "10:50:00"
+        }
+      }
+    },
+    "astlingen_20080811_1930": {
+      "rain_start": "2008-08-11T19:30:00",
+      "rain_end": "2008-08-11T20:50:00",
+      "duration_hours": 1.3333333333333333,
+      "avg_depth_mm": 13.07,
+      "peak_intensity_mm_per_hour": 76.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/11/2008",
+          "START_TIME": "13:30:00",
+          "END_DATE": "08/12/2008",
+          "END_TIME": "08:50:00"
+        }
+      }
+    },
+    "astlingen_20080813_0035": {
+      "rain_start": "2008-08-13T00:35:00",
+      "rain_end": "2008-08-13T06:35:00",
+      "duration_hours": 6.0,
+      "avg_depth_mm": 10.877499999999998,
+      "peak_intensity_mm_per_hour": 14.639999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/12/2008",
+          "START_TIME": "18:35:00",
+          "END_DATE": "08/13/2008",
+          "END_TIME": "18:35:00"
+        }
+      }
+    },
+    "astlingen_20080829_1530": {
+      "rain_start": "2008-08-29T15:30:00",
+      "rain_end": "2008-08-29T23:00:00",
+      "duration_hours": 7.5,
+      "avg_depth_mm": 14.577499999999995,
+      "peak_intensity_mm_per_hour": 43.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/29/2008",
+          "START_TIME": "09:30:00",
+          "END_DATE": "08/30/2008",
+          "END_TIME": "11:00:00"
+        }
+      }
+    },
+    "astlingen_20080921_1405": {
+      "rain_start": "2008-09-21T14:05:00",
+      "rain_end": "2008-09-21T16:10:00",
+      "duration_hours": 2.0833333333333335,
+      "avg_depth_mm": 8.059999999999999,
+      "peak_intensity_mm_per_hour": 49.44,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/21/2008",
+          "START_TIME": "08:05:00",
+          "END_DATE": "09/22/2008",
+          "END_TIME": "04:10:00"
+        }
+      }
+    },
+    "astlingen_20080922_0710": {
+      "rain_start": "2008-09-22T07:10:00",
+      "rain_end": "2008-09-23T02:15:00",
+      "duration_hours": 19.083333333333332,
+      "avg_depth_mm": 11.194999999999997,
+      "peak_intensity_mm_per_hour": 60.71999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/22/2008",
+          "START_TIME": "01:10:00",
+          "END_DATE": "09/23/2008",
+          "END_TIME": "14:15:00"
+        }
+      }
+    },
+    "astlingen_20080925_1325": {
+      "rain_start": "2008-09-25T13:25:00",
+      "rain_end": "2008-09-25T19:30:00",
+      "duration_hours": 6.083333333333333,
+      "avg_depth_mm": 10.177499999999997,
+      "peak_intensity_mm_per_hour": 56.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/25/2008",
+          "START_TIME": "07:25:00",
+          "END_DATE": "09/26/2008",
+          "END_TIME": "07:30:00"
+        }
+      }
+    },
+    "astlingen_20080930_0410": {
+      "rain_start": "2008-09-30T04:10:00",
+      "rain_end": "2008-10-01T00:05:00",
+      "duration_hours": 19.916666666666668,
+      "avg_depth_mm": 8.525,
+      "peak_intensity_mm_per_hour": 75.36,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/29/2008",
+          "START_TIME": "22:10:00",
+          "END_DATE": "10/01/2008",
+          "END_TIME": "12:05:00"
+        }
+      }
+    },
+    "astlingen_20081005_1955": {
+      "rain_start": "2008-10-05T19:55:00",
+      "rain_end": "2008-10-06T05:10:00",
+      "duration_hours": 9.25,
+      "avg_depth_mm": 11.215000000000002,
+      "peak_intensity_mm_per_hour": 87.24,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/05/2008",
+          "START_TIME": "13:55:00",
+          "END_DATE": "10/06/2008",
+          "END_TIME": "17:10:00"
+        }
+      }
+    },
+    "astlingen_20081010_1440": {
+      "rain_start": "2008-10-10T14:40:00",
+      "rain_end": "2008-10-11T07:15:00",
+      "duration_hours": 16.583333333333332,
+      "avg_depth_mm": 8.864999999999998,
+      "peak_intensity_mm_per_hour": 16.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/10/2008",
+          "START_TIME": "08:40:00",
+          "END_DATE": "10/11/2008",
+          "END_TIME": "19:15:00"
+        }
+      }
+    },
+    "astlingen_20081102_1010": {
+      "rain_start": "2008-11-02T10:10:00",
+      "rain_end": "2008-11-02T17:20:00",
+      "duration_hours": 7.166666666666667,
+      "avg_depth_mm": 11.190000000000001,
+      "peak_intensity_mm_per_hour": 31.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/02/2008",
+          "START_TIME": "04:10:00",
+          "END_DATE": "11/03/2008",
+          "END_TIME": "05:20:00"
+        }
+      }
+    },
+    "astlingen_20081208_2320": {
+      "rain_start": "2008-12-08T23:20:00",
+      "rain_end": "2008-12-09T09:35:00",
+      "duration_hours": 10.25,
+      "avg_depth_mm": 13.65,
+      "peak_intensity_mm_per_hour": 46.56,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/08/2008",
+          "START_TIME": "17:20:00",
+          "END_DATE": "12/09/2008",
+          "END_TIME": "21:35:00"
+        }
+      }
+    },
+    "astlingen_20081210_0905": {
+      "rain_start": "2008-12-10T09:05:00",
+      "rain_end": "2008-12-11T01:00:00",
+      "duration_hours": 15.916666666666666,
+      "avg_depth_mm": 24.027500000000003,
+      "peak_intensity_mm_per_hour": 28.8,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/10/2008",
+          "START_TIME": "03:05:00",
+          "END_DATE": "12/11/2008",
+          "END_TIME": "13:00:00"
+        }
+      }
+    },
+    "astlingen_20090118_0015": {
+      "rain_start": "2009-01-18T00:15:00",
+      "rain_end": "2009-01-18T17:30:00",
+      "duration_hours": 17.25,
+      "avg_depth_mm": 12.462499999999986,
+      "peak_intensity_mm_per_hour": 5.76,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/17/2009",
+          "START_TIME": "18:15:00",
+          "END_DATE": "01/19/2009",
+          "END_TIME": "05:30:00"
+        }
+      }
+    },
+    "astlingen_20090213_1540": {
+      "rain_start": "2009-02-13T15:40:00",
+      "rain_end": "2009-02-14T01:15:00",
+      "duration_hours": 9.583333333333334,
+      "avg_depth_mm": 10.577499999999993,
+      "peak_intensity_mm_per_hour": 8.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/13/2009",
+          "START_TIME": "09:40:00",
+          "END_DATE": "02/14/2009",
+          "END_TIME": "13:15:00"
+        }
+      }
+    },
+    "astlingen_20090228_0305": {
+      "rain_start": "2009-02-28T03:05:00",
+      "rain_end": "2009-02-28T20:35:00",
+      "duration_hours": 17.5,
+      "avg_depth_mm": 12.269999999999992,
+      "peak_intensity_mm_per_hour": 26.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/27/2009",
+          "START_TIME": "21:05:00",
+          "END_DATE": "03/01/2009",
+          "END_TIME": "08:35:00"
+        }
+      }
+    },
+    "astlingen_20090307_0940": {
+      "rain_start": "2009-03-07T09:40:00",
+      "rain_end": "2009-03-08T09:20:00",
+      "duration_hours": 23.666666666666668,
+      "avg_depth_mm": 10.457499999999994,
+      "peak_intensity_mm_per_hour": 5.5200000000000005,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/07/2009",
+          "START_TIME": "03:40:00",
+          "END_DATE": "03/08/2009",
+          "END_TIME": "21:20:00"
+        }
+      }
+    },
+    "astlingen_20090312_0210": {
+      "rain_start": "2009-03-12T02:10:00",
+      "rain_end": "2009-03-12T18:30:00",
+      "duration_hours": 16.333333333333332,
+      "avg_depth_mm": 17.785000000000007,
+      "peak_intensity_mm_per_hour": 11.28,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/11/2009",
+          "START_TIME": "20:10:00",
+          "END_DATE": "03/13/2009",
+          "END_TIME": "06:30:00"
+        }
+      }
+    },
+    "astlingen_20090313_1745": {
+      "rain_start": "2009-03-13T17:45:00",
+      "rain_end": "2009-03-13T23:45:00",
+      "duration_hours": 6.0,
+      "avg_depth_mm": 7.427499999999999,
+      "peak_intensity_mm_per_hour": 5.4,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/13/2009",
+          "START_TIME": "11:45:00",
+          "END_DATE": "03/14/2009",
+          "END_TIME": "11:45:00"
+        }
+      }
+    },
+    "astlingen_20090328_0815": {
+      "rain_start": "2009-03-28T08:15:00",
+      "rain_end": "2009-03-28T16:55:00",
+      "duration_hours": 8.666666666666666,
+      "avg_depth_mm": 7.855000000000002,
+      "peak_intensity_mm_per_hour": 5.28,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/28/2009",
+          "START_TIME": "02:15:00",
+          "END_DATE": "03/29/2009",
+          "END_TIME": "04:55:00"
+        }
+      }
+    },
+    "astlingen_20090427_0145": {
+      "rain_start": "2009-04-27T01:45:00",
+      "rain_end": "2009-04-27T10:00:00",
+      "duration_hours": 8.25,
+      "avg_depth_mm": 12.150000000000002,
+      "peak_intensity_mm_per_hour": 6.839999999999999,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/26/2009",
+          "START_TIME": "19:45:00",
+          "END_DATE": "04/27/2009",
+          "END_TIME": "22:00:00"
+        }
+      }
+    },
+    "astlingen_20090430_1900": {
+      "rain_start": "2009-04-30T19:00:00",
+      "rain_end": "2009-05-01T08:55:00",
+      "duration_hours": 13.916666666666666,
+      "avg_depth_mm": 14.454999999999998,
+      "peak_intensity_mm_per_hour": 3.4799999999999995,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/30/2009",
+          "START_TIME": "13:00:00",
+          "END_DATE": "05/01/2009",
+          "END_TIME": "20:55:00"
+        }
+      }
+    },
+    "astlingen_20090531_0825": {
+      "rain_start": "2009-05-31T08:25:00",
+      "rain_end": "2009-06-01T01:30:00",
+      "duration_hours": 17.083333333333332,
+      "avg_depth_mm": 10.790000000000001,
+      "peak_intensity_mm_per_hour": 30.24,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "05/31/2009",
+          "START_TIME": "02:25:00",
+          "END_DATE": "06/01/2009",
+          "END_TIME": "13:30:00"
+        }
+      }
+    },
+    "astlingen_20090603_1910": {
+      "rain_start": "2009-06-03T19:10:00",
+      "rain_end": "2009-06-04T08:30:00",
+      "duration_hours": 13.333333333333334,
+      "avg_depth_mm": 7.849999999999996,
+      "peak_intensity_mm_per_hour": 13.440000000000001,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/03/2009",
+          "START_TIME": "13:10:00",
+          "END_DATE": "06/04/2009",
+          "END_TIME": "20:30:00"
+        }
+      }
+    },
+    "astlingen_20090628_1045": {
+      "rain_start": "2009-06-28T10:45:00",
+      "rain_end": "2009-06-29T08:00:00",
+      "duration_hours": 21.25,
+      "avg_depth_mm": 10.354999999999993,
+      "peak_intensity_mm_per_hour": 8.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/28/2009",
+          "START_TIME": "04:45:00",
+          "END_DATE": "06/29/2009",
+          "END_TIME": "20:00:00"
+        }
+      }
+    },
+    "astlingen_20090705_1305": {
+      "rain_start": "2009-07-05T13:05:00",
+      "rain_end": "2009-07-06T01:10:00",
+      "duration_hours": 12.083333333333334,
+      "avg_depth_mm": 8.412499999999998,
+      "peak_intensity_mm_per_hour": 9.84,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/05/2009",
+          "START_TIME": "07:05:00",
+          "END_DATE": "07/06/2009",
+          "END_TIME": "13:10:00"
+        }
+      }
+    },
+    "astlingen_20090824_0540": {
+      "rain_start": "2009-08-24T05:40:00",
+      "rain_end": "2009-08-24T21:30:00",
+      "duration_hours": 15.833333333333334,
+      "avg_depth_mm": 14.799999999999995,
+      "peak_intensity_mm_per_hour": 14.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/23/2009",
+          "START_TIME": "23:40:00",
+          "END_DATE": "08/25/2009",
+          "END_TIME": "09:30:00"
+        }
+      }
+    },
+    "astlingen_20090920_0200": {
+      "rain_start": "2009-09-20T02:00:00",
+      "rain_end": "2009-09-20T06:20:00",
+      "duration_hours": 4.333333333333333,
+      "avg_depth_mm": 19.98,
+      "peak_intensity_mm_per_hour": 39.839999999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/19/2009",
+          "START_TIME": "20:00:00",
+          "END_DATE": "09/20/2009",
+          "END_TIME": "18:20:00"
+        }
+      }
+    },
+    "astlingen_20091001_1420": {
+      "rain_start": "2009-10-01T14:20:00",
+      "rain_end": "2009-10-01T20:25:00",
+      "duration_hours": 6.083333333333333,
+      "avg_depth_mm": 8.564999999999998,
+      "peak_intensity_mm_per_hour": 15.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/01/2009",
+          "START_TIME": "08:20:00",
+          "END_DATE": "10/02/2009",
+          "END_TIME": "08:25:00"
+        }
+      }
+    },
+    "astlingen_20091009_2225": {
+      "rain_start": "2009-10-09T22:25:00",
+      "rain_end": "2009-10-10T02:25:00",
+      "duration_hours": 4.0,
+      "avg_depth_mm": 7.645,
+      "peak_intensity_mm_per_hour": 43.08,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/09/2009",
+          "START_TIME": "16:25:00",
+          "END_DATE": "10/10/2009",
+          "END_TIME": "14:25:00"
+        }
+      }
+    },
+    "astlingen_20091012_0350": {
+      "rain_start": "2009-10-12T03:50:00",
+      "rain_end": "2009-10-12T21:10:00",
+      "duration_hours": 17.333333333333332,
+      "avg_depth_mm": 14.174999999999997,
+      "peak_intensity_mm_per_hour": 9.24,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/11/2009",
+          "START_TIME": "21:50:00",
+          "END_DATE": "10/13/2009",
+          "END_TIME": "09:10:00"
+        }
+      }
+    },
+    "astlingen_20091025_1935": {
+      "rain_start": "2009-10-25T19:35:00",
+      "rain_end": "2009-10-26T00:10:00",
+      "duration_hours": 4.583333333333333,
+      "avg_depth_mm": 7.8,
+      "peak_intensity_mm_per_hour": 18.24,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/25/2009",
+          "START_TIME": "13:35:00",
+          "END_DATE": "10/26/2009",
+          "END_TIME": "12:10:00"
+        }
+      }
+    },
+    "astlingen_20091029_1035": {
+      "rain_start": "2009-10-29T10:35:00",
+      "rain_end": "2009-10-29T23:30:00",
+      "duration_hours": 12.916666666666666,
+      "avg_depth_mm": 23.145,
+      "peak_intensity_mm_per_hour": 5.64,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/29/2009",
+          "START_TIME": "04:35:00",
+          "END_DATE": "10/30/2009",
+          "END_TIME": "11:30:00"
+        }
+      }
+    },
+    "astlingen_20091103_0555": {
+      "rain_start": "2009-11-03T05:55:00",
+      "rain_end": "2009-11-03T20:40:00",
+      "duration_hours": 14.75,
+      "avg_depth_mm": 14.8475,
+      "peak_intensity_mm_per_hour": 8.28,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/02/2009",
+          "START_TIME": "23:55:00",
+          "END_DATE": "11/04/2009",
+          "END_TIME": "08:40:00"
+        }
+      }
+    },
+    "astlingen_20091114_0900": {
+      "rain_start": "2009-11-14T09:00:00",
+      "rain_end": "2009-11-14T22:25:00",
+      "duration_hours": 13.416666666666666,
+      "avg_depth_mm": 12.242500000000001,
+      "peak_intensity_mm_per_hour": 21.840000000000003,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/14/2009",
+          "START_TIME": "03:00:00",
+          "END_DATE": "11/15/2009",
+          "END_TIME": "10:25:00"
+        }
+      }
+    },
+    "astlingen_20091118_0030": {
+      "rain_start": "2009-11-18T00:30:00",
+      "rain_end": "2009-11-18T18:20:00",
+      "duration_hours": 17.833333333333332,
+      "avg_depth_mm": 19.765000000000004,
+      "peak_intensity_mm_per_hour": 31.440000000000005,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/17/2009",
+          "START_TIME": "18:30:00",
+          "END_DATE": "11/19/2009",
+          "END_TIME": "06:20:00"
+        }
+      }
+    },
+    "astlingen_20091207_2015": {
+      "rain_start": "2009-12-07T20:15:00",
+      "rain_end": "2009-12-08T05:40:00",
+      "duration_hours": 9.416666666666666,
+      "avg_depth_mm": 9.157499999999999,
+      "peak_intensity_mm_per_hour": 10.920000000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/07/2009",
+          "START_TIME": "14:15:00",
+          "END_DATE": "12/08/2009",
+          "END_TIME": "17:40:00"
+        }
+      }
+    },
+    "astlingen_20091210_0325": {
+      "rain_start": "2009-12-10T03:25:00",
+      "rain_end": "2009-12-10T18:30:00",
+      "duration_hours": 15.083333333333334,
+      "avg_depth_mm": 7.662499999999998,
+      "peak_intensity_mm_per_hour": 5.04,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/09/2009",
+          "START_TIME": "21:25:00",
+          "END_DATE": "12/11/2009",
+          "END_TIME": "06:30:00"
+        }
+      }
+    },
+    "astlingen_20091217_0845": {
+      "rain_start": "2009-12-17T08:45:00",
+      "rain_end": "2009-12-18T04:30:00",
+      "duration_hours": 19.75,
+      "avg_depth_mm": 9.299999999999995,
+      "peak_intensity_mm_per_hour": 2.88,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/17/2009",
+          "START_TIME": "02:45:00",
+          "END_DATE": "12/18/2009",
+          "END_TIME": "16:30:00"
+        }
+      }
+    },
+    "astlingen_20091218_1455": {
+      "rain_start": "2009-12-18T14:55:00",
+      "rain_end": "2009-12-18T23:45:00",
+      "duration_hours": 8.833333333333334,
+      "avg_depth_mm": 8.557499999999994,
+      "peak_intensity_mm_per_hour": 3.4799999999999995,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/18/2009",
+          "START_TIME": "08:55:00",
+          "END_DATE": "12/19/2009",
+          "END_TIME": "11:45:00"
+        }
+      }
+    }
+  }
+}

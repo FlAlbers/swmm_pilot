@@ -1,0 +1,88 @@
+{
+  "source_run_id": "bellinge_rules_val_20261015_093401",
+  "source_summary_sha256": "bcbbff25c6133c0aef1cd5a75233d8fe8bd3ab5b50597353ebbc7192700ca2a5",
+  "historical_source_input_sha256": "1ac98b81fbce2a42898423e2cf120ed46d36910637f73ad27c2a1004973c472c",
+  "totals": {
+    "cso_volume": 629.4828368816525,
+    "pumpback_volume": 10811.280832886696,
+    "flood_volume": 0.0
+  },
+  "events": [
+    {
+      "event_id": "bellinge_20170703_0714",
+      "steps": 379,
+      "cso_volume": 6.299914978444576,
+      "pumpback_volume": 3550.7617257535458,
+      "flood_volume": 0.0,
+      "reward_without_action_penalty": -0.006299914802121929,
+      "pump_setting_min": 0.0,
+      "pump_setting_max": 1.0,
+      "gate_setting_min": 0.0,
+      "gate_setting_max": 1.0,
+      "pump_setting_changes_at_control_samples": 8,
+      "gate_setting_changes_at_control_samples": 4,
+      "controls_preserved": true
+    },
+    {
+      "event_id": "bellinge_20150412_1825",
+      "steps": 275,
+      "cso_volume": 623.1829219032079,
+      "pumpback_volume": 3126.9423995912075,
+      "flood_volume": 0.0,
+      "reward_without_action_penalty": -0.6231829268185968,
+      "pump_setting_min": 0.0,
+      "pump_setting_max": 1.0,
+      "gate_setting_min": 0.0,
+      "gate_setting_max": 1.0,
+      "pump_setting_changes_at_control_samples": 1,
+      "gate_setting_changes_at_control_samples": 1,
+      "controls_preserved": true
+    },
+    {
+      "event_id": "bellinge_20210731_1017",
+      "steps": 262,
+      "cso_volume": 0.0,
+      "pumpback_volume": 559.7638785839081,
+      "flood_volume": 0.0,
+      "reward_without_action_penalty": 0.0,
+      "pump_setting_min": 0.0,
+      "pump_setting_max": 1.0,
+      "gate_setting_min": 0.0,
+      "gate_setting_max": 1.0,
+      "pump_setting_changes_at_control_samples": 4,
+      "gate_setting_changes_at_control_samples": 4,
+      "controls_preserved": true
+    },
+    {
+      "event_id": "bellinge_20160405_1149",
+      "steps": 364,
+      "cso_volume": 0.0,
+      "pumpback_volume": 1274.0823939442635,
+      "flood_volume": 0.0,
+      "reward_without_action_penalty": 0.0,
+      "pump_setting_min": 0.0,
+      "pump_setting_max": 1.0,
+      "gate_setting_min": 0.0,
+      "gate_setting_max": 1.0,
+      "pump_setting_changes_at_control_samples": 6,
+      "gate_setting_changes_at_control_samples": 2,
+      "controls_preserved": true
+    },
+    {
+      "event_id": "bellinge_20120716_0032",
+      "steps": 379,
+      "cso_volume": 0.0,
+      "pumpback_volume": 2299.730435013771,
+      "flood_volume": 0.0,
+      "reward_without_action_penalty": 0.0,
+      "pump_setting_min": 0.0,
+      "pump_setting_max": 1.0,
+      "gate_setting_min": 0.0,
+      "gate_setting_max": 1.0,
+      "pump_setting_changes_at_control_samples": 8,
+      "gate_setting_changes_at_control_samples": 4,
+      "controls_preserved": true
+    }
+  ],
+  "integration": "positive endpoint flow times elapsed control-step seconds, matching PPO metrics; flooding from positive cumulative deltas"
+}

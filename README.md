@@ -1,0 +1,140 @@
+# SWMM-Pilot
+
+SWMM-Pilot (`swmm_pilot`) is a configurable experiment framework for
+reinforcement learning (RL) in urban drainage control. It couples the Storm
+Water Management Model (SWMM) through [PySWMM](https://github.com/pyswmm/pyswmm)
+to [RLlib/Ray](https://docs.ray.io/en/latest/rllib/) and adds what a study needs
+around the simulator–agent loop: rainfall-event management, coordinated
+training and validation, checkpoint selection, and traceable run records.
+
+An experiment is described by two objects:
+
+- **`Scenario`**: the drainage-control problem. It holds the SWMM model,
+  rainfall events, observation signals, controllable assets, metrics, and reward.
+- **`TrainingSpec`**: how to learn it. It holds the algorithm (PPO, SAC, or any
+  RLlib algorithm), workers, validation schedule, checkpointing, tracking, and
+  outputs.
+
+SWMM-Pilot compiles both into an RLlib run. It writes a run manifest, event
+assignments, metrics, checkpoints, and per-episode SWMM outputs. MLflow
+tracking is optional.
+
+```mermaid
+flowchart LR
+    A[SWMM model + events] --> S[Scenario]
+    S --> T[TrainingSpec]
+    T --> R[RLlib / Ray]
+    R <--> G[SwmmGym environment]
+    G <--> P[PySWMM / SWMM]
+    R --> O[Manifest, checkpoints, metrics, episode files]
+```
+
+## Install
+
+Python 3.12 is the tested version. From a clone of this repository:
+
+```bash
+python -m pip install -e ".[training]"
+```
+
+| Extra | Adds |
+| --- | --- |
+| *(none)* | `SwmmGym` environment only (gymnasium, PySWMM) |
+| `training` | RLlib/Ray, PyTorch, pandas, matplotlib. Needed for everything below |
+| `tracking` | MLflow. Without it, tracking settings are silently ignored |
+| `notebooks` | Jupyter for the tutorials in `notebooks/Tutorials/` |
+| `webui` | Browser-based run inspection ([needs a frontend build](docs/how_to/inspect_results_with_viewer.md)) |
+| `dev`, `docs` | pytest, Sphinx |
+| `all` | Everything above |
+
+No GPU is needed. Training runs on CPU, and each parallel rollout worker is one
+SWMM process. Conda users can create a full environment with
+`conda env create -f swmm_pilot_env.yml`.
+
+## First run
+
+```bash
+python -m scripts.train.astlingen_ppo_example --training-iterations 10
+```
+
+This trains PPO on the Astlingen benchmark. The first run downloads the
+Astlingen SWMM model from GitHub, so it needs internet access. The script uses
+10 rollout workers, so allow about 12 CPU cores, or lower `NUM_REMOTE_WORKERS`
+in the script. Results are written to `runs/Astlingen_PPO/<trial>/`. The
+[Quickstart](docs/start/quickstart.md) explains what to look at next.
+
+## Your own network, in short
+
+```python
+from pathlib import Path
+from swmm_pilot import control, reward, signal
+from swmm_pilot.scenario_tools import Scenario, ScenarioEvent, build_event_specs_from_events
+from swmm_pilot.training import (
+    DistributedTopology, PpoConfig, RunConfig, TrainingSpec, run_training_entrypoint,
+)
+
+inp = Path("my_network.inp")  # remove [CONTROLS] rules for the assets the agent controls
+
+def events(prefix, start, end):
+    return build_event_specs_from_events(
+        [ScenarioEvent(start=start, end=end)],
+        prefix=prefix, base_input_file=inp, lead_hours=6, tail_hours=12,
+    )
+
+scenario = Scenario(
+    inp_path=inp,
+    observation_spec=[signal.node("T1").depth, signal.link("V1").current_setting],
+    control_specs=[control.orifice("V1").discrete(0.0, 0.5, 1.0)],
+    metrics=[signal.compose(
+        name="overflow_volume", signals=(signal.node("T1").flooding_volume,),
+        input_temporal="cumulative", time_transform="delta",
+        aggregation="sum", negative_handling="clamp_zero", unit="m3",
+    ).track_as_metric()],
+    metric_reward=reward.weighted_step_penalty(overflow_volume=1.0, scale=1000.0),
+    train_events=events("train", "2020-06-01T10:00", "2020-06-01T16:00"),
+    eval_events=events("eval", "2020-07-12T08:00", "2020-07-12T14:00"),
+    control_interval_sec=300,
+)
+spec = TrainingSpec(
+    scenario=scenario,
+    run=RunConfig(experiment_id="MyNetwork_PPO", run_id="first", output_root=Path("runs").resolve()),
+    algorithm=PpoConfig(),
+    topology=DistributedTopology.local_only(),
+    training_iterations=20,
+)
+run_training_entrypoint(spec)
+```
+
+[Create a Scenario](docs/how_to/create_a_scenario.md) walks through this step
+by step, including event catalogs.
+
+## Reproduce the paper
+
+[`experiments/paper/README.md`](experiments/paper/README.md) retrains the
+Astlingen PPO and SAC controllers and an optional Bellinge controller. It
+selects checkpoints on validation and compares them with baselines on held-out
+events. It uses fixed presets and event splits, and is independent of the
+framework examples above. Use the tagged release
+[`paper-water-v1`](https://github.com/FlAlbers/swmm_pilot/tree/paper-water-v1)
+for reproduction; `main` keeps developing.
+
+## Documentation
+
+Read it at **<https://flalbers.github.io/swmm_pilot/>** (built from [`docs/`](docs/index.md)):
+
+- [Introduction](docs/start/introduction.md) and [Quickstart](docs/start/quickstart.md)
+- [Framework model](docs/concepts/framework_model.md): what goes in the scenario, the script, and the backend
+- How-to guides: [create a scenario](docs/how_to/create_a_scenario.md),
+  [event catalogs](docs/how_to/use_event_catalogs.md),
+  [train and override](docs/how_to/train_existing_scenario.md),
+  [Slurm clusters](docs/how_to/run_training_on_cluster.md),
+  [inspect results](docs/how_to/inspect_results_with_viewer.md)
+- [Using `SwmmGym` directly](docs/advanced/swmm_gym.md), without the training layer
+
+## Citing
+
+If you use SWMM-Pilot, please cite:
+
+> Albers, F.; Henrichs, M.; Tränckner, J. SWMM-Pilot: A Configurable Experiment
+> Framework for Reinforcement Learning in Urban Drainage Control. Manuscript
+> submitted to *Water*, 2026.

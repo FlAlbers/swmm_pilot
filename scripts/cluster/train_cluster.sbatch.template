@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=swmm_pilot_train
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=48
+#SBATCH --time=01:00:00
+#SBATCH --output=runs/cluster/%j_out.log
+#SBATCH --error=runs/cluster/%j_err.log
+
+set -euo pipefail
+
+if [[ $# -lt 1 ]]; then
+  echo "usage: sbatch $0 <python-module> [training-args...]" >&2
+  echo "example: sbatch $0 scripts.train.astlingen_ppo --training-iterations 10" >&2
+  exit 2
+fi
+
+MODULE_USE_PATH="${SWMM_PILOT_MODULE_USE:-__SET_MODULE_USE_PATH_IF_NEEDED__}"
+PYTHON_MODULE_NAME="${SWMM_PILOT_PYTHON_MODULE:-__SET_CLUSTER_PYTHON_MODULE__}"
+
+TRAINING_MODULE="$1"
+shift
+
+cd "${SLURM_SUBMIT_DIR}"
+
+if [[ "${MODULE_USE_PATH}" == "__SET_MODULE_USE_PATH_IF_NEEDED__" ]]; then
+  MODULE_USE_PATH=""
+fi
+
+if [[ -n "${MODULE_USE_PATH}" ]]; then
+  module use "${MODULE_USE_PATH}"
+fi
+module purge
+
+if [[ "${PYTHON_MODULE_NAME}" == "__SET_CLUSTER_PYTHON_MODULE__" ]]; then
+  echo "Set SWMM_PILOT_PYTHON_MODULE in this script or export it before sbatch." >&2
+  exit 2
+fi
+
+module load "${PYTHON_MODULE_NAME}"
+
+if [[ -n "${SWMM_PILOT_VENV_ACTIVATE:-}" ]]; then
+  source "${SWMM_PILOT_VENV_ACTIVATE}"
+fi
+
+export SWMM_PILOT_SHARED_ROOT="${SWMM_PILOT_SHARED_ROOT:-${SLURM_SUBMIT_DIR}}"
+mkdir -p runs/cluster "${SWMM_PILOT_SHARED_ROOT}/tracking"
+export MLFLOW_TRACKING_URI="${MLFLOW_TRACKING_URI:-sqlite:///${SWMM_PILOT_SHARED_ROOT}/tracking/mlflow.db}"
+
+training_args=()
+if [[ -n "${SWMM_PILOT_NUM_REMOTE_WORKERS:-}" ]]; then
+  training_args+=(
+    --num-remote-workers "${SWMM_PILOT_NUM_REMOTE_WORKERS}"
+  )
+fi
+if [[ -n "${SWMM_PILOT_EVALUATION_NUM_ENV_RUNNERS:-}" ]]; then
+  training_args+=(
+    --evaluation-num-env-runners "${SWMM_PILOT_EVALUATION_NUM_ENV_RUNNERS}"
+  )
+fi
+
+scripts/cluster/slurm_ray_train.sh \
+  python -m "${TRAINING_MODULE}" \
+  ${training_args[@]+"${training_args[@]}"} \
+  "$@"

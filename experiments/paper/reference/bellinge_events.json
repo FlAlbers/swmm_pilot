@@ -1,0 +1,922 @@
+{
+  "selection_seed": 777,
+  "source_catalog_sha256": "b6342c50c950b8a67b654d5fdc1bb628b83a90d91bcb9634006ea4a57e4650ad",
+  "catalog_settings": {
+    "interevent_dry_hours": 6.0,
+    "min_event_avg_depth_mm": 0.5,
+    "default_simulation_lead_hours": 6.0,
+    "default_simulation_tail_hours": 12.0,
+    "rain_gage_ids": [
+      "rg5425",
+      "rg5427"
+    ]
+  },
+  "selection_filters": {
+    "event_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "min_avg_depth_mm": 10.0,
+    "max_duration_hours": null
+  },
+  "splits": {
+    "train": [
+      "bellinge_20151128_2325",
+      "bellinge_20150831_2022",
+      "bellinge_20100913_2317",
+      "bellinge_20121012_1837",
+      "bellinge_20200112_0324",
+      "bellinge_20161021_0153",
+      "bellinge_20190303_1909",
+      "bellinge_20120608_0133",
+      "bellinge_20151122_0034",
+      "bellinge_20130909_0513",
+      "bellinge_20170723_0913",
+      "bellinge_20201230_0207",
+      "bellinge_20110826_2117",
+      "bellinge_20210809_0634",
+      "bellinge_20160617_1554",
+      "bellinge_20200218_0926",
+      "bellinge_20210620_0709",
+      "bellinge_20140914_0042",
+      "bellinge_20111018_0312",
+      "bellinge_20091111_0051",
+      "bellinge_20160620_1538",
+      "bellinge_20120618_1059",
+      "bellinge_20210118_1228",
+      "bellinge_20121230_1013",
+      "bellinge_20110204_0132",
+      "bellinge_20200220_0541",
+      "bellinge_20161001_2314",
+      "bellinge_20131103_1022",
+      "bellinge_20100610_0342",
+      "bellinge_20101102_2226",
+      "bellinge_20160729_0645",
+      "bellinge_20191104_0427",
+      "bellinge_20191215_0743",
+      "bellinge_20090611_0731",
+      "bellinge_20101006_1750",
+      "bellinge_20200604_1158",
+      "bellinge_20100909_1321",
+      "bellinge_20181207_1049",
+      "bellinge_20101021_1453",
+      "bellinge_20130619_1110",
+      "bellinge_20171004_0907",
+      "bellinge_20150724_2357",
+      "bellinge_20170317_1222",
+      "bellinge_20180907_0322",
+      "bellinge_20191013_1417",
+      "bellinge_20210708_1619",
+      "bellinge_20091118_1003",
+      "bellinge_20170111_0659",
+      "bellinge_20140207_0220",
+      "bellinge_20130129_2134"
+    ],
+    "validation": [
+      "bellinge_20170703_0714",
+      "bellinge_20150412_1825",
+      "bellinge_20210731_1017",
+      "bellinge_20160405_1149",
+      "bellinge_20120716_0032"
+    ],
+    "test": []
+  },
+  "events": {
+    "bellinge_20090611_0731": {
+      "rain_start": "2009-06-11T07:31:00",
+      "rain_end": "2009-06-11T23:10:00",
+      "duration_hours": 15.65,
+      "avg_depth_mm": 28.598069999999858,
+      "peak_intensity_mm_per_hour": 24.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/11/2009",
+          "START_TIME": "01:31:00",
+          "END_DATE": "06/12/2009",
+          "END_TIME": "11:10:00"
+        }
+      }
+    },
+    "bellinge_20091111_0051": {
+      "rain_start": "2009-11-11T00:51:00",
+      "rain_end": "2009-11-12T08:45:00",
+      "duration_hours": 31.9,
+      "avg_depth_mm": 15.294630000000062,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/10/2009",
+          "START_TIME": "18:51:00",
+          "END_DATE": "11/12/2009",
+          "END_TIME": "20:45:00"
+        }
+      }
+    },
+    "bellinge_20091118_1003": {
+      "rain_start": "2009-11-18T10:03:00",
+      "rain_end": "2009-11-18T14:35:00",
+      "duration_hours": 4.533333333333333,
+      "avg_depth_mm": 12.90147000000001,
+      "peak_intensity_mm_per_hour": 60.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/18/2009",
+          "START_TIME": "04:03:00",
+          "END_DATE": "11/19/2009",
+          "END_TIME": "02:35:00"
+        }
+      }
+    },
+    "bellinge_20100610_0342": {
+      "rain_start": "2010-06-10T03:42:00",
+      "rain_end": "2010-06-10T21:35:00",
+      "duration_hours": 17.883333333333333,
+      "avg_depth_mm": 20.900069999999943,
+      "peak_intensity_mm_per_hour": 47.998799999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/09/2010",
+          "START_TIME": "21:42:00",
+          "END_DATE": "06/11/2010",
+          "END_TIME": "09:35:00"
+        }
+      }
+    },
+    "bellinge_20100909_1321": {
+      "rain_start": "2010-09-09T13:21:00",
+      "rain_end": "2010-09-10T14:10:00",
+      "duration_hours": 24.816666666666666,
+      "avg_depth_mm": 17.597100000000026,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/09/2010",
+          "START_TIME": "07:21:00",
+          "END_DATE": "09/11/2010",
+          "END_TIME": "02:10:00"
+        }
+      }
+    },
+    "bellinge_20100913_2317": {
+      "rain_start": "2010-09-13T23:17:00",
+      "rain_end": "2010-09-14T06:29:00",
+      "duration_hours": 7.2,
+      "avg_depth_mm": 10.799789999999998,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/13/2010",
+          "START_TIME": "17:17:00",
+          "END_DATE": "09/14/2010",
+          "END_TIME": "18:29:00"
+        }
+      }
+    },
+    "bellinge_20101006_1750": {
+      "rain_start": "2010-10-06T17:50:00",
+      "rain_end": "2010-10-07T03:39:00",
+      "duration_hours": 9.816666666666666,
+      "avg_depth_mm": 11.397029999999976,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/06/2010",
+          "START_TIME": "11:50:00",
+          "END_DATE": "10/07/2010",
+          "END_TIME": "15:39:00"
+        }
+      }
+    },
+    "bellinge_20101021_1453": {
+      "rain_start": "2010-10-21T14:53:00",
+      "rain_end": "2010-10-22T00:37:00",
+      "duration_hours": 9.733333333333333,
+      "avg_depth_mm": 11.700360000000027,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/21/2010",
+          "START_TIME": "08:53:00",
+          "END_DATE": "10/22/2010",
+          "END_TIME": "12:37:00"
+        }
+      }
+    },
+    "bellinge_20101102_2226": {
+      "rain_start": "2010-11-02T22:26:00",
+      "rain_end": "2010-11-03T11:51:00",
+      "duration_hours": 13.416666666666666,
+      "avg_depth_mm": 10.798860000000005,
+      "peak_intensity_mm_per_hour": 24.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/02/2010",
+          "START_TIME": "16:26:00",
+          "END_DATE": "11/03/2010",
+          "END_TIME": "23:51:00"
+        }
+      }
+    },
+    "bellinge_20110204_0132": {
+      "rain_start": "2011-02-04T01:32:00",
+      "rain_end": "2011-02-04T06:00:00",
+      "duration_hours": 4.466666666666667,
+      "avg_depth_mm": 12.399719999999975,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/03/2011",
+          "START_TIME": "19:32:00",
+          "END_DATE": "02/04/2011",
+          "END_TIME": "18:00:00"
+        }
+      }
+    },
+    "bellinge_20110826_2117": {
+      "rain_start": "2011-08-26T21:17:00",
+      "rain_end": "2011-08-27T03:49:00",
+      "duration_hours": 6.533333333333333,
+      "avg_depth_mm": 16.99976999999999,
+      "peak_intensity_mm_per_hour": 155.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/26/2011",
+          "START_TIME": "15:17:00",
+          "END_DATE": "08/27/2011",
+          "END_TIME": "15:49:00"
+        }
+      }
+    },
+    "bellinge_20111018_0312": {
+      "rain_start": "2011-10-18T03:12:00",
+      "rain_end": "2011-10-18T11:44:00",
+      "duration_hours": 8.533333333333333,
+      "avg_depth_mm": 11.702189999999977,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/17/2011",
+          "START_TIME": "21:12:00",
+          "END_DATE": "10/18/2011",
+          "END_TIME": "23:44:00"
+        }
+      }
+    },
+    "bellinge_20120608_0133": {
+      "rain_start": "2012-06-08T01:33:00",
+      "rain_end": "2012-06-08T14:39:00",
+      "duration_hours": 13.1,
+      "avg_depth_mm": 13.300079999999998,
+      "peak_intensity_mm_per_hour": 24.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/07/2012",
+          "START_TIME": "19:33:00",
+          "END_DATE": "06/09/2012",
+          "END_TIME": "02:39:00"
+        }
+      }
+    },
+    "bellinge_20120618_1059": {
+      "rain_start": "2012-06-18T10:59:00",
+      "rain_end": "2012-06-18T18:09:00",
+      "duration_hours": 7.166666666666667,
+      "avg_depth_mm": 12.69939000000002,
+      "peak_intensity_mm_per_hour": 47.998799999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/18/2012",
+          "START_TIME": "04:59:00",
+          "END_DATE": "06/19/2012",
+          "END_TIME": "06:09:00"
+        }
+      }
+    },
+    "bellinge_20120716_0032": {
+      "rain_start": "2012-07-16T00:32:00",
+      "rain_end": "2012-07-16T14:07:00",
+      "duration_hours": 13.583333333333334,
+      "avg_depth_mm": 12.298769999999982,
+      "peak_intensity_mm_per_hour": 36.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/15/2012",
+          "START_TIME": "18:32:00",
+          "END_DATE": "07/17/2012",
+          "END_TIME": "02:07:00"
+        }
+      }
+    },
+    "bellinge_20121012_1837": {
+      "rain_start": "2012-10-12T18:37:00",
+      "rain_end": "2012-10-13T05:45:00",
+      "duration_hours": 11.133333333333333,
+      "avg_depth_mm": 17.199750000000016,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/12/2012",
+          "START_TIME": "12:37:00",
+          "END_DATE": "10/13/2012",
+          "END_TIME": "17:45:00"
+        }
+      }
+    },
+    "bellinge_20121230_1013": {
+      "rain_start": "2012-12-30T10:13:00",
+      "rain_end": "2012-12-31T08:26:00",
+      "duration_hours": 22.216666666666665,
+      "avg_depth_mm": 10.79912999999997,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/30/2012",
+          "START_TIME": "04:13:00",
+          "END_DATE": "12/31/2012",
+          "END_TIME": "20:26:00"
+        }
+      }
+    },
+    "bellinge_20130129_2134": {
+      "rain_start": "2013-01-29T21:34:00",
+      "rain_end": "2013-01-30T08:49:00",
+      "duration_hours": 11.25,
+      "avg_depth_mm": 15.998220000000007,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/29/2013",
+          "START_TIME": "15:34:00",
+          "END_DATE": "01/30/2013",
+          "END_TIME": "20:49:00"
+        }
+      }
+    },
+    "bellinge_20130619_1110": {
+      "rain_start": "2013-06-19T11:10:00",
+      "rain_end": "2013-06-19T22:55:00",
+      "duration_hours": 11.75,
+      "avg_depth_mm": 10.29854999999999,
+      "peak_intensity_mm_per_hour": 72.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/19/2013",
+          "START_TIME": "05:10:00",
+          "END_DATE": "06/20/2013",
+          "END_TIME": "10:55:00"
+        }
+      }
+    },
+    "bellinge_20130909_0513": {
+      "rain_start": "2013-09-09T05:13:00",
+      "rain_end": "2013-09-09T16:51:00",
+      "duration_hours": 11.633333333333333,
+      "avg_depth_mm": 25.101000000000052,
+      "peak_intensity_mm_per_hour": 24.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/08/2013",
+          "START_TIME": "23:13:00",
+          "END_DATE": "09/10/2013",
+          "END_TIME": "04:51:00"
+        }
+      }
+    },
+    "bellinge_20131103_1022": {
+      "rain_start": "2013-11-03T10:22:00",
+      "rain_end": "2013-11-04T12:11:00",
+      "duration_hours": 25.816666666666666,
+      "avg_depth_mm": 16.398390000000084,
+      "peak_intensity_mm_per_hour": 28.000799999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/03/2013",
+          "START_TIME": "04:22:00",
+          "END_DATE": "11/05/2013",
+          "END_TIME": "00:11:00"
+        }
+      }
+    },
+    "bellinge_20140207_0220": {
+      "rain_start": "2014-02-07T02:20:00",
+      "rain_end": "2014-02-07T19:17:00",
+      "duration_hours": 16.95,
+      "avg_depth_mm": 10.29698999999993,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/06/2014",
+          "START_TIME": "20:20:00",
+          "END_DATE": "02/08/2014",
+          "END_TIME": "07:17:00"
+        }
+      }
+    },
+    "bellinge_20140914_0042": {
+      "rain_start": "2014-09-14T00:42:00",
+      "rain_end": "2014-09-14T16:30:00",
+      "duration_hours": 15.8,
+      "avg_depth_mm": 12.897719999999989,
+      "peak_intensity_mm_per_hour": 36.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/13/2014",
+          "START_TIME": "18:42:00",
+          "END_DATE": "09/15/2014",
+          "END_TIME": "04:30:00"
+        }
+      }
+    },
+    "bellinge_20150412_1825": {
+      "rain_start": "2015-04-12T18:25:00",
+      "rain_end": "2015-04-12T23:18:00",
+      "duration_hours": 4.883333333333334,
+      "avg_depth_mm": 15.899249999999999,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/12/2015",
+          "START_TIME": "12:25:00",
+          "END_DATE": "04/13/2015",
+          "END_TIME": "11:18:00"
+        }
+      }
+    },
+    "bellinge_20150724_2357": {
+      "rain_start": "2015-07-24T23:57:00",
+      "rain_end": "2015-07-25T15:02:00",
+      "duration_hours": 15.083333333333334,
+      "avg_depth_mm": 35.69697000000001,
+      "peak_intensity_mm_per_hour": 72.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/24/2015",
+          "START_TIME": "17:57:00",
+          "END_DATE": "07/26/2015",
+          "END_TIME": "03:02:00"
+        }
+      }
+    },
+    "bellinge_20150831_2022": {
+      "rain_start": "2015-08-31T20:22:00",
+      "rain_end": "2015-08-31T22:04:00",
+      "duration_hours": 1.7,
+      "avg_depth_mm": 23.80017,
+      "peak_intensity_mm_per_hour": 96.0012,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/31/2015",
+          "START_TIME": "14:22:00",
+          "END_DATE": "09/01/2015",
+          "END_TIME": "10:04:00"
+        }
+      }
+    },
+    "bellinge_20151122_0034": {
+      "rain_start": "2015-11-22T00:34:00",
+      "rain_end": "2015-11-22T14:46:00",
+      "duration_hours": 14.2,
+      "avg_depth_mm": 10.595819999999982,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/21/2015",
+          "START_TIME": "18:34:00",
+          "END_DATE": "11/23/2015",
+          "END_TIME": "02:46:00"
+        }
+      }
+    },
+    "bellinge_20151128_2325": {
+      "rain_start": "2015-11-28T23:25:00",
+      "rain_end": "2015-11-29T04:40:00",
+      "duration_hours": 5.25,
+      "avg_depth_mm": 11.000370000000029,
+      "peak_intensity_mm_per_hour": 18.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/28/2015",
+          "START_TIME": "17:25:00",
+          "END_DATE": "11/29/2015",
+          "END_TIME": "16:40:00"
+        }
+      }
+    },
+    "bellinge_20160405_1149": {
+      "rain_start": "2016-04-05T11:49:00",
+      "rain_end": "2016-04-06T00:06:00",
+      "duration_hours": 12.283333333333333,
+      "avg_depth_mm": 13.99754999999998,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "04/05/2016",
+          "START_TIME": "05:49:00",
+          "END_DATE": "04/06/2016",
+          "END_TIME": "12:06:00"
+        }
+      }
+    },
+    "bellinge_20160617_1554": {
+      "rain_start": "2016-06-17T15:54:00",
+      "rain_end": "2016-06-17T18:24:00",
+      "duration_hours": 2.5,
+      "avg_depth_mm": 13.399199999999997,
+      "peak_intensity_mm_per_hour": 83.99880000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/17/2016",
+          "START_TIME": "09:54:00",
+          "END_DATE": "06/18/2016",
+          "END_TIME": "06:24:00"
+        }
+      }
+    },
+    "bellinge_20160620_1538": {
+      "rain_start": "2016-06-20T15:38:00",
+      "rain_end": "2016-06-21T02:50:00",
+      "duration_hours": 11.2,
+      "avg_depth_mm": 18.19998000000008,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/20/2016",
+          "START_TIME": "09:38:00",
+          "END_DATE": "06/21/2016",
+          "END_TIME": "14:50:00"
+        }
+      }
+    },
+    "bellinge_20160729_0645": {
+      "rain_start": "2016-07-29T06:45:00",
+      "rain_end": "2016-07-29T10:58:00",
+      "duration_hours": 4.216666666666667,
+      "avg_depth_mm": 10.799370000000007,
+      "peak_intensity_mm_per_hour": 240.0012,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/29/2016",
+          "START_TIME": "00:45:00",
+          "END_DATE": "07/29/2016",
+          "END_TIME": "22:58:00"
+        }
+      }
+    },
+    "bellinge_20161001_2314": {
+      "rain_start": "2016-10-01T23:14:00",
+      "rain_end": "2016-10-02T11:05:00",
+      "duration_hours": 11.85,
+      "avg_depth_mm": 12.69906,
+      "peak_intensity_mm_per_hour": 60.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/01/2016",
+          "START_TIME": "17:14:00",
+          "END_DATE": "10/02/2016",
+          "END_TIME": "23:05:00"
+        }
+      }
+    },
+    "bellinge_20161021_0153": {
+      "rain_start": "2016-10-21T01:53:00",
+      "rain_end": "2016-10-21T13:58:00",
+      "duration_hours": 12.083333333333334,
+      "avg_depth_mm": 12.199980000000057,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/20/2016",
+          "START_TIME": "19:53:00",
+          "END_DATE": "10/22/2016",
+          "END_TIME": "01:58:00"
+        }
+      }
+    },
+    "bellinge_20170111_0659": {
+      "rain_start": "2017-01-11T06:59:00",
+      "rain_end": "2017-01-11T22:41:00",
+      "duration_hours": 15.7,
+      "avg_depth_mm": 11.003310000000024,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/11/2017",
+          "START_TIME": "00:59:00",
+          "END_DATE": "01/12/2017",
+          "END_TIME": "10:41:00"
+        }
+      }
+    },
+    "bellinge_20170317_1222": {
+      "rain_start": "2017-03-17T12:22:00",
+      "rain_end": "2017-03-18T08:25:00",
+      "duration_hours": 20.05,
+      "avg_depth_mm": 14.596950000000014,
+      "peak_intensity_mm_per_hour": 24.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/17/2017",
+          "START_TIME": "06:22:00",
+          "END_DATE": "03/18/2017",
+          "END_TIME": "20:25:00"
+        }
+      }
+    },
+    "bellinge_20170703_0714": {
+      "rain_start": "2017-07-03T07:14:00",
+      "rain_end": "2017-07-03T20:45:00",
+      "duration_hours": 13.516666666666667,
+      "avg_depth_mm": 13.399199999999988,
+      "peak_intensity_mm_per_hour": 47.998799999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/03/2017",
+          "START_TIME": "01:14:00",
+          "END_DATE": "07/04/2017",
+          "END_TIME": "08:45:00"
+        }
+      }
+    },
+    "bellinge_20170723_0913": {
+      "rain_start": "2017-07-23T09:13:00",
+      "rain_end": "2017-07-23T12:40:00",
+      "duration_hours": 3.45,
+      "avg_depth_mm": 12.099870000000006,
+      "peak_intensity_mm_per_hour": 72.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/23/2017",
+          "START_TIME": "03:13:00",
+          "END_DATE": "07/24/2017",
+          "END_TIME": "00:40:00"
+        }
+      }
+    },
+    "bellinge_20171004_0907": {
+      "rain_start": "2017-10-04T09:07:00",
+      "rain_end": "2017-10-04T16:10:00",
+      "duration_hours": 7.05,
+      "avg_depth_mm": 11.399369999999998,
+      "peak_intensity_mm_per_hour": 36.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/04/2017",
+          "START_TIME": "03:07:00",
+          "END_DATE": "10/05/2017",
+          "END_TIME": "04:10:00"
+        }
+      }
+    },
+    "bellinge_20180907_0322": {
+      "rain_start": "2018-09-07T03:22:00",
+      "rain_end": "2018-09-07T18:32:00",
+      "duration_hours": 15.166666666666666,
+      "avg_depth_mm": 22.59752999999992,
+      "peak_intensity_mm_per_hour": 38.001599999999996,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "09/06/2018",
+          "START_TIME": "21:22:00",
+          "END_DATE": "09/08/2018",
+          "END_TIME": "06:32:00"
+        }
+      }
+    },
+    "bellinge_20181207_1049": {
+      "rain_start": "2018-12-07T10:49:00",
+      "rain_end": "2018-12-08T19:43:00",
+      "duration_hours": 32.9,
+      "avg_depth_mm": 22.296149999999926,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/07/2018",
+          "START_TIME": "04:49:00",
+          "END_DATE": "12/09/2018",
+          "END_TIME": "07:43:00"
+        }
+      }
+    },
+    "bellinge_20190303_1909": {
+      "rain_start": "2019-03-03T19:09:00",
+      "rain_end": "2019-03-05T00:42:00",
+      "duration_hours": 29.55,
+      "avg_depth_mm": 15.598079999999987,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "03/03/2019",
+          "START_TIME": "13:09:00",
+          "END_DATE": "03/05/2019",
+          "END_TIME": "12:42:00"
+        }
+      }
+    },
+    "bellinge_20191013_1417": {
+      "rain_start": "2019-10-13T14:17:00",
+      "rain_end": "2019-10-13T20:21:00",
+      "duration_hours": 6.066666666666666,
+      "avg_depth_mm": 20.298510000000036,
+      "peak_intensity_mm_per_hour": 119.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "10/13/2019",
+          "START_TIME": "08:17:00",
+          "END_DATE": "10/14/2019",
+          "END_TIME": "08:21:00"
+        }
+      }
+    },
+    "bellinge_20191104_0427": {
+      "rain_start": "2019-11-04T04:27:00",
+      "rain_end": "2019-11-05T08:57:00",
+      "duration_hours": 28.5,
+      "avg_depth_mm": 14.198340000000043,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "11/03/2019",
+          "START_TIME": "22:27:00",
+          "END_DATE": "11/05/2019",
+          "END_TIME": "20:57:00"
+        }
+      }
+    },
+    "bellinge_20191215_0743": {
+      "rain_start": "2019-12-15T07:43:00",
+      "rain_end": "2019-12-15T17:38:00",
+      "duration_hours": 9.916666666666666,
+      "avg_depth_mm": 10.400430000000007,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/15/2019",
+          "START_TIME": "01:43:00",
+          "END_DATE": "12/16/2019",
+          "END_TIME": "05:38:00"
+        }
+      }
+    },
+    "bellinge_20200112_0324": {
+      "rain_start": "2020-01-12T03:24:00",
+      "rain_end": "2020-01-12T18:28:00",
+      "duration_hours": 15.066666666666666,
+      "avg_depth_mm": 15.295799999999955,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/11/2020",
+          "START_TIME": "21:24:00",
+          "END_DATE": "01/13/2020",
+          "END_TIME": "06:28:00"
+        }
+      }
+    },
+    "bellinge_20200218_0926": {
+      "rain_start": "2020-02-18T09:26:00",
+      "rain_end": "2020-02-19T04:50:00",
+      "duration_hours": 19.4,
+      "avg_depth_mm": 13.899629999999988,
+      "peak_intensity_mm_per_hour": 36.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/18/2020",
+          "START_TIME": "03:26:00",
+          "END_DATE": "02/19/2020",
+          "END_TIME": "16:50:00"
+        }
+      }
+    },
+    "bellinge_20200220_0541": {
+      "rain_start": "2020-02-20T05:41:00",
+      "rain_end": "2020-02-20T21:58:00",
+      "duration_hours": 16.283333333333335,
+      "avg_depth_mm": 12.499439999999996,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "02/19/2020",
+          "START_TIME": "23:41:00",
+          "END_DATE": "02/21/2020",
+          "END_TIME": "09:58:00"
+        }
+      }
+    },
+    "bellinge_20200604_1158": {
+      "rain_start": "2020-06-04T11:58:00",
+      "rain_end": "2020-06-04T22:26:00",
+      "duration_hours": 10.466666666666667,
+      "avg_depth_mm": 19.90193999999996,
+      "peak_intensity_mm_per_hour": 36.0,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/04/2020",
+          "START_TIME": "05:58:00",
+          "END_DATE": "06/05/2020",
+          "END_TIME": "10:26:00"
+        }
+      }
+    },
+    "bellinge_20201230_0207": {
+      "rain_start": "2020-12-30T02:07:00",
+      "rain_end": "2020-12-31T02:50:00",
+      "duration_hours": 24.716666666666665,
+      "avg_depth_mm": 21.999749999999928,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "12/29/2020",
+          "START_TIME": "20:07:00",
+          "END_DATE": "12/31/2020",
+          "END_TIME": "14:50:00"
+        }
+      }
+    },
+    "bellinge_20210118_1228": {
+      "rain_start": "2021-01-18T12:28:00",
+      "rain_end": "2021-01-20T13:13:00",
+      "duration_hours": 48.75,
+      "avg_depth_mm": 23.99528999999999,
+      "peak_intensity_mm_per_hour": 11.9988,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "01/18/2021",
+          "START_TIME": "06:28:00",
+          "END_DATE": "01/21/2021",
+          "END_TIME": "01:13:00"
+        }
+      }
+    },
+    "bellinge_20210620_0709": {
+      "rain_start": "2021-06-20T07:09:00",
+      "rain_end": "2021-06-20T08:49:00",
+      "duration_hours": 1.6666666666666667,
+      "avg_depth_mm": 16.49988000000001,
+      "peak_intensity_mm_per_hour": 60.001200000000004,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "06/20/2021",
+          "START_TIME": "01:09:00",
+          "END_DATE": "06/20/2021",
+          "END_TIME": "20:49:00"
+        }
+      }
+    },
+    "bellinge_20210708_1619": {
+      "rain_start": "2021-07-08T16:19:00",
+      "rain_end": "2021-07-08T23:00:00",
+      "duration_hours": 6.683333333333334,
+      "avg_depth_mm": 10.200119999999998,
+      "peak_intensity_mm_per_hour": 83.99880000000002,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/08/2021",
+          "START_TIME": "10:19:00",
+          "END_DATE": "07/09/2021",
+          "END_TIME": "11:00:00"
+        }
+      }
+    },
+    "bellinge_20210731_1017": {
+      "rain_start": "2021-07-31T10:17:00",
+      "rain_end": "2021-07-31T14:06:00",
+      "duration_hours": 3.816666666666667,
+      "avg_depth_mm": 15.499289999999974,
+      "peak_intensity_mm_per_hour": 132.00119999999998,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "07/31/2021",
+          "START_TIME": "04:17:00",
+          "END_DATE": "08/01/2021",
+          "END_TIME": "02:06:00"
+        }
+      }
+    },
+    "bellinge_20210809_0634": {
+      "rain_start": "2021-08-09T06:34:00",
+      "rain_end": "2021-08-09T16:21:00",
+      "duration_hours": 9.783333333333333,
+      "avg_depth_mm": 16.90019999999991,
+      "peak_intensity_mm_per_hour": 204.0012,
+      "input_overrides": {
+        "options": {
+          "START_DATE": "08/09/2021",
+          "START_TIME": "00:34:00",
+          "END_DATE": "08/10/2021",
+          "END_TIME": "04:21:00"
+        }
+      }
+    }
+  }
+}

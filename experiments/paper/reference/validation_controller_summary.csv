@@ -1,0 +1,6 @@
+controller,full_label,algorithm,action_penalty,best_iteration,validation_cso_m3,setting_changes,throttle_fraction_pct,action_change_sum,delta_vs_EFD_m3,delta_vs_EFD_pct
+PPO,PPO without action penalty,PPO,False,85.0,165455.546917179,158.0,53.34459890320112,93.06370079517365,-5026.384628943022,-2.948338620613991
+SAC,SAC without action penalty,SAC,False,120.0,163066.05587845072,1009.0,77.04055605152405,472.2467049211264,-7415.875667671295,-4.349948173636812
+Uncontrolled,Uncontrolled,baseline,False,,209687.1254895663,,,,39205.19394344429,22.99668568269228
+EFD,EFD,baseline,False,,170481.931546122,,,,0.0,0.0
+Fixed,Fixed,baseline,False,,169158.55479570167,,,,-1323.3767504203424,-0.7762563096384895

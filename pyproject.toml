@@ -1,0 +1,123 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swmm_pilot"
+version = "0.1.0"
+description = "Configurable experiment framework for reinforcement learning in SWMM-based urban drainage control"
+readme = "README.md"
+requires-python = ">=3.10"
+# The base install keeps the dependencies limited to the single-agent SWMM env/runtime surface.
+# Out-of-the-box framework usage is assembled via extras such as `training`, `tracking`, `webui`, and `notebooks`.
+dependencies = [
+    "gymnasium",
+    "numpy",
+    "pyswmm",
+    "swmm-toolkit",
+]
+
+[project.optional-dependencies]
+# Training and multi-agent workflows for creating control agents.
+training = [
+    "dm_tree",
+    "ray[rllib]",
+    "torch",
+    "matplotlib",
+    "pandas",
+]
+
+# Experiment tracking integrations via mlflow.
+tracking = [
+    "mlflow",
+]
+
+# Interactive notebook authoring on top of the framework surfaces.
+notebooks = [
+    "ipykernel",
+    "ipywidgets",
+    "jupyter",
+    "matplotlib",
+    "pandas",
+]
+
+# Read-only web application and API surfaces.
+# Note: the optional local file-picker route also needs tkinter, which is a
+# Python stdlib module backed by a system/Conda `tk` install rather than a pip
+# dependency managed through this file.
+webui = [
+    "fastapi",
+    "imageio",  # imported by the viewer routes through swmm_pilot.viewer.video
+    "swmm-api",
+    "swmm-pandas",
+    "uvicorn",
+]
+
+# Dev helpers for testing.
+dev = [
+    "pytest",
+]
+
+# Documentation toolchain for maintainers.
+docs = [
+    "furo",
+    "myst-parser",
+    "numpy",
+    "sphinx",
+    "sphinx-autodoc-typehints",
+    "sphinxcontrib-mermaid",
+]
+
+# Video rendering of network results.
+video = [
+    "imageio",
+    "matplotlib",
+    "swmm-api",
+    "swmm-pandas",
+]
+
+# Convenience install for the complete local framework stack.
+all = [
+    "dm_tree",
+    "fastapi",
+    "furo",
+    "imageio",
+    "ipykernel",
+    "ipywidgets",
+    "jupyter",
+    "matplotlib",
+    "mlflow",
+    "myst-parser",
+    "pandas",
+    "pytest",
+    "ray[rllib]",
+    "sphinx",
+    "sphinx-autodoc-typehints",
+    "sphinxcontrib-mermaid",
+    "swmm-api",
+    "swmm-pandas",
+    "torch",
+    "uvicorn",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+python_files = ["test_*.py"]
+norecursedirs = [
+    "_runtime_tmp",
+    "__pycache__",
+    "docs/_build",
+]
+markers = [
+    "integration: tests that exercise live SWMM environments or larger runtime integrations",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"swmm_pilot.webui_static" = ["**/*"]

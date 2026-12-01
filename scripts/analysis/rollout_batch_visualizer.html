@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWMM Pilot Rollout and Batch Visualizer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --warn: #f59e0b;
+      --danger: #f87171;
+      --border: #334155;
+      --chip: #1e293b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #020617, #0f172a 20%, #111827 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    .lede {
+      color: var(--muted);
+      max-width: 1000px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .controls {
+      position: sticky;
+      top: 16px;
+    }
+
+    .section {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input,
+    textarea,
+    select,
+    button {
+      font: inherit;
+    }
+
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+    }
+
+    .toggle input {
+      accent-color: var(--accent);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .preset-row,
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: rgba(96, 165, 250, 0.7);
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .metric-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.72);
+      line-height: 1.45;
+    }
+
+    .callout.warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(120, 53, 15, 0.25);
+    }
+
+    .callout.good {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(6, 78, 59, 0.24);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .legend-item,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--chip);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .table {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .worker-queue {
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.56);
+    }
+
+    .worker-queue-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .queue-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stacked-bar-wrap {
+      display: grid;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .stacked-bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stacked-bar-track {
+      position: relative;
+      width: 100%;
+      min-height: 28px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+    }
+
+    .stacked-bar-target {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 1px rgba(2, 6, 23, 0.25);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .bar-segment {
+      min-width: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border-right: 1px solid rgba(2, 6, 23, 0.18);
+      position: relative;
+    }
+
+    .bar-segment.full-episode {
+      background-image: none;
+    }
+
+    .bar-segment.fragment {
+      background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.00) 0 8px,
+        rgba(255, 255, 255, 0.22) 8px 12px
+      );
+    }
+
+    .bar-segment:last-child {
+      border-right: 0;
+    }
+
+    .bar-segment span {
+      padding: 0 6px;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .bar-segment.compact span {
+      display: none;
+    }
+
+    .bar-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .mode-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mode-pill-swatch {
+      width: 22px;
+      height: 12px;
+      border-radius: 999px;
+      background: #60a5fa;
+      border: 1px solid rgba(2, 6, 23, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .mode-pill-swatch.fragment {
+      background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.00) 0 8px,
+        rgba(255, 255, 255, 0.22) 8px 12px
+      );
+    }
+
+    .iteration-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .iteration-card {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.62);
+    }
+
+    .iteration-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .iteration-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .worker-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .worker-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .worker-label {
+      font-weight: 600;
+      color: #cbd5e1;
+      padding-top: 6px;
+    }
+
+    .segments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .segment {
+      min-width: 92px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: #020617;
+      font-size: 0.79rem;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(2, 6, 23, 0.15);
+    }
+
+    .segment small {
+      display: block;
+      color: rgba(2, 6, 23, 0.78);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .empty {
+      padding: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .grid,
+      .worker-row {
+        grid-template-columns: 1fr;
+      }
+
+      .worker-label {
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>SWMM Pilot Rollout and Batch Visualizer</h1>
+    <p class="lede">
+      This visualizer is meant to make the sampling logic easier to reason about. It shows how
+      requested training workers may be capped, how event steps are assigned across workers,
+      how one training batch is collected, and how learner-side minibatches are formed afterward.
+      Minibatch size changes learner updates, not rollout chunking. Sequential evaluation reserves
+      eval workers, but they only become active on evaluation iterations.
+    </p>
+
+    <div class="layout">
+      <div class="panel controls">
+        <div class="section">
+          <div class="section-title">Event Lengths</div>
+          <div class="field full">
+            <label for="eventLengths">Train event lengths in control steps</label>
+            <textarea id="eventLengths">180, 220, 260, 300, 340, 420, 520, 640, 820, 980</textarea>
+            <div class="hint">Comma, space, or newline separated. Example: <code>180, 260, 340</code>.</div>
+          </div>
+          <div class="preset-row">
+            <button class="btn" type="button" data-preset="short">Short</button>
+            <button class="btn" type="button" data-preset="mixed">Mixed</button>
+            <button class="btn" type="button" data-preset="long">Long</button>
+            <button class="btn" type="button" data-preset="astlingen">Astlingen-like</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Topology</div>
+          <div class="grid">
+            <div class="field">
+              <label for="requestedTrainWorkers">Requested train workers / cores</label>
+              <input id="requestedTrainWorkers" type="number" min="1" step="1" value="10">
+            </div>
+            <div class="field">
+              <label for="evaluationWorkers">Eval workers / cores</label>
+              <input id="evaluationWorkers" type="number" min="0" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="evaluationInterval">Eval interval</label>
+              <input id="evaluationInterval" type="number" min="0" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="iterationsToShow">Iterations to show</label>
+              <input id="iterationsToShow" type="number" min="1" max="8" step="1" value="3">
+            </div>
+            <div class="field full">
+              <div class="toggle">
+                <input id="evaluationParallel" type="checkbox">
+                <label for="evaluationParallel">Evaluation parallel to training</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Sampling</div>
+          <div class="grid">
+            <div class="field">
+              <label for="trainBatchSize">Train batch size per learner</label>
+              <input id="trainBatchSize" type="number" min="1" step="1" value="4096">
+            </div>
+            <div class="field">
+              <label for="rolloutFragmentLength">Rollout fragment length</label>
+              <input id="rolloutFragmentLength" type="number" min="1" step="1" value="64">
+            </div>
+            <div class="field full">
+              <div class="toggle">
+                <input id="preserveEpisodes" type="checkbox" checked>
+                <label for="preserveEpisodes">Preserve / complete episodes</label>
+              </div>
+            </div>
+          </div>
+          <div class="hint">
+            With preserved episodes, the framework may cap training workers so one synchronous
+            sample wave does not massively overshoot the target batch.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Learner Side</div>
+          <div class="grid">
+            <div class="field">
+              <label for="minibatchSize">Minibatch size</label>
+              <input id="minibatchSize" type="number" min="1" step="1" value="512">
+            </div>
+            <div class="field">
+              <label for="numEpochs">Epochs</label>
+              <input id="numEpochs" type="number" min="1" step="1" value="5">
+            </div>
+          </div>
+          <div class="hint">
+            Minibatches do not change how data is collected from events. They only control how the
+            already-collected batch is split for SGD updates.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="action-row">
+            <button class="btn primary" id="recomputeButton" type="button">Recompute</button>
+            <button class="btn" id="copySummaryButton" type="button">Copy Summary</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div id="summaryRoot"></div>
+        <div id="legendRoot"></div>
+        <div id="assignmentRoot"></div>
+        <div id="iterationsRoot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      short: [80, 92, 110, 126, 144, 160, 176, 192],
+      mixed: [120, 180, 220, 260, 320, 420, 520, 680],
+      long: [420, 480, 560, 620, 700, 780, 860, 940],
+      astlingen: [180, 220, 260, 300, 340, 420, 520, 640, 820, 980],
+    };
+
+    const eventPalette = [
+      "#60a5fa", "#34d399", "#fbbf24", "#f472b6", "#a78bfa",
+      "#fb7185", "#22d3ee", "#f97316", "#4ade80", "#c084fc",
+      "#facc15", "#2dd4bf", "#38bdf8", "#e879f9", "#fb7185",
+    ];
+
+    const elements = {
+      eventLengths: document.getElementById("eventLengths"),
+      requestedTrainWorkers: document.getElementById("requestedTrainWorkers"),
+      evaluationWorkers: document.getElementById("evaluationWorkers"),
+      evaluationInterval: document.getElementById("evaluationInterval"),
+      iterationsToShow: document.getElementById("iterationsToShow"),
+      evaluationParallel: document.getElementById("evaluationParallel"),
+      trainBatchSize: document.getElementById("trainBatchSize"),
+      rolloutFragmentLength: document.getElementById("rolloutFragmentLength"),
+      preserveEpisodes: document.getElementById("preserveEpisodes"),
+      minibatchSize: document.getElementById("minibatchSize"),
+      numEpochs: document.getElementById("numEpochs"),
+      recomputeButton: document.getElementById("recomputeButton"),
+      copySummaryButton: document.getElementById("copySummaryButton"),
+      summaryRoot: document.getElementById("summaryRoot"),
+      legendRoot: document.getElementById("legendRoot"),
+      assignmentRoot: document.getElementById("assignmentRoot"),
+      iterationsRoot: document.getElementById("iterationsRoot"),
+    };
+
+    function clampInteger(value, fallback, minimum = 0) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isFinite(parsed)) {
+        return fallback;
+      }
+      return Math.max(minimum, parsed);
+    }
+
+    function parseEventLengths(raw) {
+      return raw
+        .split(/[\s,;]+/)
+        .map((item) => Number.parseInt(item.trim(), 10))
+        .filter((value) => Number.isFinite(value) && value > 0);
+    }
+
+    function buildEventModels(lengths) {
+      return lengths.map((length, index) => ({
+        eventId: `E${index + 1}`,
+        length,
+        color: eventPalette[index % eventPalette.length],
+      }));
+    }
+
+    function resolveTopology(params) {
+      const partitionCount = Math.max(1, params.events.length);
+      const requestedTrainWorkers = Math.max(1, params.requestedTrainWorkers);
+      const maxTrainEventSteps = Math.max(...params.events.map((event) => event.length));
+      const partitionCappedWorkers = Math.min(requestedTrainWorkers, partitionCount);
+      let batchBudgetWorkers = partitionCappedWorkers;
+
+      if (params.preserveEpisodes) {
+        batchBudgetWorkers = Math.max(
+          1,
+          Math.floor((params.trainBatchSize / maxTrainEventSteps) + 0.5),
+        );
+      }
+
+      const resolvedTrainWorkers = params.preserveEpisodes
+        ? Math.min(partitionCappedWorkers, batchBudgetWorkers)
+        : partitionCappedWorkers;
+
+      const capReasons = [];
+      if (partitionCappedWorkers < requestedTrainWorkers) {
+        capReasons.push(
+          `partition/event cap: only ${partitionCount} event partitions exist`,
+        );
+      }
+      if (params.preserveEpisodes && resolvedTrainWorkers < partitionCappedWorkers) {
+        capReasons.push(
+          `complete-episode batch cap: target batch ${params.trainBatchSize} ÷ longest event ${maxTrainEventSteps} ≈ ${batchBudgetWorkers}`,
+        );
+      }
+
+      const mainCpu = 1;
+      const reservedCpus = mainCpu + resolvedTrainWorkers + params.evaluationWorkers;
+      const activeTrainPhaseCpus = mainCpu + resolvedTrainWorkers;
+      const activeEvalPhaseCpus = params.evaluationParallel
+        ? mainCpu + resolvedTrainWorkers + params.evaluationWorkers
+        : mainCpu + params.evaluationWorkers;
+
+      return {
+        partitionCount,
+        maxTrainEventSteps,
+        requestedTrainWorkers,
+        resolvedTrainWorkers,
+        capReasons,
+        mainCpu,
+        reservedCpus,
+        activeTrainPhaseCpus,
+        activeEvalPhaseCpus,
+      };
+    }
+
+    function assignEventsToWorkers(events, workerCount) {
+      const queues = Array.from({ length: workerCount }, () => []);
+      events.forEach((event, index) => {
+        queues[index % workerCount].push(event);
+      });
+      return queues;
+    }
+
+    function createWorkerStates(queues) {
+      return queues.map((queue) => ({
+        queue,
+        eventIndex: 0,
+        offset: 0,
+        completedPasses: 0,
+      }));
+    }
+
+    function takeContribution(state, params) {
+      if (!state.queue.length) {
+        return {
+          steps: 0,
+          segments: [],
+          wrapped: false,
+        };
+      }
+
+      if (params.preserveEpisodes) {
+        const event = state.queue[state.eventIndex];
+        const wrapped = state.eventIndex === state.queue.length - 1;
+        state.eventIndex = (state.eventIndex + 1) % state.queue.length;
+        if (wrapped) {
+          state.completedPasses += 1;
+        }
+        return {
+          steps: event.length,
+          segments: [
+            {
+              eventId: event.eventId,
+              color: event.color,
+              from: 0,
+              to: event.length,
+              length: event.length,
+            },
+          ],
+          wrapped,
+        };
+      }
+
+      let remaining = params.rolloutFragmentLength;
+      const segments = [];
+      let wrapped = false;
+
+      while (remaining > 0) {
+        const event = state.queue[state.eventIndex];
+        const available = event.length - state.offset;
+        const take = Math.min(remaining, available);
+
+        segments.push({
+          eventId: event.eventId,
+          color: event.color,
+          from: state.offset,
+          to: state.offset + take,
+          length: take,
+        });
+
+        state.offset += take;
+        remaining -= take;
+
+        if (state.offset >= event.length) {
+          state.offset = 0;
+          if (state.eventIndex === state.queue.length - 1) {
+            state.completedPasses += 1;
+            wrapped = true;
+          }
+          state.eventIndex = (state.eventIndex + 1) % state.queue.length;
+        }
+      }
+
+      return {
+        steps: params.rolloutFragmentLength,
+        segments,
+        wrapped,
+      };
+    }
+
+    function simulateIterations(params, topology) {
+      const workerQueues = assignEventsToWorkers(params.events, topology.resolvedTrainWorkers);
+      const workerStates = createWorkerStates(workerQueues);
+      const iterations = [];
+
+      for (let iteration = 1; iteration <= params.iterationsToShow; iteration += 1) {
+        let collectedSteps = 0;
+        let rounds = 0;
+        const contributionsByWorker = workerStates.map(() => []);
+
+        while (collectedSteps < params.trainBatchSize && rounds < 200) {
+          rounds += 1;
+          let roundSteps = 0;
+
+          workerStates.forEach((state, workerIndex) => {
+            const contribution = takeContribution(state, params);
+            contribution.round = rounds;
+            contribution.workerIndex = workerIndex;
+            contributionsByWorker[workerIndex].push(contribution);
+            roundSteps += contribution.steps;
+          });
+
+          collectedSteps += roundSteps;
+          if (roundSteps <= 0) {
+            break;
+          }
+        }
+
+        const minibatchCount = Math.max(1, Math.ceil(collectedSteps / params.minibatchSize));
+        const fullMinibatches = Math.floor(collectedSteps / params.minibatchSize);
+        const minibatchRemainder = collectedSteps % params.minibatchSize;
+        const flattenedSegments = contributionsByWorker.flatMap((workerContributions, workerIndex) =>
+          workerContributions.flatMap((contribution) =>
+            contribution.segments.map((segment) => ({
+              ...segment,
+              workerIndex,
+              round: contribution.round,
+            })),
+          ),
+        );
+
+        iterations.push({
+          iteration,
+          rounds,
+          collectedSteps,
+          overshoot: collectedSteps - params.trainBatchSize,
+          minibatchCount,
+          fullMinibatches,
+          minibatchRemainder,
+          learnerUpdates: minibatchCount * params.numEpochs,
+          contributionsByWorker,
+          flattenedSegments,
+        });
+      }
+
+      return { workerQueues, iterations };
+    }
+
+    function buildParams() {
+      const eventLengths = parseEventLengths(elements.eventLengths.value);
+      const events = buildEventModels(eventLengths);
+      return {
+        events,
+        requestedTrainWorkers: clampInteger(elements.requestedTrainWorkers.value, 10, 1),
+        evaluationWorkers: clampInteger(elements.evaluationWorkers.value, 5, 0),
+        evaluationInterval: clampInteger(elements.evaluationInterval.value, 5, 0),
+        iterationsToShow: clampInteger(elements.iterationsToShow.value, 3, 1),
+        evaluationParallel: elements.evaluationParallel.checked,
+        trainBatchSize: clampInteger(elements.trainBatchSize.value, 4096, 1),
+        rolloutFragmentLength: clampInteger(elements.rolloutFragmentLength.value, 64, 1),
+        preserveEpisodes: elements.preserveEpisodes.checked,
+        minibatchSize: clampInteger(elements.minibatchSize.value, 512, 1),
+        numEpochs: clampInteger(elements.numEpochs.value, 5, 1),
+      };
+    }
+
+    function renderSummary(params, topology) {
+      const callouts = [];
+      if (!topology.capReasons.length) {
+        callouts.push(`
+          <div class="callout good">
+            Requested and resolved train workers match. No framework-side worker cap is active for this setup.
+          </div>
+        `);
+      } else {
+        callouts.push(`
+          <div class="callout warn">
+            <strong>Train workers are capped from ${topology.requestedTrainWorkers} to ${topology.resolvedTrainWorkers}.</strong>
+            <div class="subtle">${topology.capReasons.join(" · ")}</div>
+          </div>
+        `);
+      }
+
+      callouts.push(`
+        <div class="callout">
+          <strong>Interpretation:</strong>
+          ${params.preserveEpisodes
+            ? "Each train worker contributes whole events. Full events can overshoot the batch target, so the actual sampled steps per iteration may be larger than the train batch size."
+            : `Each train worker contributes fragments of ${params.rolloutFragmentLength} steps per sample round. Event boundaries are crossed as needed.`}
+        </div>
+      `);
+
+      callouts.push(`
+        <div class="callout">
+          <strong>Minibatch note:</strong>
+          Minibatch size changes how the learner splits the already collected batch.
+          It does <em>not</em> change which event chunks are sampled by workers.
+        </div>
+      `);
+
+      callouts.push(`
+        <div class="callout">
+          <strong>Visual encoding:</strong>
+          color always identifies the event. Solid fills mean whole-event / complete-episode collection.
+          Diagonal stripes mean fragment-based collection. This stays consistent when you toggle preserve episodes.
+        </div>
+      `);
+
+      elements.summaryRoot.innerHTML = `
+        ${callouts.join("")}
+        <div class="summary-grid">
+          <div class="metric-card">
+            <div class="metric-label">Requested train workers</div>
+            <div class="metric-value">${topology.requestedTrainWorkers}</div>
+            <div class="metric-sub">What you asked rollout sampling to use.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Resolved train workers</div>
+            <div class="metric-value">${topology.resolvedTrainWorkers}</div>
+            <div class="metric-sub">After partition and batch-budget caps.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Reserved CPUs</div>
+            <div class="metric-value">${topology.reservedCpus}</div>
+            <div class="metric-sub">1 main + ${topology.resolvedTrainWorkers} train + ${params.evaluationWorkers} eval.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Active CPUs during training</div>
+            <div class="metric-value">${topology.activeTrainPhaseCpus}</div>
+            <div class="metric-sub">${params.evaluationParallel ? "Parallel eval can increase this on eval iterations." : "Sequential eval keeps eval workers idle between eval iterations."}</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Active CPUs during eval</div>
+            <div class="metric-value">${topology.activeEvalPhaseCpus}</div>
+            <div class="metric-sub">${params.evaluationParallel ? "Train + eval run together." : "Training pauses while eval workers run."}</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Longest event</div>
+            <div class="metric-value">${topology.maxTrainEventSteps}</div>
+            <div class="metric-sub">Used by the preserve-episodes worker cap.</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLegend(events) {
+      elements.legendRoot.innerHTML = `
+        <h2>Event Legend</h2>
+        <div class="legend">
+          ${events.map((event) => `
+            <div class="legend-item">
+              <span class="swatch" style="background:${event.color}"></span>
+              <span>${event.eventId}: ${event.length} steps</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="mode-legend">
+          <div class="mode-pill">
+            <span class="mode-pill-swatch"></span>
+            <span>solid = whole event / complete episode</span>
+          </div>
+          <div class="mode-pill">
+            <span class="mode-pill-swatch fragment"></span>
+            <span>striped = rollout fragment / partial event chunk</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAssignments(workerQueues) {
+      elements.assignmentRoot.innerHTML = `
+        <h2>Worker Event Assignment</h2>
+        <div class="table">
+          ${workerQueues.map((queue, workerIndex) => `
+            <div class="worker-queue">
+              <div class="worker-queue-header">
+                <strong>Worker ${workerIndex + 1}</strong>
+                <span class="subtle">${queue.length} assigned event${queue.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="queue-items">
+                ${queue.map((event) => `
+                  <div class="chip">
+                    <span class="swatch" style="background:${event.color}"></span>
+                    <span>${event.eventId} · ${event.length}</span>
+                  </div>
+                `).join("")}
+              </div>
+              ${queue.length ? renderStackedBar({
+                titleLeft: "Assigned event stack",
+                titleRight: `${queue.reduce((sum, event) => sum + event.length, 0)} total steps`,
+                segments: queue.map((event) => ({
+                  label: event.eventId,
+                  value: event.length,
+                  color: event.color,
+                  segmentClass: "full-episode",
+                  title: `${event.eventId}: ${event.length} steps`,
+                })),
+              }) : '<div class="empty">No assigned events</div>'}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderStackedBar({ titleLeft, titleRight, segments, targetValue = null, trackValue = null, caption = "" }) {
+      const totalValue = Math.max(
+        1,
+        Number.isFinite(trackValue)
+          ? trackValue
+          : segments.reduce((sum, segment) => sum + segment.value, 0),
+      );
+      const safeTargetValue = Number.isFinite(targetValue) ? targetValue : null;
+      const targetPercent = safeTargetValue !== null
+        ? Math.max(0, Math.min(100, (safeTargetValue / totalValue) * 100))
+        : null;
+
+      return `
+        <div class="stacked-bar-wrap">
+          <div class="stacked-bar-label">
+            <span>${titleLeft}</span>
+            <span>${titleRight}</span>
+          </div>
+          <div class="stacked-bar-track">
+            ${targetPercent !== null ? `<div class="stacked-bar-target" style="left:${targetPercent}%"></div>` : ""}
+            ${segments.map((segment) => {
+              const widthPercent = Math.max(0.5, (segment.value / totalValue) * 100);
+              const compact = widthPercent < 10 ? "compact" : "";
+              return `
+                <div
+                  class="bar-segment ${compact} ${segment.segmentClass || ""}"
+                  style="width:${widthPercent}%; background-color:${segment.color};"
+                  title="${segment.title}"
+                >
+                  <span>${segment.label}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${caption ? `<div class="bar-caption">${caption}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderIterations(iterations, params) {
+      elements.iterationsRoot.innerHTML = `
+        <h2>Training Iteration Simulation</h2>
+        <p class="subtle">
+          This is a simplified mental model. It is meant to help reason about chunking and worker utilization,
+          not to duplicate every internal RLlib sampling detail exactly.
+        </p>
+        <div class="iteration-list">
+          ${iterations.map((iteration) => `
+            <div class="iteration-card">
+              <div class="iteration-header">
+                <div>
+                  <h3>Iteration ${iteration.iteration}</h3>
+                  <div class="subtle">${iteration.rounds} sample round${iteration.rounds === 1 ? "" : "s"} to reach the target.</div>
+                </div>
+                <div class="iteration-stats">
+                  <div class="chip">Collected ${iteration.collectedSteps} steps</div>
+                  <div class="chip">Target ${params.trainBatchSize}</div>
+                  <div class="chip">Overshoot ${iteration.overshoot}</div>
+                  <div class="chip">${iteration.minibatchCount} minibatch${iteration.minibatchCount === 1 ? "" : "es"}</div>
+                  <div class="chip">${iteration.learnerUpdates} SGD updates</div>
+                </div>
+              </div>
+              ${renderStackedBar({
+                titleLeft: "Iteration batch composition",
+                titleRight: `${iteration.collectedSteps} sampled steps`,
+                segments: iteration.flattenedSegments.map((segment) => ({
+                  label: `${segment.eventId}`,
+                  value: segment.length,
+                  color: segment.color,
+                  segmentClass: params.preserveEpisodes ? "full-episode" : "fragment",
+                  title: `Worker ${segment.workerIndex + 1}, round ${segment.round}, ${segment.eventId}: ${segment.from}-${segment.to} (${segment.length} steps)`,
+                })),
+                targetValue: params.trainBatchSize,
+                trackValue: iteration.collectedSteps,
+                caption: `The white marker shows the requested train batch size (${params.trainBatchSize}). Everything to the right is overshoot caused by synchronous rollout collection.`,
+              })}
+              ${iteration.contributionsByWorker.map((workerContributions, workerIndex) => `
+                <div class="worker-row">
+                  <div class="worker-label">Worker ${workerIndex + 1}</div>
+                  <div>
+                    ${workerContributions.length ? renderStackedBar({
+                      titleLeft: "Worker rollout contribution",
+                      titleRight: `${workerContributions.reduce((sum, contribution) => sum + contribution.steps, 0)} steps`,
+                      segments: workerContributions.flatMap((contribution) =>
+                        contribution.segments.map((segment) => ({
+                          label: `R${contribution.round} ${segment.eventId}`,
+                          value: segment.length,
+                          color: segment.color,
+                          segmentClass: params.preserveEpisodes ? "full-episode" : "fragment",
+                          title: `Round ${contribution.round}, ${segment.eventId}: ${segment.from}-${segment.to} (${segment.length} steps)`,
+                        })),
+                      ),
+                      caption: params.preserveEpisodes
+                        ? "Whole events are sampled per worker round."
+                        : `Fragments are sampled in ${params.rolloutFragmentLength}-step windows and can cross event boundaries.`,
+                    }) : '<div class="empty">No contribution</div>'}
+                  </div>
+                </div>
+              `).join("")}
+              <div class="subtle">
+                Learner split: ${iteration.fullMinibatches} full minibatches of ${params.minibatchSize}
+                ${iteration.minibatchRemainder ? ` and 1 remainder minibatch of ${iteration.minibatchRemainder}` : ""}.
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function copySummary(params, topology, simulation) {
+      const lines = [
+        `events=${params.events.map((event) => event.length).join(",")}`,
+        `requested_train_workers=${topology.requestedTrainWorkers}`,
+        `resolved_train_workers=${topology.resolvedTrainWorkers}`,
+        `eval_workers=${params.evaluationWorkers}`,
+        `preserve_episodes=${params.preserveEpisodes}`,
+        `rollout_fragment_length=${params.rolloutFragmentLength}`,
+        `train_batch_size=${params.trainBatchSize}`,
+        `minibatch_size=${params.minibatchSize}`,
+        `epochs=${params.numEpochs}`,
+        `reserved_cpus=${topology.reservedCpus}`,
+        `train_phase_active_cpus=${topology.activeTrainPhaseCpus}`,
+        `eval_phase_active_cpus=${topology.activeEvalPhaseCpus}`,
+        `first_iteration_collected_steps=${simulation.iterations[0]?.collectedSteps ?? 0}`,
+        `first_iteration_minibatches=${simulation.iterations[0]?.minibatchCount ?? 0}`,
+      ];
+      navigator.clipboard.writeText(lines.join("\n"));
+    }
+
+    function recompute() {
+      const params = buildParams();
+      if (!params.events.length) {
+        elements.summaryRoot.innerHTML = `
+          <div class="callout warn">
+            Enter at least one positive event length.
+          </div>
+        `;
+        elements.legendRoot.innerHTML = "";
+        elements.assignmentRoot.innerHTML = "";
+        elements.iterationsRoot.innerHTML = "";
+        return;
+      }
+
+      const topology = resolveTopology(params);
+      const simulation = simulateIterations(params, topology);
+
+      renderSummary(params, topology);
+      renderLegend(params.events);
+      renderAssignments(simulation.workerQueues);
+      renderIterations(simulation.iterations, params);
+
+      elements.copySummaryButton.onclick = () => copySummary(params, topology, simulation);
+    }
+
+    document.querySelectorAll("[data-preset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const presetName = button.dataset.preset;
+        elements.eventLengths.value = presets[presetName].join(", ");
+        recompute();
+      });
+    });
+
+    [
+      elements.eventLengths,
+      elements.requestedTrainWorkers,
+      elements.evaluationWorkers,
+      elements.evaluationInterval,
+      elements.iterationsToShow,
+      elements.evaluationParallel,
+      elements.trainBatchSize,
+      elements.rolloutFragmentLength,
+      elements.preserveEpisodes,
+      elements.minibatchSize,
+      elements.numEpochs,
+    ].forEach((element) => {
+      element.addEventListener("input", recompute);
+      element.addEventListener("change", recompute);
+    });
+
+    elements.recomputeButton.addEventListener("click", recompute);
+
+    recompute();
+  </script>
+</body>
+</html>
