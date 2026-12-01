@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="notebooks/Tutorials/images/SWMM_PILOT_LOGO.png" alt="SWMM-Pilot logo" width="220">
+</p>
+
 # SWMM-Pilot
 
 SWMM-Pilot (`swmm_pilot`) is a configurable experiment framework for
@@ -19,15 +23,9 @@ SWMM-Pilot compiles both into an RLlib run. It writes a run manifest, event
 assignments, metrics, checkpoints, and per-episode SWMM outputs. MLflow
 tracking is optional.
 
-```mermaid
-flowchart LR
-    A[SWMM model + events] --> S[Scenario]
-    S --> T[TrainingSpec]
-    T --> R[RLlib / Ray]
-    R <--> G[SwmmGym environment]
-    G <--> P[PySWMM / SWMM]
-    R --> O[Manifest, checkpoints, metrics, episode files]
-```
+<p align="center">
+  <img src="docs/figures/framework_architecture_compact.png" alt="SWMM-Pilot architecture: Scenario and TrainingSpec feed the experiment orchestration, which configures RLlib/Ray and the SwmmGym environment runtime around PySWMM/SWMM and collects the experiment outputs" width="900">
+</p>
 
 ## Install
 
@@ -63,7 +61,16 @@ Astlingen SWMM model from GitHub, so it needs internet access. The script uses
 in the script. Results are written to `runs/Astlingen_PPO/<trial>/`. The
 [Quickstart](docs/start/quickstart.md) explains what to look at next.
 
+With the `tracking` extra, each run is also logged to MLflow, including the
+training and validation metrics:
+
+<p align="center">
+  <img src="notebooks/Tutorials/images/mlflow_run_metrics.jpg" alt="Validation metrics of an Astlingen PPO run in the MLflow UI" width="800">
+</p>
+
 ## Your own network, in short
+
+<img src="notebooks/Tutorials/images/coco.png" alt="Pixel-art robot operating a valve on a drainage pipe" width="150" align="right">
 
 ```python
 from pathlib import Path
@@ -136,8 +143,13 @@ Read it at **<https://flalbers.github.io/swmm_pilot/>** (built from [`docs/`](do
 If you use SWMM-Pilot, please cite:
 
 > Albers, F.; Henrichs, M.; Tränckner, J. SWMM-Pilot: A Configurable Experiment
-> Framework for Reinforcement Learning in Urban Drainage Control. Manuscript
-> submitted to *Water*, 2026.
+> Framework for Reinforcement Learning in Urban Drainage Control. *Water*
+> **2026**, submitted.
+
+The manuscript is currently under peer review, so the title may still change.
+This entry will be updated with the full reference and DOI once the article is
+published. Until then, please also give the repository URL and the version you
+used (for example the tag `paper-water-v1`).
 
 ## License
 

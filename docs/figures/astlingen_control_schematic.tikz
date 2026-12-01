@@ -1,0 +1,195 @@
+\begin{tikzpicture}[
+    font=\small,
+    flow/.style={-{Stealth[length=2.1mm]},draw=black!70,line width=1.45pt},
+    flowBody/.style={draw=black!70,line width=1.45pt},
+    controlledSegment/.style={draw=teal!75!black,line width=2.15pt},
+    fixedLink/.style={-{Stealth[length=2.1mm]},draw=black!65,line width=1.5pt},
+    overflowRoute/.style={-{Stealth[length=1.2mm]},draw=orange!85!black,
+        dashed,line width=0.55pt},
+    controlledTag/.style={draw=teal!75!black,fill=teal!75!black,rounded corners=2pt,
+        inner sep=1pt,font=\scriptsize\bfseries,text=white},
+    fixedTag/.style={draw=black!65,fill=black!15,
+        inner sep=1pt,font=\scriptsize\bfseries,text=black},
+    catchment/.style={draw=green!45!black,fill=green!5,rounded corners=2pt,
+        minimum width=1.5cm,minimum height=0.42cm,align=center,font=\scriptsize,
+        inner xsep=3pt,inner ysep=2pt,line width=0.7pt},
+    runoff/.style={-{Stealth[length=1.5mm]},draw=green!55!black,line width=0.8pt},
+    tankNode/.style={draw=blue!55!black,fill=blue!5,rounded corners=2pt,
+        minimum width=2.2cm,minimum height=1.30cm,align=center,line width=0.8pt},
+    overflow/.style={draw=orange!85!black,fill=orange!8,rounded corners=2pt,
+        minimum width=1.25cm,minimum height=0.48cm,align=center,line width=0.7pt},
+    junction/.style={circle,draw=black!60,fill=white,inner sep=1.5pt,line width=0.7pt},
+    watercourse/.style={draw=blue!55!black,line width=2.7pt,line cap=round,
+        line join=round,rounded corners=4pt},
+    endpoint/.style={draw=blue!65!black,fill=blue!8,rounded corners=2pt,
+        minimum width=1.45cm,minimum height=0.8cm,align=center,line width=0.8pt},
+    pics/tank/.style={code={
+        \fill[blue!25] (-0.17,-0.19) rectangle (0.17,-0.04);
+        \draw[black!70,line width=0.65pt] (-0.18,0.20) -- (-0.18,-0.19);
+        \draw[black!70,line width=0.65pt] (0.18,0.20) -- (0.18,-0.19);
+        \draw[black!70,line width=0.65pt] (0,0.20) ellipse (0.18 and 0.055);
+        \draw[black!70,line width=0.65pt] (-0.18,-0.19)
+            arc[start angle=180,end angle=360,x radius=0.18,y radius=0.055];
+    }},
+    pics/controlGear/.style={code={
+        \foreach \angle in {0,45,...,315} {
+            \begin{scope}[rotate=\angle]
+                \fill[teal!75!black] (-0.035,0.08) rectangle (0.035,0.16);
+            \end{scope}
+        }
+        \fill[teal!75!black] (0,0) circle[radius=0.11];
+        \fill[white] (0,0) circle[radius=0.04];
+    }}
+]
+% The green arrows terminate at the receiving nodes named in [SUBCATCHMENTS].
+\node[catchment] (sc09) at (0.7,8.3) {SC09 (RG2)};
+\node[catchment] (sc06) at (2.3,8.3) {SC06 (RG2)};
+\node[catchment] (sc07) at (4.45,8.3) {SC07 (RG3)};
+\node[catchment] (sc04) at (6.05,8.3) {SC04 (RG3)};
+\node[catchment] (sc05) at (8.55,8.3) {SC05 (RG4)};
+\node[catchment] (sc02) at (14.8,1.05) {SC02 (RG3)};
+\node[catchment] (sc01) at (12.5,8.3) {SC01 (RG4)};
+\node[catchment] (sc010) at (14.2,8.3) {SC010 (RG4)};
+\node[catchment] (sc08) at (0.55,4.1) {SC08 (RG1)};
+\node[catchment] (sc03) at (2.25,4.1) {SC03 (RG1)};
+
+\node[overflow] (cso9) at (0.7,7.1) {CSO9};
+\node[overflow] (cso7) at (4.45,7.1) {CSO7};
+\node[overflow] (cso8) at (0.55,3.1) {CSO8};
+\node[overflow] (cso10) at (14.2,7.1) {CSO10};
+
+\node[tankNode] (t6) at (2.3,5.25) {};
+\node[tankNode] (t4) at (5.85,5.25) {};
+\node[tankNode] (t5) at (8.55,6) {};
+\node[tankNode] (t2) at (11.1,1.05) {};
+\node[tankNode] (t3) at (4.3,3.1) {};
+\node[junction] (j8) at (2.3,7.1) {J8};
+\node[junction] (j5) at (5.85,7.1) {J5};
+\node[junction] (j1) at (8.55,7.3) {J1};
+\node[junction] (j13) at (13.0,1.05) {J13};
+\node[junction] (j16) at (12.5,7.1) {J16};
+\node[junction] (j10) at (2.25,3.1) {J10};
+\node[junction] (j3) at (8.55,3.1) {J3};
+\node[junction] (j15) at (12.5,3.1) {J15};
+\node[tankNode] (t1) at (14.5,3.1) {};
+\node[endpoint] (wwtp) at (17.0,3.1) {WWTP};
+
+\draw[runoff] (sc09.south) -- (cso9.north);
+\draw[runoff] (sc06.south) -- (j8.north);
+\draw[runoff] (sc07.south) -- (cso7.north);
+\draw[runoff] (sc04.south) -- (j5.north);
+\draw[runoff] (sc05.south) -- (j1.north);
+\draw[runoff] (sc010.south) -- (cso10.north);
+\draw[runoff] (sc01.south) -- (j16.north);
+\draw[runoff] (sc08.south) -- (cso8.north);
+\draw[runoff] (sc03.south) -- (j10.north);
+\draw[runoff] (sc02.west) -- (j13.east);
+
+\node[align=left] at ($(t6.center)+(0.18,0)$) {\textbf{T6}\\600\,m$^3$\\CSO6};
+\node[align=left] at ($(t4.center)+(0.18,0)$) {\textbf{T4}\\500\,m$^3$\\CSO4};
+\node[align=left] at ($(t5.center)+(0.18,0)$) {\textbf{T5}\\500\,m$^3$\\CSO5};
+\node[align=left] at ($(t3.center)+(0.18,0)$) {\textbf{T3}\\2600\,m$^3$\\CSO3};
+\node[align=left] at ($(t2.center)+(0.18,0)$) {\textbf{T2}\\1000\,m$^3$\\CSO2};
+\node[align=left] at ($(t1.center)+(0.18,0)$) {\textbf{T1}\\700\,m$^3$\\CSO1};
+\foreach \tank in {t1,t2,t3,t4,t5,t6} {
+    \pic at ($ (\tank.west) + (0.27,0) $) {tank};
+}
+
+\draw[flow] (cso9.east) -- (j8.west);
+\draw[flow] (j8.south) -- (t6.north);
+\draw[flow] (cso7.east) -- (j5.west);
+\draw[flow] (j5.south) -- (t4.north);
+\draw[flow] (j1.south) -- (t5.north);
+\draw[flow] (cso8.east) -- (j10.west);
+\draw[flow] (j10.east) -- (t3.west);
+\draw[flow] (j13.west) -- (t2.east);
+\coordinate (v6) at ($(t6.south east)!0.45!(t3.north)$);
+\coordinate (v3) at ($(t3.east)!0.38!(j3.west)$);
+\coordinate (v4) at ($(t4.south)!0.38!(j3.north west)$);
+\coordinate (v2) at ($(t2.north)!0.5!(j15.south west)$);
+\draw[controlledSegment] (t6.south east) -- (v6);
+% A diagrammatic bridge separates the V3 link from Park Creek at their crossing.
+\draw[controlledSegment] (t3.east) -- (5.68,3.10)
+    arc[start angle=180,end angle=0,x radius=0.17cm,y radius=0.18cm] -- (v3);
+\draw[controlledSegment] (t4.south) -- (v4);
+\draw[controlledSegment] (t2.north) -- (v2);
+\draw[flow] (v6) -- (t3.north);
+% Line jumps distinguish hydraulic links from the thin receiving-water arrows.
+\draw[flowBody] (v3) -- (7.15,3.10)
+    arc[start angle=180,end angle=0,x radius=0.15cm,y radius=0.15cm];
+\draw[flow] (7.45,3.10) -- (j3.west);
+\draw[flowBody] (v4) -- (7.17,3.90);
+\begin{scope}[shift={(7.30,3.83)},rotate=-28]
+    \draw[flowBody] (-0.15,0)
+        arc[start angle=180,end angle=0,x radius=0.15cm,y radius=0.13cm];
+\end{scope}
+\draw[flow] (7.43,3.76) -- (j3.north west);
+\draw[flow] (v2) -- (j15.south west);
+\node[controlledTag] at (v6) {V6};
+\node[controlledTag] at (v3) {V3};
+\node[controlledTag] at (v4) {V4};
+\node[controlledTag] at (v2) {V2};
+\foreach \valve in {v3,v4,v6} {
+    \pic at ($(\valve)+(-0.37,0)$) {controlGear};
+}
+\pic at ($(v2)+(-0.22,-0.24)$) {controlGear};
+\draw[fixedLink] (t5.south) -- node[fixedTag,pos=0.50,left=2pt] {V5} (j3.north);
+\draw[flowBody] (j3.east) -- (9.33,3.10)
+    arc[start angle=180,end angle=0,x radius=0.15cm,y radius=0.15cm];
+\draw[flow] (9.63,3.10) -- (j15.west);
+\draw[flowBody] (cso10.south) -- (13.03,4.32);
+\begin{scope}[shift={(12.98,4.2)},rotate=-113]
+    \draw[flowBody] (-0.13,0)
+        arc[start angle=180,end angle=0,x radius=0.13cm,y radius=0.12cm];
+\end{scope}
+\draw[flow] (12.93,4.08) -- (j15.north east);
+\draw[flowBody] (j16.south) -- (12.5,4.37)
+    arc[start angle=90,end angle=-90,x radius=0.15cm,y radius=0.17cm];
+\draw[flow] (12.5,4.03) -- (j15.north);
+\draw[flow] (j15.east) -- (t1.west);
+\draw[fixedLink] (t1.east) -- node[fixedTag,pos=0.50,above=2pt] {V1} (wwtp.west);
+
+% Receiving-water assignments are schematic and are not hydraulic SWMM links.
+\begin{pgfonlayer}{background}
+    \draw[watercourse] (3.32,7.88) -- (3.32,6.55) -- (4.25,6.55) --
+        (4.25,4.30) -- (5.85,4.30) -- (5.85,1.35);
+    \draw[watercourse] (0.35,1.35) -- (9.15,1.35) -- (9.65,4.2) -- (16.55,4.2);
+
+    \draw[overflowRoute] (cso9.north east) -- (1.45,7.66) -- (3.32,7.66);
+    \draw[overflowRoute] (cso7.west) -- (3.32,7.1);
+    \draw[overflowRoute] (t6.east) -- (4.25,5.25);
+
+    \draw[overflowRoute] (cso8.south) -- (0.55,1.35);
+    \draw[overflowRoute] (t3.south) -- (4.3,1.35);
+    \draw[overflowRoute] (t4.east) -- (7.30,5.25) -- (7.30,1.35);
+    \draw[overflowRoute] (t5.east) -- (10.0,6) -- (10.0,4.2);
+    \draw[overflowRoute] (t2.west) -- (8.8,1.05) -- (8.8,1.35);
+    \draw[overflowRoute] (cso10.south) -- (14.2,4.2);
+    \draw[overflowRoute] (t1.north) -- (14.5,4.2);
+\end{pgfonlayer}
+\node[rotate=90,fill=white,inner sep=1pt,font=\scriptsize,text=blue!60!black]
+    at (5.85,2.20) {Park Creek};
+\node[fill=white,inner sep=1pt,text=blue!60!black]
+    at (2.50,1.35) {Main River};
+\node[fill=white,inner sep=1pt,font=\scriptsize,text=blue!60!black]
+    at (11.60,4.2) {Main River};
+
+\pic at (0.85,-0.17) {tank};
+\node[anchor=west] at (1.15,-0.17) {Storage tank};
+\pic at (3.88,-0.17) {controlGear};
+\node[controlledTag] at (4.25,-0.17) {V};
+\node[anchor=west] at (4.7,-0.17) {Controllable orifice};
+\node[fixedTag] at (8.8,-0.17) {V};
+\node[anchor=west] at (9.25,-0.17) {Fixed orifice};
+\node[junction] at (12.45,-0.17) {J};
+\node[anchor=west] at (12.85,-0.17) {Junction};
+\draw[green!45!black,fill=green!5] (0.7,-0.92) rectangle ++(0.32,0.24);
+\draw[runoff] (1.12,-0.80) -- (1.52,-0.80);
+\node[anchor=west] at (1.65,-0.80) {Subcatchment runoff};
+\draw[flow] (4.95,-0.80) -- (5.45,-0.80);
+\node[anchor=west] at (5.6,-0.80) {Hydraulic flow};
+\draw[orange!85!black,fill=orange!8] (8.75,-0.92) rectangle ++(0.32,0.24);
+\node[anchor=west] at (9.2,-0.80) {Junction with CSO};
+\draw[overflowRoute] (12.65,-0.80) -- (13.15,-0.80);
+\node[anchor=west] at (13.35,-0.80) {Overflow to receiving water};
+\end{tikzpicture}

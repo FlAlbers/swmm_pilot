@@ -1,0 +1,17 @@
+% Build one of the TikZ figures in this folder as a standalone PDF and PNG.
+% Run from docs/figures/ (needs a TeX distribution with pdflatex and pdftocairo):
+%
+%   pdflatex -jobname=framework_architecture_compact "\def\fig{framework_architecture_compact}\input{standalone}"
+%   pdftocairo -png -r 300 -singlefile framework_architecture_compact.pdf framework_architecture_compact
+%
+% framework_architecture_compact.png is used by README.md and the docs;
+% astlingen_control_schematic.png goes to notebooks/Tutorials/images/.
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning}
+\begin{document}
+\input{\fig.tikz}
+\end{document}

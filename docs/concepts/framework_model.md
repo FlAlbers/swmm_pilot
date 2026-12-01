@@ -18,6 +18,20 @@ the rest of the docs feel more coherent.
 If you keep those ideas separate, most of the framework becomes much easier to
 reason about.
 
+## Architecture
+
+```{image} ../figures/framework_architecture_compact.png
+:alt: SWMM-Pilot architecture. Scenario and TrainingSpec feed the experiment orchestration, which configures RLlib/Ray and the SwmmGym environment runtime around PySWMM/SWMM and collects the experiment outputs.
+:width: 100%
+```
+
+You write the two specifications at the top. SWMM-Pilot turns them into a run:
+it prepares the event assignments, compiles the RLlib configuration, records
+the run manifest, and launches the workers. During training, RLlib exchanges
+actions and observations with the SWMM-Pilot environment runtime
+(`SwmmGym` or `SwmmMultiAgentGym`), which steps PySWMM. All parts write to the
+experiment outputs; MLflow tracking is optional.
+
 ## The normal flow
 
 ```{mermaid}

@@ -1,0 +1,123 @@
+% Compact, editable overview of the SWMM-Pilot architecture.
+% Included directly by paper.tex; TikZ is loaded in the document preamble.
+\definecolor{compactblue}{HTML}{0878B9}
+\definecolor{compactnavy}{HTML}{17466A}
+\definecolor{compactpale}{HTML}{EAF5FB}
+\definecolor{compactgreen}{HTML}{39864A}
+\definecolor{compactmint}{HTML}{EFF8ED}
+\definecolor{compactgray}{HTML}{5D6670}
+\definecolor{compactgraypale}{HTML}{F2F4F6}
+\definecolor{compactorange}{HTML}{C96A20}
+\definecolor{compactorangepale}{HTML}{FFF4E9}
+
+\begin{tikzpicture}[
+  x=1cm,y=-1cm,
+  font=\small,
+  >=Stealth,
+  spec/.style={draw=compactgreen,fill=compactmint,rounded corners=2mm,
+    line width=.8pt,align=left,text width=6.7cm,minimum height=1.18cm,
+    inner xsep=3mm,inner ysep=2mm},
+  core/.style={draw=compactblue,fill=compactpale,rounded corners=2mm,
+    line width=1pt,align=center,inner sep=2.5mm},
+  external/.style={draw=compactgray,fill=compactgraypale,rounded corners=2mm,
+    line width=.7pt,align=center,text width=2cm,minimum height=1.22cm,
+    inner sep=2mm},
+  flow/.style={draw=compactnavy,line width=1pt,-{Stealth[length=2.2mm]}},
+  group/.style={draw=compactnavy,rounded corners=2mm,line width=.8pt},
+  grouplabel/.style={anchor=center,rotate=90,text=compactnavy,font=\bfseries\small,
+    text width=1.8cm,align=center,inner sep=0pt},
+  legendtext/.style={font=\scriptsize,inner sep=1pt},
+  arrowlabel/.style={font=\scriptsize,fill=white,inner sep=.5pt,align=center}
+]
+  \path[use as bounding box] (-1.35,0) rectangle (16.2,11.1);
+
+  % The three outer groups indicate the experiment lifecycle, not component ownership.
+  \draw[group] (-1.2,.08) rectangle (16.05,2.12);
+  \draw[group] (-1.2,2.35) rectangle (16.05,7.45);
+  \draw[group] (-1.2,7.75) rectangle (16.05,10.2);
+  \draw[compactnavy!40,line width=.55pt] (.08,.28) -- (.08,1.92);
+  \draw[compactnavy!40,line width=.55pt] (.08,2.55) -- (.08,7.25);
+  \draw[compactnavy!40,line width=.55pt] (.08,7.95) -- (.08,10);
+  \node[grouplabel] at (-.56,1.1) {Experiment\\specification};
+  \node[grouplabel] at (-.56,4.9) {Execution};
+  \node[grouplabel] at (-.56,8.98) {Experiment\\records};
+
+  % User-facing experiment specifications
+  \node[spec,text width=6.5cm] (scenario) at (4,1.12) {
+    \textbf{Scenario}\\[-1pt]
+    Defines the drainage-control problem: SWMM model, events, observations, controls, metrics, and rewards.};
+  \node[spec,text width=6.5cm] (training) at (12,1.12) {
+    \textbf{TrainingSpec}\\[-1pt]
+    Defines execution: RL algorithm, sampling, evaluation, checkpointing, tracking, and outputs.};
+
+  % Preparation and orchestration
+  \node[core,text width=14.7cm,minimum height=.72cm,inner ysep=1mm] (compiler)
+    at (8,3.2) {\textbf{SWMM-Pilot experiment orchestration}\\
+       Prepare event assignments $\cdot$ compile backend configuration $\cdot$ check execution constraints\\
+       Record run manifest $\cdot$ assign workers and launch run};
+  \draw[flow] (scenario.south) -- ([xshift=-3.4cm]compiler.north);
+  \draw[flow] (training.south) -- ([xshift=3.4cm]compiler.north);
+
+  % Runtime and external systems
+  \node[external] (rl) at (1.5,5.85) {
+    \textbf{RLlib / Ray}\\RL backend\\Policy learning and rollout};
+  \node[core,text width=5.5cm,minimum height=1.22cm] (runtime)
+    at (8,5.85) {\textbf{SWMM-Pilot environment runtime}\\
+      \texttt{SwmmGym / SwmmMultiAgentGym}\\
+      Observations $\cdot$ actions $\cdot$ simulator stepping\\
+      Rewards and metrics $\cdot$ event loading and episode reset};
+  \node[external] (swmm) at (14.25,5.85) {
+    \textbf{PySWMM / SWMM}\\Hydraulic simulation\\Network state and flows};
+
+  \draw[flow,draw=compactblue,dashed] ([xshift=-5.9cm]compiler.south) --
+    node[midway,left,arrowlabel,text=compactnavy] {RL backend\\configuration}
+    (rl.north);
+  \draw[flow,draw=compactblue,dashed] (compiler.south) --
+    node[midway,right,arrowlabel,text=compactnavy] {Environment\\configuration}
+    (runtime.north);
+  \draw[flow] ([yshift=.35cm]rl.east) --
+    node[arrowlabel,midway,above=1pt] {Actions}
+    ([yshift=.35cm]runtime.west);
+  \draw[flow] ([yshift=-.35cm]runtime.west) --
+    node[arrowlabel,midway,below=1pt,text width=1.95cm] {Obs., rewards, termination / truncation, info}
+    ([yshift=-.35cm]rl.east);
+  \draw[flow] ([yshift=.35cm]runtime.east) --
+    node[arrowlabel,midway,above=1pt,text width=2cm] {Apply controls / advance simulation}
+    ([yshift=.35cm]swmm.west);
+  \draw[flow] ([yshift=-.35cm]swmm.west) --
+    node[arrowlabel,midway,below=1pt,text width=1.95cm] {Hydraulic state and results}
+    ([yshift=-.35cm]runtime.east);
+
+  % Recorded outputs and optional tracking service
+  \node[core,draw=compactorange,fill=compactorangepale,
+    text width=9.7cm,minimum height=.72cm] (outputs) at (5.35,9.05) {
+    \textbf{Experiment outputs}\\
+    Run manifest $\cdot$ checkpoints $\cdot$ metrics $\cdot$ episode artifacts\\
+    SWMM output files $\cdot$ reports};
+  \node[external,text width=3.7cm,minimum height=.72cm] (tracking) at (13.25,9.25) {
+    \textbf{MLflow tracking}\\(optional)\\Parameters, metrics, artifact references};
+  \draw[draw=compactorange,dashed,line width=.8pt] (1.5,7.95) -- (15.8,7.95);
+  \draw[draw=compactorange,dashed,line width=.8pt] (rl.south) -- (1.5,7.95);
+  \draw[draw=compactorange,dashed,line width=.8pt] (runtime.south) -- (8,7.95);
+  \draw[draw=compactorange,dashed,line width=.8pt] (swmm.south) -- (14.25,7.95);
+  \draw[draw=compactorange,dashed,line width=.8pt] (compiler.east) --
+    (15.8,3.2) -- (15.8,7.95);
+  \draw[flow,draw=compactorange] (5.35,7.95) -- (outputs.north);
+  \node[arrowlabel,text=compactorange] at (5.35,7.95) {Output collection};
+  \draw[flow,draw=compactgray,dashed] (13.25,7.95) -- (tracking.north);
+
+  % Color key for ownership and output categories
+  \draw[draw=compactgray!65,dashed,rounded corners=1.5mm,line width=.55pt]
+    (-1.2,10.4) rectangle (16.05,10.97);
+  \node[legendtext,font=\footnotesize\bfseries,anchor=west] at (-.95,10.69) {Legend};
+  \begin{scope}[xshift=1.85cm]
+    \draw[fill=compactmint,draw=compactgreen] (1.2,10.58) rectangle (1.55,10.8);
+    \node[legendtext,font=\scriptsize,anchor=west] at (1.65,10.69) {User-configured};
+    \draw[fill=compactpale,draw=compactblue] (5.0,10.58) rectangle (5.35,10.8);
+    \node[legendtext,font=\scriptsize,anchor=west] at (5.45,10.69) {SWMM-Pilot};
+    \draw[fill=compactgraypale,draw=compactgray] (7.6,10.58) rectangle (7.95,10.8);
+    \node[legendtext,font=\scriptsize,anchor=west] at (8.05,10.69) {External};
+    \draw[fill=compactorangepale,draw=compactorange] (9.8,10.58) rectangle (10.15,10.8);
+    \node[legendtext,font=\scriptsize,anchor=west] at (10.25,10.69) {Outputs};
+  \end{scope}
+\end{tikzpicture}
