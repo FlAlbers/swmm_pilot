@@ -1,4 +1,4 @@
-"""FastAPI application factory for the optional SWMM Pilot web UI backend."""
+"""FastAPI application factory for the optional SWMM-Pilot web UI backend."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def _webui_index_path() -> Path:
 
 
 def build_app(*, serve_frontend: bool = False) -> FastAPI:
-    """Build the read-only SWMM Pilot API application."""
+    """Build the read-only SWMM-Pilot API application."""
     static_root = _webui_static_root()
     index_path = _webui_index_path()
     has_frontend = serve_frontend and index_path.exists()
@@ -35,7 +35,7 @@ def build_app(*, serve_frontend: bool = False) -> FastAPI:
     app = FastAPI(
         title="swmm_pilot web API",
         version="0.1.0",
-        summary="Unified experiment, report, comparison, and viewer backend for SWMM Pilot.",
+        summary="Unified experiment, report, comparison, and viewer backend for SWMM-Pilot.",
     )
     app.add_middleware(
         CORSMiddleware,

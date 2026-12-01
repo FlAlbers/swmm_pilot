@@ -1,1 +1,1 @@
-"""Packaged built static assets for the optional SWMM Pilot web UI."""
+"""Packaged built static assets for the optional SWMM-Pilot web UI."""

@@ -1,4 +1,4 @@
-"""Pydantic models for the optional SWMM Pilot web API."""
+"""Pydantic models for the optional SWMM-Pilot web API."""
 
 from __future__ import annotations
 

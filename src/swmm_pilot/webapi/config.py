@@ -1,4 +1,4 @@
-"""Configuration helpers for the optional SWMM Pilot web API."""
+"""Configuration helpers for the optional SWMM-Pilot web API."""
 
 from __future__ import annotations
 

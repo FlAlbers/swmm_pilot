@@ -14,7 +14,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the diagnostics CLI parser."""
     parser = argparse.ArgumentParser(
         prog="python -m swmm_pilot.diagnostics",
-        description="Create diagnostics plots from SWMM Pilot run artifacts.",
+        description="Create diagnostics plots from SWMM-Pilot run artifacts.",
     )
     parser.add_argument(
         "--run",

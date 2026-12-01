@@ -1,4 +1,4 @@
-"""Optional web API package for unified SWMM Pilot UI surfaces."""
+"""Optional web API package for unified SWMM-Pilot UI surfaces."""
 
 from __future__ import annotations
 

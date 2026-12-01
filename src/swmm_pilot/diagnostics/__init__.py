@@ -1,4 +1,4 @@
-"""Exploratory diagnostics helpers for SWMM Pilot run artifacts."""
+"""Exploratory diagnostics helpers for SWMM-Pilot run artifacts."""
 
 from swmm_pilot.diagnostics.datasets import (
     EpisodeStepSeries,

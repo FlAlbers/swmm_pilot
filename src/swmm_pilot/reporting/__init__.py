@@ -1,4 +1,4 @@
-"""Generated report infrastructure for SWMM Pilot runs."""
+"""Generated report infrastructure for SWMM-Pilot runs."""
 
 from swmm_pilot.reporting.report import (
     ReportBlockSpec,

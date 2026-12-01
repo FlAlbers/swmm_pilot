@@ -11,7 +11,7 @@ export function App() {
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
-        <h1>SWMM Pilot</h1>
+        <h1>SWMM-Pilot</h1>
         <nav>
           <NavLink to="/experiments">Experiments</NavLink>
           <NavLink to="/runs">Runs</NavLink>

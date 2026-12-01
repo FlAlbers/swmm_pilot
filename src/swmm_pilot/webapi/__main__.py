@@ -1,4 +1,4 @@
-"""Run the SWMM Pilot web API with Uvicorn."""
+"""Run the SWMM-Pilot web API with Uvicorn."""
 
 from __future__ import annotations
 

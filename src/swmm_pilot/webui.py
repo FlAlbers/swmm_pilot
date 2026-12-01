@@ -1,4 +1,4 @@
-"""Run packaged SWMM Pilot web UI with integrated static frontend serving."""
+"""Run packaged SWMM-Pilot web UI with integrated static frontend serving."""
 
 from __future__ import annotations
 

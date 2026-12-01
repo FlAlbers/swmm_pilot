@@ -1,4 +1,4 @@
-"""Viewer discovery routes for the unified SWMM Pilot UI."""
+"""Viewer discovery routes for the unified SWMM-Pilot UI."""
 
 from __future__ import annotations
 
