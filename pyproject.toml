@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,9 @@ name = "swmm_pilot"
 version = "0.1.0"
 description = "Configurable experiment framework for reinforcement learning in SWMM-based urban drainage control"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Flemming Albers" }]
 requires-python = ">=3.10"
 # The base install keeps the dependencies limited to the single-agent SWMM env/runtime surface.
 # Out-of-the-box framework usage is assembled via extras such as `training`, `tracking`, `webui`, and `notebooks`.

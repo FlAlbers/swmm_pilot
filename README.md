@@ -138,3 +138,9 @@ If you use SWMM-Pilot, please cite:
 > Albers, F.; Henrichs, M.; Tränckner, J. SWMM-Pilot: A Configurable Experiment
 > Framework for Reinforcement Learning in Urban Drainage Control. Manuscript
 > submitted to *Water*, 2026.
+
+## License
+
+SWMM-Pilot is released under the [MIT License](LICENSE). The Astlingen and
+Bellinge models and rainfall data are not part of this repository; they are
+downloaded from their original sources and remain under their own terms.
