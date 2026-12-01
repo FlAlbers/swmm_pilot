@@ -64,6 +64,13 @@ spec = TrainingSpec(
 SWMM-Pilot still wires the environment, events, evaluation, and outputs. The
 algorithm-side configuration is yours.
 
+In raw configs (`RllibAlgorithmConfig.config` or `RllibBackendConfig.algo_config`),
+put network settings under `"_model_config"`, for example
+`{"_model_config": {"fcnet_hiddens": [128, 128], "fcnet_activation": "tanh"}}`.
+RLlib's current API stack ignores the legacy `"model"` key without an error.
+Check the effective network with `config.model_config` on the built RLlib
+config, as `notebooks/Tutorials/01_Native_RLlib_Configuration.ipynb` does.
+
 ## SAC networks
 
 `SacConfig.actor_hidden_layers`, `critic_hidden_layers`,
