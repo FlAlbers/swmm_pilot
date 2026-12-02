@@ -84,7 +84,7 @@ metric_reward = reward.weighted_step_penalty(
 ```
 
 Pass it as `Scenario(metric_reward=...)`. A custom callable can be passed as
-`reward_fn` instead; see [SwmmGym](../advanced/swmm_gym.md#metrics-and-rewards). Setting
+`reward_fn` instead; see [SwmmGym](use_swmm_gym.md#metrics-and-rewards). Setting
 both raises an error.
 
 ## Controls
@@ -116,4 +116,4 @@ agent's settings.
 ## Next
 
 - [Create a Scenario](create_a_scenario.md): put these into a `Scenario`
-- [SwmmGym](../advanced/swmm_gym.md): how signals, metrics, and rewards behave inside the environment
+- [SwmmGym](use_swmm_gym.md): how signals, metrics, and rewards behave inside the environment

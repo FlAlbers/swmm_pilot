@@ -11,16 +11,20 @@ to [RLlib/Ray](https://docs.ray.io/en/latest/rllib/) and adds what a study needs
 around the simulator–agent loop: rainfall-event management, coordinated
 training and validation, checkpoint selection, and traceable run records.
 
-An experiment is described by two objects:
+SWMM-Pilot is built around three objects:
 
 - **`Scenario`**: the drainage-control problem. It holds the SWMM model,
   rainfall events, observation signals, controllable assets, metrics, and reward.
 - **`TrainingSpec`**: how to learn it. It holds the algorithm (PPO, SAC, or any
   RLlib algorithm), workers, validation schedule, checkpointing, tracking, and
   outputs.
+- **`SwmmGym`**: the Gymnasium environment that steps SWMM through PySWMM.
+  Every training run uses it, and you can also use it on its own with your own
+  agent, a rule-based controller, or any Gymnasium-compatible RL library.
 
-SWMM-Pilot compiles both into an RLlib run. It writes a run manifest, event
-assignments, metrics, checkpoints, and per-episode SWMM outputs. MLflow
+SWMM-Pilot compiles a `Scenario` and a `TrainingSpec` into an RLlib run, in
+which each rollout worker steps its own `SwmmGym`. It writes a run manifest,
+event assignments, metrics, checkpoints, and per-episode SWMM outputs. MLflow
 tracking is optional.
 
 <p align="center">
@@ -70,8 +74,6 @@ training and validation metrics:
 
 ## Your own network, in short
 
-<img src="notebooks/Tutorials/images/coco.png" alt="Pixel-art robot operating a valve on a drainage pipe" width="150" align="right">
-
 ```python
 from pathlib import Path
 from swmm_pilot import control, reward, signal
@@ -115,6 +117,43 @@ run_training_entrypoint(spec)
 [Create a Scenario](docs/how_to/create_a_scenario.md) walks through this step
 by step, including event catalogs.
 
+## The environment on its own
+
+<p align="center">
+  <img src="notebooks/Tutorials/images/coco.png" alt="Pixel-art robot operating a valve on a drainage pipe" width="180">
+</p>
+
+`SwmmGym` takes the same signals, controls, metrics, and reward as a
+`Scenario`, without the training layer:
+
+```python
+from swmm_pilot import control, reward, signal
+from swmm_pilot.env import SwmmGym
+
+env = SwmmGym(
+    inp_path="my_network.inp",
+    observation_spec=[signal.node("T1").depth, signal.link("V1").current_setting],
+    control_specs=[control.orifice("V1").discrete(0.0, 0.5, 1.0)],
+    control_interval_sec=300,
+    metrics=[signal.volume_from_cumulative(
+        "overflow_volume", [signal.node("T1").flooding_volume]).track_as_metric()],
+    metric_reward=reward.weighted_step_penalty(overflow_volume=1.0, scale=1000.0),
+)
+obs, info = env.reset()
+done = False
+while not done:
+    action = env.action_space.sample()  # replace with your agent or rule
+    obs, reward_value, terminated, truncated, info = env.step(action)
+    done = terminated or truncated
+env.close()
+print(info["episode_metrics"])
+```
+
+Each `reset()` starts a new SWMM simulation and each `step()` advances it by
+one control interval. Only one simulation can be open per Python process.
+[Use SwmmGym directly](docs/how_to/use_swmm_gym.md) covers events, action
+encodings, custom rewards, and the multi-agent variant `SwmmMultiAgentGym`.
+
 ## Reproduce the paper
 
 [`experiments/paper/README.md`](experiments/paper/README.md) retrains the
@@ -132,11 +171,11 @@ Read it at **<https://flalbers.github.io/swmm_pilot/>** (built from [`docs/`](do
 - [Introduction](docs/start/introduction.md) and [Quickstart](docs/start/quickstart.md)
 - [Framework model](docs/concepts/framework_model.md): what goes in the scenario, the script, and the backend
 - How-to guides: [create a scenario](docs/how_to/create_a_scenario.md),
+  [use `SwmmGym` directly](docs/how_to/use_swmm_gym.md),
   [event catalogs](docs/how_to/use_event_catalogs.md),
   [train and override](docs/how_to/train_existing_scenario.md),
   [Slurm clusters](docs/how_to/run_training_on_cluster.md),
   [inspect results](docs/how_to/inspect_results_with_viewer.md)
-- [Using `SwmmGym` directly](docs/advanced/swmm_gym.md), without the training layer
 
 ## Citing
 

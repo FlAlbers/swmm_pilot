@@ -1,9 +1,10 @@
-# SwmmGym
+# Use SwmmGym Directly
 
 `SwmmGym` (`swmm_pilot.env.SwmmGym`) is the Gymnasium environment behind every
-training run. You can use it on its own: with your own agent, for rule testing,
-or to check a scenario before training. It is also registered as
-`gymnasium.make("SwmmGym-v0", ...)` once `swmm_pilot.env` has been imported.
+training run. You can use it on its own: with your own agent or another RL
+library, for rule testing, or to check a scenario before training. It is also
+registered as `gymnasium.make("SwmmGym-v0", ...)` once `swmm_pilot.env` has
+been imported.
 
 ```python
 from swmm_pilot import control, reward, signal
@@ -26,9 +27,10 @@ while not (terminated or truncated):
 env.close()
 ```
 
-`Scenario.build_env_config()` returns exactly these keyword arguments for a
-scenario, so `SwmmGym(**scenario.build_env_config())` gives you the training
-environment.
+`Scenario.build_env_config()` returns these keyword arguments for a scenario,
+so `SwmmGym(**scenario.build_env_config())` gives you the scenario's
+environment. It simulates the model's own time period; the training runtime
+adds each worker's events as an `event_map` (see [Events](#events)).
 
 Only one SWMM simulation can be open per Python process. Parallel rollouts
 therefore use one process per environment, which is what RLlib's workers do.

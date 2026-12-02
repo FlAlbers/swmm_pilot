@@ -21,9 +21,12 @@ flowchart LR
 - A **`Scenario`** defines the task: model, observations, controls, metrics,
   reward, and the training and validation events.
 - A **`TrainingSpec`** defines one run: algorithm, workers, validation,
-  checkpoints, tracking, and output location.
-- The framework compiles the spec into an RLlib run. RLlib's workers each step a
-  **`SwmmGym`** environment, which drives SWMM through PySWMM.
+  checkpoints, tracking, and output location. The framework compiles it into an
+  RLlib run.
+- **`SwmmGym`** is the Gymnasium environment that drives SWMM through PySWMM.
+  In a training run, each RLlib worker steps its own `SwmmGym`. You can also
+  use it directly, with your own agent, a rule-based controller, or another RL
+  library; see [Use SwmmGym Directly](../how_to/use_swmm_gym.md).
 
 ## Terms used in these docs
 
@@ -70,4 +73,6 @@ flowchart LR
 
 Run the [Quickstart](quickstart.md), then read the
 [Framework Model](../concepts/framework_model.md) or go straight to
-[Create a Scenario](../how_to/create_a_scenario.md).
+[Create a Scenario](../how_to/create_a_scenario.md). To step the environment
+with your own agent instead, start with
+[Use SwmmGym Directly](../how_to/use_swmm_gym.md).
